@@ -18,4 +18,9 @@ class PortalRoutes
     {
         Route::middleware(['web', 'auth', 'client'])->prefix('{client:slug}')->name('client.')->scopeBindings()->group($routes);
     }
+
+    public static function public(Closure $callback): void
+{
+    Route::middleware('web')->group($callback);
+}
 }
