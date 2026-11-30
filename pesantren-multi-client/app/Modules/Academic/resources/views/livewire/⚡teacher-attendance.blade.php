@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 use App\Models\Schedule;
 use App\Models\Student;
@@ -14,26 +14,41 @@ new class extends Component
     public $students = [];
     public $attendanceData = [];
 
+    private array $toDbStatus = [
+        'hadir' => 'present',
+        'izin'  => 'permission',
+        'sakit' => 'sick',
+        'alpa'  => 'absent',
+    ];
+
+    private array $fromDbStatus = [
+        'present'    => 'hadir',
+        'late'       => 'hadir',
+        'permission' => 'izin',
+        'sick'       => 'sakit',
+        'absent'     => 'alpa',
+    ];
+
     public function mount($scheduleId)
     {
         $this->scheduleId = $scheduleId;
         $this->date = now()->format('Y-m-d');
-        
-        // Ambil jadwal beserta relasinya
-        $this->schedule = Schedule::with(['classes', 'subjects', 'teacher'])->findOrFail($scheduleId);
-        
-        // (Opsional) Pastikan hanya guru yang bersangkutan yang bisa akses
-        // if ($this->schedule->teacher_id !== Auth::id()) {
-        //     abort(403);
-        // }
+
+        $this->schedule = Schedule::with(['classRoom', 'subject', 'teacher'])->findOrFail($scheduleId);
 
         $this->loadStudents();
     }
 
     public function loadStudents()
     {
-        // Ambil santri aktif di tenant ini (otomatis terfilter oleh Global Scope Tenant)
-        $this->students = Student::where('status', 'active')->get();
+        $classId = $this->schedule->class_id ?? $this->schedule->classRoom?->id;
+
+        $query = Student::where('status', 'active');
+        if ($classId) {
+            $query->where('class_id', $classId);
+        }
+
+        $this->students = $query->get();
 
         foreach ($this->students as $student) {
             $existing = AcademicAttendance::where('schedule_id', $this->scheduleId)
@@ -41,9 +56,13 @@ new class extends Component
                 ->where('date', $this->date)
                 ->first();
 
+            $mappedStatus = $existing
+                ? ($this->fromDbStatus[$existing->status] ?? (in_array($existing->status, array_keys($this->toDbStatus), true) ? $existing->status : 'hadir'))
+                : 'hadir';
+
             $this->attendanceData[$student->id] = [
-                'status' => $existing ? $existing->status : 'hadir',
-                'note' => $existing ? $existing->note : '',
+                'status' => $mappedStatus,
+                'note'   => $existing ? ($existing->notes ?? $existing->note ?? '') : '',
             ];
         }
     }
@@ -61,16 +80,24 @@ new class extends Component
             'attendanceData.*.status' => 'required|in:hadir,izin,sakit,alpa',
         ]);
 
+        $clientId = $this->schedule->client_id ?? Auth::user()?->client_id ?? 1;
+        $classId  = $this->schedule->class_id ?? $this->schedule->classRoom?->id ?? 1;
+
         foreach ($this->attendanceData as $studentId => $data) {
+            $dbStatus = $this->toDbStatus[$data['status']] ?? 'present';
+
             AcademicAttendance::updateOrCreate(
                 [
-                    'schedule_id' => $this->scheduleId,
-                    'student_id' => $studentId,
-                    'date' => $this->date,
+                    'client_id'   => $clientId,
+                    'student_id'  => $studentId,
+                    'class_id'    => $classId,
+                    'date'        => $this->date,
                 ],
                 [
-                    'status' => $data['status'],
-                    'note' => $data['note'],
+                    'schedule_id' => $this->scheduleId,
+                    'status'      => $dbStatus,
+                    'notes'       => $data['note'] ?? null,
+                    'recorded_by' => Auth::id(),
                 ]
             );
         }
@@ -93,8 +120,8 @@ new class extends Component
         <div>
             <h1 class="text-2xl font-bold text-gray-800">Presensi Harian Santri</h1>
             <div class="flex flex-wrap gap-4 text-sm text-gray-500 mt-1">
-                <p>Mata Pelajaran: <span class="font-semibold text-gray-800">{{ $schedule->subjects->name ?? '-' }}</span></p>
-                <p>Kelas: <span class="font-semibold text-gray-800">{{ $schedule->classes->name ?? '-' }}</span></p>
+                <p>Mata Pelajaran: <span class="font-semibold text-gray-800">{{ $schedule->subject->name ?? '-' }}</span></p>
+                <p>Kelas: <span class="font-semibold text-gray-800">{{ $schedule->classRoom->name ?? '-' }}</span></p>
                 <p>Tanggal: <span class="font-semibold text-gray-800">{{ \Carbon\Carbon::parse($date)->translatedFormat('l, d F Y') }}</span></p>
             </div>
         </div>

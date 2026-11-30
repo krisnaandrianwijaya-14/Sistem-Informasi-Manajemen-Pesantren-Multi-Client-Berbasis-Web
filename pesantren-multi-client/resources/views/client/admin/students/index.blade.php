@@ -16,14 +16,14 @@
 
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
-                <thead>
+                <th class="text-emerald-950 font-semibold tracking-wider"ead>
                     <tr class="bg-gray-50 border-b">
-                        <th class="p-3 font-semibold text-gray-600">NIS</th>
-                        <th class="p-3 font-semibold text-gray-600">NAMA</th>
-                        <th class="p-3 font-semibold text-gray-600">L/P</th>
-                        <th class="p-3 font-semibold text-gray-600">KELAS</th>
-                        <th class="p-3 font-semibold text-gray-600">STATUS</th>
-                        <th class="p-3 font-semibold text-gray-600">AKSI</th>
+                        <th class="p-3 font-semibold text-gray-600 text-emerald-950 font-semibold tracking-wider">NIS</th>
+                        <th class="p-3 font-semibold text-gray-600 text-emerald-950 font-semibold tracking-wider">NAMA</th>
+                        <th class="p-3 font-semibold text-gray-600 text-emerald-950 font-semibold tracking-wider">L/P</th>
+                        <th class="p-3 font-semibold text-gray-600 text-emerald-950 font-semibold tracking-wider">KELAS</th>
+                        <th class="p-3 font-semibold text-gray-600 text-emerald-950 font-semibold tracking-wider">STATUS</th>
+                        <th class="p-3 font-semibold text-gray-600 text-emerald-950 font-semibold tracking-wider">AKSI</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -46,7 +46,7 @@
                                     <form action="{{ route('client.admin.students.destroy', ['client' => request()->route('client'), 'id' => $student->id]) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus data ini?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="text-red-500 hover:underline">Hapus</button>
+                                        <button type="submit" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white border border-red-700 hover:bg-red-700 hover:border-red-800 transition cursor-pointer">Hapus</button>
                                     </form>
                                 </div>
                             </td>

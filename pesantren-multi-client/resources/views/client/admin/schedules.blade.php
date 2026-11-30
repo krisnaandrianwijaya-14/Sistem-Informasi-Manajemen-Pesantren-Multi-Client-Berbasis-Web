@@ -19,14 +19,14 @@
 
         <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
             <table class="w-full text-left border-collapse">
-                <thead class="bg-gray-50 border-b border-gray-100">
+                <thead class="bg-gray-50 border-b border-gray-100 text-emerald-950 font-semibold tracking-wider">
                     <tr>
-                        <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase">Hari</th>
-                        <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase">Waktu</th>
-                        <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase">Kelas</th>
-                        <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase">Mata Pelajaran</th>
-                        <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase">Guru</th>
-                        <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase text-right">Aksi</th>
+                        <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase text-emerald-950 font-semibold tracking-wider">Hari</th>
+                        <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase text-emerald-950 font-semibold tracking-wider">Waktu</th>
+                        <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase text-emerald-950 font-semibold tracking-wider">Kelas</th>
+                        <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase text-emerald-950 font-semibold tracking-wider">Mata Pelajaran</th>
+                        <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase text-emerald-950 font-semibold tracking-wider">Guru</th>
+                        <th class="px-6 py-4 text-xs font-semibold text-gray-500 uppercase text-right text-emerald-950 font-semibold tracking-wider">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">

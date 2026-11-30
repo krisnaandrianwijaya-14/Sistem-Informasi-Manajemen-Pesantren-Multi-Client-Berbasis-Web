@@ -35,4 +35,14 @@ class Schedule extends Model
     {
         return $this->hasMany(AcademicAttendance::class, 'schedule_id');
     }
+
+    public function classes()
+    {
+        return $this->classRoom();
+    }
+
+    public function subjects()
+    {
+        return $this->subject();
+    }
 }

@@ -56,6 +56,7 @@ class ScheduleController extends Controller
             $end = $validated['end_time'];
 
             $classConflict = Schedule::withoutGlobalScopes()
+                ->where('client_id', $validated['client_id'])
                 ->where('class_id', $validated['class_id'])
                 ->where('day_of_week', $validated['day_of_week'])
                 ->where('start_time', '<', $end)
@@ -69,6 +70,7 @@ class ScheduleController extends Controller
             }
 
             $teacherConflict = Schedule::withoutGlobalScopes()
+                ->where('client_id', $validated['client_id'])
                 ->where('teacher_id', $validated['teacher_id'])
                 ->where('day_of_week', $validated['day_of_week'])
                 ->where('start_time', '<', $end)

@@ -17,11 +17,11 @@
             @csrf
             <input type="hidden" name="date" value="{{ $date }}">
             <table class="w-full border mb-4">
-                <thead class="bg-gray-200">
+                <thead class="bg-gray-200 text-emerald-950 font-semibold tracking-wider">
                     <tr>
-                        <th class="p-2 border w-12">No</th>
-                        <th class="p-2 border text-left">Nama Santri</th>
-                        <th class="p-2 border" colspan="4">Status Kehadiran</th>
+                        <th class="p-2 border w-12 text-emerald-950 font-semibold tracking-wider">No</th>
+                        <th class="p-2 border text-left text-emerald-950 font-semibold tracking-wider">Nama Santri</th>
+                        <th class="p-2 border text-emerald-950 font-semibold tracking-wider" colspan="4">Status Kehadiran</th>
                     </tr>
                 </thead>
                 <tbody>

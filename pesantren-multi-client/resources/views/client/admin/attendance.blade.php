@@ -22,11 +22,11 @@
                 <input type="hidden" name="date" value="{{ $date }}">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
-                        <thead class="bg-gray-50 border-b border-gray-100">
+                        <thead class="bg-gray-50 border-b border-gray-100 text-emerald-950 font-semibold tracking-wider">
                             <tr>
-                                <th class="px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Nama Lengkap</th>
-                                <th class="px-4 py-3 text-xs font-semibold text-gray-500 uppercase text-center">Status Kehadiran</th>
-                                <th class="px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Catatan</th>
+                                <th class="px-4 py-3 text-xs font-semibold text-gray-500 uppercase text-emerald-950 font-semibold tracking-wider">Nama Lengkap</th>
+                                <th class="px-4 py-3 text-xs font-semibold text-gray-500 uppercase text-center text-emerald-950 font-semibold tracking-wider">Status Kehadiran</th>
+                                <th class="px-4 py-3 text-xs font-semibold text-gray-500 uppercase text-emerald-950 font-semibold tracking-wider">Catatan</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-100">

@@ -63,3 +63,29 @@ Route::middleware('auth:sanctum')->prefix('permits')->group(function () {
     Route::post('/depart',   [PermitController::class, 'depart']);
     Route::post('/report',   [PermitController::class, 'report']);
 });
+Route::middleware(['auth'])->group(function () {
+    Route::get('/client/{client}/admin/profile/edit', function ($client) {
+        return view('admin.profile.edit');
+    })->name('admin.profile.edit.fallback');
+
+    Route::put('/client/{client}/admin/profile', function (\Illuminate\Http\Request $request, $client) {
+        $user = $request->user();
+        $validated = $request->validate([
+            'name'     => ['required', 'string', 'max:255'],
+            'email'    => ['required', 'email', 'max:255', \Illuminate\Validation\Rule::unique('users', 'email')->ignore($user->id)],
+            'password' => ['nullable', 'string', 'min:8', 'confirmed'],
+        ]);
+
+        $payload = [
+            'name'  => $validated['name'],
+            'email' => $validated['email'],
+        ];
+        if (!empty($validated['password'])) {
+            $payload['password'] = \Illuminate\Support\Facades\Hash::make($validated['password']);
+        }
+
+        $user->forceFill($payload)->save();
+
+        return back()->with('success', 'Profil admin berhasil diperbarui.');
+    })->name('admin.profile.update.fallback');
+});

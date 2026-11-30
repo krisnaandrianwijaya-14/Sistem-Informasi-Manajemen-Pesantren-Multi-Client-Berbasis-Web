@@ -16,13 +16,13 @@
     @endif
 
     <table class="w-full bg-white border">
-        <thead class="bg-gray-200">
+        <thead class="bg-gray-200 text-emerald-950 font-semibold tracking-wider">
             <tr>
-                <th class="p-2 border">Hari</th>
-                <th class="p-2 border">Jam</th>
-                <th class="p-2 border">Kelas</th>
-                <th class="p-2 border">Mata Pelajaran</th>
-                <th class="p-2 border">Aksi</th>
+                <th class="p-2 border text-emerald-950 font-semibold tracking-wider">Hari</th>
+                <th class="p-2 border text-emerald-950 font-semibold tracking-wider">Jam</th>
+                <th class="p-2 border text-emerald-950 font-semibold tracking-wider">Kelas</th>
+                <th class="p-2 border text-emerald-950 font-semibold tracking-wider">Mata Pelajaran</th>
+                <th class="p-2 border text-emerald-950 font-semibold tracking-wider">Aksi</th>
             </tr>
         </thead>
         <tbody>
