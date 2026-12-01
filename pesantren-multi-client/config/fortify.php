@@ -144,7 +144,7 @@ return [
 
     'features' => [
         Features::resetPasswords(),
-        Features::emailVerification(),
+        // Features::emailVerification(),
     ],
 
 ];

@@ -20,8 +20,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
             $middleware->alias([
-        'client' => \App\Modules\Platform\Http\Middleware\SetClientContext::class,
-        'platform_staff' => \App\Modules\Platform\Http\Middleware\EnsureIsPlatformStaff::class,
+'platform_staff' => \App\Modules\Platform\Http\Middleware\EnsureIsPlatformStaff::class,
+    'client' => \App\Modules\Platform\Http\Middleware\SetClientContext::class,
     ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

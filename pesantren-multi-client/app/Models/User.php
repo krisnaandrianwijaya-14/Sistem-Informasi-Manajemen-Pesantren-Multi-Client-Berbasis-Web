@@ -28,7 +28,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  */
 #[Fillable(['name', 'email', 'password', 'role', 'email_verified_at'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
-class User extends Authenticatable implements MustVerifyEmail
+class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
@@ -68,6 +68,30 @@ class User extends Authenticatable implements MustVerifyEmail
     public function hasAccessToClient(int $clientId): bool
     {
         return $this->clients()->where('client_id', $clientId)->exists();
+    }
+
+public function roleForClient(\App\Models\Client $client): ?string
+    {
+        $membership = $this->clients()
+            ->where('clients.id', $client->id)
+            ->first();
+
+        if (! $membership) {
+            return null;
+        }
+
+        return $membership->pivot->role ?: $this->role;
+    }
+
+    public function hasClientRole(\App\Models\Client $client, string|array $roles): bool
+    {
+        $currentRole = $this->roleForClient($client);
+
+        if (! $currentRole) {
+            return false;
+        }
+
+        return in_array($currentRole, (array) $roles, true);
     }
 }
 
