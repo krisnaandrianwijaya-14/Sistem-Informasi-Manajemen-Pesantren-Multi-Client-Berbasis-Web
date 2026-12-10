@@ -39,6 +39,8 @@ class StudentController extends Controller
         ]);
 
         $validated['status'] = 'active';
+        $validated['name'] = $validated['full_name'];
+        $validated['student_number'] = $validated['nis'];
         Student::create($validated);
 
         return redirect(client_route('client.admin.students.index'))
@@ -90,24 +92,16 @@ class StudentController extends Controller
             'mother_name' => 'nullable|string|max:255',
             'phone_number' => 'nullable|string|max:20',
             'address' => 'nullable|string',
-            'status' => 'required|in:active,inactive',
+            'status' => 'required|in:active,inactive,graduated',
+            'status_note' => 'nullable|string|max:1000',
         ]);
+
+        $validated['name'] = $validated['full_name'];
+        $validated['student_number'] = $validated['nis'];
 
         $student->update($validated);
 
         return redirect(client_route('client.admin.students.index'))
             ->with('success', 'Santri berhasil diperbarui.');
-    }
-
-    public function destroy(...$args)
-    {
-        $id = end($args);
-        $student = Student::withoutGlobalScopes()->find($id);
-        if (! $student) {
-            abort(404, "Santri dengan ID {$id} tidak ditemukan.");
-        }
-        $student->delete();
-        return redirect(client_route('client.admin.students.index'))
-            ->with('success', 'Santri berhasil dinonaktifkan.');
     }
 }

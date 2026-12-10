@@ -1,123 +1,188 @@
 <x-layouts.admin title="Edit Mata Pelajaran">
-    @php
-        $clientParam = request()->route('client');
-        $clientSlug = $clientParam?->slug ?? $clientParam ?? 'al-hikmah';
-    @endphp
+@php
+    $clientParam = request()->route('client');
+    $clientSlug = is_object($clientParam) ? ($clientParam->slug ?? 'al-hikmah') : ($clientParam ?: 'al-hikmah');
+    $displayName = $subject->name ?? '';
+    $displayCode = $subject->code ?? '';
+    $initial = strtoupper(substr($displayName !== '' ? $displayName : 'MP', 0, 2));
+@endphp
+
+<div id="subject-edit-root" class="-m-6 p-6 min-h-full bg-[#F5F5F5] space-y-5">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 text-xs">
+            <a href="{{ url('/client/' . $clientSlug . '/admin/subjects') }}"
+               class="text-gray-500 hover:text-[#065F46] font-medium transition">
+                Mata Pelajaran
+            </a>
+            <span class="text-gray-400">/</span>
+            <span class="font-semibold text-gray-800">Edit Mata Pelajaran</span>
+        </div>
+        <a href="{{ url('/client/' . $clientSlug . '/admin/subjects') }}"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-gray-700 hover:text-[#065F46] hover:border-emerald-300 transition">
+            <span>&larr;</span>
+            <span>Kembali ke Mata Pelajaran</span>
+        </a>
+    </div>
 
     <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Kartu Form Utama -->
-        <div class="lg:col-span-8 bg-white rounded-2xl border border-emerald-100 border-t-4 border-t-[#065F46] shadow-xs overflow-hidden hover:shadow-sm transition-shadow">
-            <div class="px-6 py-5 bg-gradient-to-r from-[#065F46] via-[#047857] to-[#0F766E] border-b border-emerald-100/90 flex items-center justify-between gap-4">
-                <div class="flex items-center gap-3.5">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#065F46] to-[#059669] text-white flex items-center justify-center font-bold text-sm shadow-2xs shrink-0">
-                        {{ strtoupper(substr('Mata Pelajaran', 0, 2)) }}
-                    </div>
-                    <div>
-                        <h2 class="text-lg font-bold text-white">Edit Mata Pelajaran</h2>
-                        <p class="text-xs text-emerald-100 mt-0.5">Kelola informasi Mata Pelajaran secara terstruktur.</p>
-                    </div>
+        <div class="lg:col-span-8 space-y-5">
+            @if ($errors->any())
+                <div class="bg-rose-50 border border-rose-200 text-rose-800 px-4 py-3.5 rounded-2xl text-xs space-y-1">
+                    <p class="font-bold">Periksa kembali isian form:</p>
+                    <ul class="list-disc list-inside space-y-0.5">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
                 </div>
-                <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#D1FAE5] text-[#065F46] border border-emerald-200/80 shrink-0">
-                    Mata Pelajaran
-                </span>
-            </div>
+            @endif
 
-            <div class="p-6 space-y-6">
-                @if ($errors->any())
-                    <div class="bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 rounded-xl text-xs">
-                        <ul class="list-disc list-inside space-y-1">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
+            <form action="{{ url('/client/' . $clientSlug . '/admin/subjects/' . $subject->id) }}" method="POST" class="space-y-5">
+                @csrf
+                @method('PUT')
+
+                <div class="bg-white rounded-2xl border border-gray-200/90 p-5 shadow-2xs flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-4 min-w-0">
+                        <div class="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-lg font-extrabold text-[#065F46] shrink-0">
+                            {{ $initial }}
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h2 class="text-lg font-bold text-gray-900 truncate">{{ $displayName !== '' ? $displayName : 'Edit Mata Pelajaran' }}</h2>
+                                @if ($displayCode !== '')
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-[#065F46] border border-emerald-200">
+                                        {{ $displayCode }}
+                                    </span>
+                                @endif
+                            </div>
+                            <p class="text-xs text-gray-500 mt-1">
+                                Kode Mapel: <strong class="text-gray-700">{{ $displayCode !== '' ? $displayCode : '-' }}</strong>
+                            </p>
+                        </div>
                     </div>
-                @endif
 
-                <form action="{{ url('/client/' . $clientSlug . '/admin/subjects/' . $subject->id) }}" method="POST" class="space-y-6">
-                    @csrf
-                    @method('PUT')
+                    <button type="submit"
+                            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#065F46] hover:bg-[#047857] text-white transition cursor-pointer shrink-0">
+                        Simpan Perubahan
+                    </button>
+                </div>
 
-                    <div class="space-y-4">
-                        <div class="flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-[#059669]"></span>
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-[#065F46]">Informasi Mata Pelajaran</span>
-                            <span class="h-px flex-1 bg-emerald-100"></span>
+                <div class="bg-white rounded-2xl border border-gray-200/90 p-5 shadow-2xs space-y-4">
+                    <div class="pb-2.5 border-b border-gray-100 flex items-center justify-between gap-2">
+                        <h3 class="text-sm font-bold text-gray-900">Informasi Mata Pelajaran</h3>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-[#065F46] border border-emerald-200">
+                            01 / Profil Mapel
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1.5">Nama Mata Pelajaran / Kitab *</label>
+                            <input type="text" name="name" value="{{ old('name', $displayName) }}" required placeholder="Contoh: Fiqih / Nahwu / Tahfidz"
+                                   class="w-full rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#059669] focus:ring-2 focus:ring-emerald-500/15 px-3.5 py-2 text-sm text-gray-900 transition">
                         </div>
 
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="">
-                        <label class="block text-xs font-semibold text-gray-700 mb-1">Kode Mapel / Kitab</label>
-                        <input type="text" name="code" value="{{ old('code', $subject->code ?? '') }}"  placeholder="Contoh: MP-FQH01"
-                               class="w-full rounded-xl border border-emerald-200/90 bg-[#FAFAFA] focus:bg-white focus:border-[#059669] focus:ring-2 focus:ring-emerald-500/20 px-3.5 py-2 text-sm transition">
-                    </div>
-                    <div class="">
-                        <label class="block text-xs font-semibold text-gray-700 mb-1">Nama Mata Pelajaran / Kitab *</label>
-                        <input type="text" name="name" value="{{ old('name', $subject->name ?? '') }}" required placeholder="Contoh: Fiqih Safinatun Najah"
-                               class="w-full rounded-xl border border-emerald-200/90 bg-[#FAFAFA] focus:bg-white focus:border-[#059669] focus:ring-2 focus:ring-emerald-500/20 px-3.5 py-2 text-sm transition">
-                    </div>
-                    <div class="md:col-span-2">
-                        <label class="block text-xs font-semibold text-gray-700 mb-1">Deskripsi Singkat</label>
-                        <textarea name="description" rows="3"  placeholder="Catatan kurikulum atau kitab rujukan..."
-                                  class="w-full rounded-xl border border-emerald-200/90 bg-[#FAFAFA] focus:bg-white focus:border-[#059669] focus:ring-2 focus:ring-emerald-500/20 px-3.5 py-2 text-sm transition">{{ old('description', $subject->description ?? '') }}</textarea>
-                    </div>
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1.5">Kode Mata Pelajaran</label>
+                            <input type="text" name="code" value="{{ old('code', $displayCode) }}" placeholder="Contoh: MP-01"
+                                   class="w-full rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#059669] focus:ring-2 focus:ring-emerald-500/15 px-3.5 py-2 text-sm text-gray-900 transition">
                         </div>
                     </div>
 
                     <div class="pt-4 border-t border-gray-100 flex items-center justify-between gap-3">
-                        <span class="text-[11px] text-gray-400">Periksa kembali sebelum menyimpan</span>
+                        <span class="text-xs text-gray-400">Periksa kembali sebelum menyimpan</span>
                         <div class="flex items-center gap-2.5">
                             <a href="{{ url('/client/' . $clientSlug . '/admin/subjects') }}"
-                               class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200/80 hover:bg-amber-100 transition">
+                               class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 transition">
                                 Batal
                             </a>
                             <button type="submit"
-                                    class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-[#047857] to-[#0D9488] text-white shadow-xs hover:from-[#047857] hover:to-[#10B981] text-white shadow-xs transition">
-                                Simpan
+                                    class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#065F46] hover:bg-[#047857] text-white transition cursor-pointer">
+                                Simpan Perubahan
                             </button>
                         </div>
                     </div>
-                </form>
-            </div>
+                </div>
+            </form>
         </div>
 
-        <!-- Panel Samping -->
         <div class="lg:col-span-4 space-y-4">
-            <div class="bg-gradient-to-br from-[#065F46] via-[#047857] to-teal-700 rounded-2xl p-5 text-white shadow-xs space-y-2.5">
-                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/15 text-emerald-50">
-                    Modul Akademik
-                </span>
-                <h3 class="text-base font-bold">Mata Pelajaran</h3>
-                <p class="text-xs text-emerald-50/95 leading-relaxed">
-                    Data ini terhubung langsung dengan jadwal pelajaran, kelas, dan rekap kehadiran santri.
-                </p>
+            <div id="subject-summary-card"
+                 style="background: linear-gradient(135deg, #065F46 0%, #047857 55%, #064E3B 100%) !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;"
+                 class="relative overflow-hidden rounded-3xl p-6 shadow-sm">
+                <div class="pointer-events-none -right-8 -top-8 absolute h-32 w-32 rounded-full"
+                     style="background-color: rgba(255, 255, 255, 0.1) !important;"></div>
+
+                <div class="relative space-y-5" style="color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;">
+                    <div style="background-color: rgba(2, 44, 34, 0.72) !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; border-color: rgba(255, 255, 255, 0.35) !important;"
+                         class="inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-bold">
+                        <span style="background-color: #ffffff !important;" class="h-2 w-2 rounded-full"></span>
+                        <span style="color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;">Kurikulum Akademik</span>
+                    </div>
+
+                    <div class="flex items-center gap-3.5" style="color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;">
+                        <div style="background-color: rgba(2, 44, 34, 0.72) !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; border-color: rgba(255, 255, 255, 0.35) !important;"
+                             class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border text-sm font-extrabold tracking-wide">
+                            <span style="color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;">{{ $initial }}</span>
+                        </div>
+                        <div class="min-w-0" style="color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;">
+                            <h3 style="color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;" class="truncate text-base font-bold">{{ $displayName !== '' ? $displayName : 'Mata Pelajaran' }}</h3>
+                            <p style="color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;" class="truncate text-xs font-semibold">Kode: {{ $displayCode !== '' ? $displayCode : '-' }}</p>
+                        </div>
+                    </div>
+
+                    <div style="border-color: rgba(255, 255, 255, 0.25) !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;" class="space-y-3 border-t pt-4 text-xs">
+                        <p style="color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;" class="text-xs leading-relaxed">
+                            Data mata pelajaran terhubung langsung dengan jadwal pelajaran dan rekap kehadiran santri.
+                        </p>
+                    </div>
+                </div>
             </div>
 
-            <div class="bg-white rounded-2xl border border-sky-100 border-t-4 border-t-sky-500 p-5 shadow-xs space-y-3 hover:shadow-sm transition-shadow">
+            <div style="background-color: #FFFFFF !important; border-color: #E5E7EB !important; border-left: 4px solid #047857 !important;"
+                 class="rounded-2xl border p-5 shadow-2xs space-y-3">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold uppercase tracking-wider text-sky-800">Panduan Pengisian</span>
-                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800">Tips</span>
+                    <span style="color: #065F46 !important;" class="text-xs font-bold uppercase tracking-wider">Panduan Pengisian</span>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-[#065F46] border border-emerald-200">Tips</span>
                 </div>
                 <ul class="space-y-2 text-xs text-gray-600">
-                        <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#059669] mt-1.5 shrink-0"></span>
-                            <span>Kode mapel mempermudah penyusunan jadwal dan rekap nilai.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-sky-500 mt-1.5 shrink-0"></span>
-                            <span>Tuliskan nama kitab rujukan pada nama mapel jika diperlukan.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0"></span>
-                            <span>Deskripsi bersifat opsional sebagai catatan kurikulum.</span>
-                        </li>
+                    <li class="flex items-start gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#059669] mt-1.5 shrink-0"></span>
+                        <span>Gunakan nama mata pelajaran atau kitab yang jelas dan konsisten.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-sky-500 mt-1.5 shrink-0"></span>
+                        <span>Format kode (misalnya MP-01) memudahkan pencarian data.</span>
+                    </li>
                 </ul>
-                <div class="pt-2 border-t border-gray-100">
-                    <a href="{{ url('/client/' . $clientSlug . '/admin/subjects') }}"
-                       class="w-full inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-bold bg-[#ECFDF5] text-[#065F46] border border-emerald-200/80 hover:bg-[#D1FAE5] transition">
-                        &larr; Kembali ke Mata Pelajaran
-                    </a>
-                </div>
             </div>
         </div>
     </div>
+</div>
+
+<style>
+    #subject-edit-root,
+    #subject-edit-root input,
+    #subject-edit-root select,
+    #subject-edit-root textarea {
+        color: #111827 !important;
+        opacity: 1 !important;
+    }
+    #subject-edit-root input,
+    #subject-edit-root select,
+    #subject-edit-root textarea {
+        background-color: #FFFFFF !important;
+    }
+    #subject-summary-card,
+    #subject-summary-card * {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+        opacity: 1 !important;
+    }
+    #subject-edit-root button[type="submit"] {
+        background-color: #065F46 !important;
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+    }
+</style>
 </x-layouts.admin>

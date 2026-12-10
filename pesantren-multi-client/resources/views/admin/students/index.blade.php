@@ -39,12 +39,19 @@
                     </thead>
                     <tbody class="divide-y divide-gray-100 text-sm">
                         @forelse($students as $s)
+                            @php
+                                $statusBadge = match ($s->status ?? 'active') {
+                                    'graduated' => ['label' => 'Lulus', 'class' => 'bg-sky-100 text-sky-800'],
+                                    'inactive'  => ['label' => 'Tidak Aktif', 'class' => 'bg-amber-100 text-amber-800'],
+                                    default     => ['label' => 'Aktif', 'class' => 'bg-[#D1FAE5] text-[#065F46]'],
+                                };
+                            @endphp
                             <tr class="hover:bg-[#ECFDF5]/60 transition">
-                                <td class="px-5 py-3.5 font-semibold text-emerald-100">{{ $s->nis ?? '-' }}</td>
+                                <td class="px-5 py-3.5 font-semibold text-emerald-100">{{ $s->nis ?? $s->student_number ?? '-' }}</td>
                                 <td class="px-5 py-3.5 font-bold text-gray-900">
                                     <div class="flex items-center gap-2.5">
                                         @php $__avPalette = ['bg-teal-600 text-white', 'bg-sky-500 text-white', 'bg-cyan-500 text-white', 'bg-indigo-600 text-white', 'bg-blue-600 text-white', 'bg-emerald-600 text-white', 'bg-amber-500 text-white', 'bg-emerald-500 text-white', 'bg-cyan-600 text-white', 'bg-amber-600 text-white'][$loop->index % 10]; @endphp
-<span class="w-8 h-8 rounded-full {{ $__avPalette }} text-xs font-bold flex items-center justify-center">
+                                        <span class="w-8 h-8 rounded-full {{ $__avPalette }} text-xs font-bold flex items-center justify-center">
                                             {{ strtoupper(substr($s->full_name ?? $s->name ?? 'S', 0, 1)) }}
                                         </span>
                                         <span>{{ $s->full_name ?? $s->name }}</span>
@@ -56,8 +63,8 @@
                                     </span>
                                 </td>
                                 <td class="px-5 py-3.5">
-                                    <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#D1FAE5] text-[#065F46]">
-                                        {{ $s->status ?? 'active' }}
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-bold {{ $statusBadge['class'] }}">
+                                        {{ $statusBadge['label'] }}
                                     </span>
                                 </td>
                                 <td class="px-5 py-3.5 text-right">
@@ -70,14 +77,6 @@
                                            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition">
                                             Edit
                                         </a>
-                                        <form action="{{ url('/client/' . $clientSlug . '/admin/students/' . $s->id) }}"
-                                              method="POST"
-                                              class="inline"
-                                              onsubmit="return confirm('Hapus data santri ini?');">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white border border-red-700 hover:bg-red-700 hover:border-red-800 transition cursor-pointer">Hapus</button>
-                                        </form>
                                     </div>
                                 </td>
                             </tr>

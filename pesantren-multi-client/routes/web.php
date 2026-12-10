@@ -89,3 +89,10 @@ Route::middleware(['auth'])->group(function () {
         return back()->with('success', 'Profil admin berhasil diperbarui.');
     })->name('admin.profile.update.fallback');
 });
+
+Route::middleware(['web', 'auth', 'client', 'role:admin_pesantren'])->group(function () {
+    Route::get('/client/{client}/admin/subjects/{id}/edit', [\App\Http\Controllers\Admin\SubjectController::class, 'edit'])
+        ->name('admin.subjects.edit.direct');
+    Route::put('/client/{client}/admin/subjects/{id}', [\App\Http\Controllers\Admin\SubjectController::class, 'update'])
+        ->name('admin.subjects.update.direct');
+});

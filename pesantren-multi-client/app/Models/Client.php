@@ -10,76 +10,86 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Client extends Model
 {
-    use HasFactory;
-    use SoftDeletes;
+use HasFactory;
+use SoftDeletes;
 
-    protected $fillable = [
-        'name', 'slug', 'status', 'nsp', 'address', 'phone', 'email',
-    ];
+protected $fillable = [
+    'name', 'slug', 'status', 'nsp', 'address', 'phone', 'email',
+];
 
-    protected $casts = [
-        'status' => 'string',
-    ];
+protected $casts = [
+    'status' => 'string',
+];
 
-    // ============ RELASI EXISTING ============
-    public function clientUsers(): HasMany
-    {
-        return $this->hasMany(ClientUser::class);
-    }
+public function clientUsers(): HasMany
+{
+    return $this->hasMany(ClientUser::class);
+}
 
-    public function users(): BelongsToMany
-    {
-        return $this->belongsToMany(User::class, 'client_users')
-                    ->withPivot(['role', 'is_active'])
-                    ->withTimestamps();
-    }
+public function users(): BelongsToMany
+{
+    return $this->belongsToMany(User::class, 'client_users')
+                ->withPivot(['role', 'is_active'])
+                ->withTimestamps();
+}
 
-    // ============ RELASI BARU (untuk scoped binding) ============
-    public function students(): HasMany
-    {
-        return $this->hasMany(Student::class);
-    }
+public function students(): HasMany
+{
+    return $this->hasMany(Student::class);
+}
 
-    public function guardians(): HasMany
-    {
-        return $this->hasMany(Guardian::class);
-    }
+public function guardians(): HasMany
+{
+    return $this->hasMany(Guardian::class);
+}
 
-    public function teachers(): HasMany
-    {
-        return $this->hasMany(Teacher::class);
-    }
+public function teachers(): HasMany
+{
+    return $this->hasMany(Teacher::class);
+}
 
-    public function classes(): HasMany
-    {
-        return $this->hasMany(SchoolClass::class);
-    }
+public function classes(): HasMany
+{
+    return $this->hasMany(SchoolClass::class);
+}
 
-    public function bills(): HasMany
-    {
-        return $this->hasMany(Bill::class);
-    }
+public function subjects(): HasMany
+{
+    return $this->hasMany(Subject::class);
+}
 
-    public function leaveRequests(): HasMany
-    {
-        return $this->hasMany(LeaveRequest::class);
-    }
+public function bills(): HasMany
+{
+    return $this->hasMany(Bill::class);
+}
 
-    // ============ HELPER ============
-    public function isActive(): bool
-    {
-        return $this->status === 'active';
-    }
+public function leaveRequests(): HasMany
+{
+    return $this->hasMany(LeaveRequest::class);
+}
 
-    /** @return HasMany<ClientAdminFee, $this> */
+public function isActive(): bool
+{
+    return $this->status === 'active';
+}
+
 public function adminFees(): HasMany
 {
     return $this->hasMany(ClientAdminFee::class);
 }
 
-/** @return HasMany<ClientBankAccount, $this> */
 public function bankAccounts(): HasMany
 {
     return $this->hasMany(ClientBankAccount::class);
+}
+
+public function resolveRouteBinding($value, $field = null)
+{
+    $column = $field ?? $this->getRouteKeyName();
+
+    return static::query()
+        ->where($column, $value)
+        ->orWhere('slug', $value)
+        ->firstOrFail();
 }
 }

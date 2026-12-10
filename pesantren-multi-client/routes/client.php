@@ -61,3 +61,4 @@ Route::get('test-detail/{id}', function ($id) {
     }
     return "KETEMU: ID={$student->id} | NIS={$student->nis} | Nama={$student->full_name}";
 })->name('test.detail');
+Route::get('academic-recap', function () { return view('admin.academic-recap.index'); })->name('academic-recap.index');

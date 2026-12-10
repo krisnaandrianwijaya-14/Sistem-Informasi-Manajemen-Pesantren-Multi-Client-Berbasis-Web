@@ -1,4 +1,52 @@
-﻿<x-layouts.admin title="Pengaturan Profil Admin">
+<style id="theme-swatch-override">
+    #themePaletteOptions [data-theme-key="emerald"] span[data-theme-swatch] {
+        background: linear-gradient(135deg, #065F46 0%, #34D399 100%) !important;
+    }
+    #themePaletteOptions [data-theme-key="teal"] span[data-theme-swatch] {
+        background: linear-gradient(135deg, #0F766E 0%, #5EEAD4 100%) !important;
+    }
+    #themePaletteOptions [data-theme-key="sky"] span[data-theme-swatch] {
+        background: linear-gradient(135deg, #0369A1 0%, #7DD3FC 100%) !important;
+    }
+    #themePaletteOptions [data-theme-key="rose"] span[data-theme-swatch] {
+        background: linear-gradient(135deg, #9F1239 0%, #FDA4AF 100%) !important;
+    }
+</style>
+<script id="theme-swatch-lock">
+(function () {
+    const SOFT_GRADIENTS = {
+        emerald: 'linear-gradient(135deg, #065F46 0%, #34D399 100%)',
+        teal:    'linear-gradient(135deg, #0F766E 0%, #5EEAD4 100%)',
+        sky:     'linear-gradient(135deg, #0369A1 0%, #7DD3FC 100%)',
+        rose:    'linear-gradient(135deg, #9F1239 0%, #FDA4AF 100%)'
+    };
+
+    function lockSoftSwatches() {
+        document.querySelectorAll('#themePaletteOptions [data-theme-key]').forEach((btn) => {
+            const key = btn.getAttribute('data-theme-key');
+            const grad = SOFT_GRADIENTS[key];
+            const dot = btn.querySelector('span[data-theme-swatch]') || btn.querySelector('span.rounded-full');
+            if (grad && dot) {
+                dot.style.setProperty('background', grad, 'important');
+            }
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', lockSoftSwatches);
+    } else {
+        lockSoftSwatches();
+    }
+
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('#themePaletteOptions [data-theme-key]')) {
+            setTimeout(lockSoftSwatches, 0);
+            setTimeout(lockSoftSwatches, 60);
+        }
+    });
+})();
+</script>
+<x-layouts.admin title="Pengaturan Profil Admin">
     @php
         $clientParam = request()->route('client');
         $clientSlug  = is_object($clientParam) ? ($clientParam->slug ?? 'al-hikmah') : ($clientParam ?? 'al-hikmah');
@@ -106,50 +154,36 @@
                         <label class="block text-xs font-semibold text-slate-700">Warna Aksen Tema</label>
                         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3" id="themePaletteOptions">
                             <button type="button" data-theme-key="emerald"
-                                    class="theme-choice p-3 rounded-xl border-2 border-[#065F46] bg-[#ECFDF5]/80 text-left transition flex items-center gap-2.5 cursor-pointer">
-                                <span class="w-5 h-5 rounded-full bg-gradient-to-br from-[#065F46] to-[#34D399]/80 shrink-0 shadow-2xs"></span>
-                                <span class="text-xs font-bold text-slate-800">Emerald Kalem</span>
+                                    class="theme-choice p-3 rounded-xl border border-slate-200 bg-white hover:border-[#059669]/40 text-left transition flex items-center gap-2.5 cursor-pointer">
+                                <span class="w-5 h-5 rounded-full shrink-0 shadow-2xs"
+                                      data-theme-swatch="true"
+                                      style="background: linear-gradient(135deg, #065F46 0%, #34D399 100%) !important;"></span>
+                                <span class="text-xs font-bold text-slate-800">Emerald Soft</span>
                             </button>
 
                             <button type="button" data-theme-key="teal"
-                                    class="theme-choice p-3 rounded-xl border border-slate-200 bg-white hover:border-[#115E59]/40 text-left transition flex items-center gap-2.5 cursor-pointer">
-                                <span class="w-5 h-5 rounded-full bg-gradient-to-br from-[#115E59] to-[#5EEAD4]/80 shrink-0 shadow-2xs"></span>
-                                <span class="text-xs font-bold text-slate-800">Teal Tenang</span>
+                                    class="theme-choice p-3 rounded-xl border border-slate-200 bg-white hover:border-[#0D9488]/40 text-left transition flex items-center gap-2.5 cursor-pointer">
+                                <span class="w-5 h-5 rounded-full shrink-0 shadow-2xs"
+                                      data-theme-swatch="true"
+                                      style="background: linear-gradient(135deg, #0F766E 0%, #5EEAD4 100%) !important;"></span>
+                                <span class="text-xs font-bold text-slate-800">Teal Soft</span>
                             </button>
 
                             <button type="button" data-theme-key="sky"
-                                    class="theme-choice p-3 rounded-xl border border-slate-200 bg-white hover:border-[#1E3A5F]/40 text-left transition flex items-center gap-2.5 cursor-pointer">
-                                <span class="w-5 h-5 rounded-full bg-gradient-to-br from-[#1E3A5F] to-[#7DD3FC]/80 shrink-0 shadow-2xs"></span>
-                                <span class="text-xs font-bold text-slate-800">Slate Langit</span>
+                                    class="theme-choice p-3 rounded-xl border border-slate-200 bg-white hover:border-[#0284C7]/40 text-left transition flex items-center gap-2.5 cursor-pointer">
+                                <span class="w-5 h-5 rounded-full shrink-0 shadow-2xs"
+                                      data-theme-swatch="true"
+                                      style="background: linear-gradient(135deg, #0369A1 0%, #7DD3FC 100%) !important;"></span>
+                                <span class="text-xs font-bold text-slate-800">Sky Soft</span>
                             </button>
 
                             <button type="button" data-theme-key="rose"
-                                    class="theme-choice p-3 rounded-xl border border-slate-200 bg-white hover:border-[#881337]/40 text-left transition flex items-center gap-2.5 cursor-pointer">
-                                <span class="w-5 h-5 rounded-full bg-gradient-to-br from-[#881337] to-[#FDA4AF]/80 shrink-0 shadow-2xs"></span>
-                                <span class="text-xs font-bold text-slate-800">Rose Lembut</span>
+                                    class="theme-choice p-3 rounded-xl border border-slate-200 bg-white hover:border-[#E11D48]/40 text-left transition flex items-center gap-2.5 cursor-pointer">
+                                <span class="w-5 h-5 rounded-full shrink-0 shadow-2xs"
+                                      data-theme-swatch="true"
+                                      style="background: linear-gradient(135deg, #9F1239 0%, #FDA4AF 100%) !important;"></span>
+                                <span class="text-xs font-bold text-slate-800">Rose Soft</span>
                             </button>
-                        </div>
-                        <input type="hidden" name="theme_color" id="themeColorInput" value="emerald">
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Sudut Kartu &amp; Tombol</label>
-                            <select name="card_radius" id="cardRadiusSelect"
-                                    class="w-full rounded-xl border border-emerald-200/90 bg-[#FAFAFA] text-slate-800 focus:bg-white focus:border-[#059669] px-3.5 py-2.5 text-sm transition outline-none">
-                                <option value="rounded" selected>Membulat Lembut (Default)</option>
-                                <option value="pill-soft">Lebih Membulat (2xl)</option>
-                                <option value="sharp">Lebih Tegas (md)</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kepadatan Ruang Konten</label>
-                            <select name="ui_density" id="uiDensitySelect"
-                                    class="w-full rounded-xl border border-emerald-200/90 bg-[#FAFAFA] text-slate-800 focus:bg-white focus:border-[#059669] px-3.5 py-2.5 text-sm transition outline-none">
-                                <option value="comfortable" selected>Nyaman (Standar)</option>
-                                <option value="compact">Lebih Ringkas</option>
-                            </select>
                         </div>
                     </div>
                 </div>

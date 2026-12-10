@@ -6,19 +6,30 @@
     @endphp
 
     <div class="space-y-6">
-        <div class="bg-gradient-to-r from-[#065F46] via-[#047857] to-[#0F766E] rounded-2xl p-6 text-white shadow-sm flex flex-wrap items-center justify-between gap-4">
-            <div>
-                <span class="inline-block px-3 py-1 rounded-full text-[11px] font-semibold bg-white/15 text-emerald-50 mb-2">
-                    Kurikulum Akademik
-                </span>
-                <h2 class="text-2xl font-bold tracking-tight">Mata Pelajaran</h2>
-                <p class="text-xs sm:text-sm text-emerald-50/95 mt-1">Kelola daftar kitab, mata pelajaran diniyah & umum.</p>
-            </div>
-            <a href="{{ url('/client/' . $clientSlug . '/admin/subjects/create') }}"
-               class="inline-flex items-center gap-2 bg-white text-[#065F46] hover:bg-emerald-50 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-xs transition">
-                <span>+ Tambah Mata Pelajaran</span>
-            </a>
+            <div id="subjects-hero-banner"
+         style="background: linear-gradient(135deg, #065F46 0%, #047857 55%, #0F766E 100%) !important; color: #FFFFFF !important;"
+         class="rounded-2xl p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div style="background: transparent !important; background-color: transparent !important; box-shadow: none !important; color: #FFFFFF !important;"
+             class="space-y-1.5 min-w-0">
+            <span style="display: inline-block; background-color: #022C22 !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; border: 1px solid rgba(255, 255, 255, 0.35) !important; box-shadow: none !important;"
+                  class="px-3 py-1 rounded-full text-[11px] font-semibold mb-1">
+                Kurikulum Akademik
+            </span>
+            <h2 style="background: transparent !important; background-color: transparent !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; box-shadow: none !important;"
+                class="text-2xl font-bold tracking-tight">
+                Mata Pelajaran
+            </h2>
+            <p style="background: transparent !important; background-color: transparent !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; box-shadow: none !important;"
+               class="text-xs sm:text-sm">
+                Kelola daftar kitab, mata pelajaran diniyah &amp; umum.
+            </p>
         </div>
+        <a href="{{ url('/client/' . $clientSlug . '/admin/subjects/create') }}"
+           style="background-color: #FFFFFF !important; color: #064E3B !important; -webkit-text-fill-color: #064E3B !important; box-shadow: none !important;"
+           class="inline-flex items-center gap-2 hover:bg-emerald-50 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shrink-0">
+            <span style="background: transparent !important; color: #064E3B !important; -webkit-text-fill-color: #064E3B !important;">+ Tambah Mata Pelajaran</span>
+        </a>
+    </div>
 
         @if(session('success'))
             <div class="bg-[#D1FAE5] border border-emerald-300 text-[#065F46] px-4 py-3 rounded-xl text-sm font-semibold">
@@ -91,4 +102,39 @@
             <div>{{ $items->links() }}</div>
         @endif
     </div>
+
+
+
+
+<style id="subjects-banner-fix">
+    #subjects-hero-banner,
+    #subjects-hero-banner div,
+    #subjects-hero-banner h2,
+    #subjects-hero-banner p {
+        background-color: transparent !important;
+        box-shadow: none !important;
+        opacity: 1 !important;
+    }
+    #subjects-hero-banner {
+        background: linear-gradient(135deg, #065F46 0%, #047857 55%, #0F766E 100%) !important;
+    }
+    #subjects-hero-banner h2,
+    #subjects-hero-banner p,
+    #subjects-hero-banner span {
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        opacity: 1 !important;
+    }
+    #subjects-hero-banner span {
+        background-color: #022C22 !important;
+        border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    }
+    #subjects-hero-banner a,
+    #subjects-hero-banner a span {
+        background-color: #FFFFFF !important;
+        color: #064E3B !important;
+        -webkit-text-fill-color: #064E3B !important;
+        border: none !important;
+    }
+</style>
 </x-layouts.admin>

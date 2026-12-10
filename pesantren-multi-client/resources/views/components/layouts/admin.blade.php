@@ -75,6 +75,11 @@
                 <span class="w-2 h-2 rounded-full {{ request()->is('*attendance-recap*') ? 'bg-emerald-300' : 'bg-emerald-500/60' }}"></span>
                 <span>Rekap Absensi</span>
             </a>
+    <a href="{{ url('/client/' . $clientSlug . '/admin/academic-recap') }}"
+       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition {{ request()->is('*/admin/academic-recap') ? 'bg-[#065F46] text-white shadow-xs' : 'text-gray-600 hover:bg-emerald-50/70 hover:text-[#065F46]' }}">
+            <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+            <span>Rekap Terpadu</span>
+    </a>
         </div>
 
         <div class="px-4 py-2 border-t border-emerald-100/80 bg-[#ECFDF5]/40 flex items-center justify-between">

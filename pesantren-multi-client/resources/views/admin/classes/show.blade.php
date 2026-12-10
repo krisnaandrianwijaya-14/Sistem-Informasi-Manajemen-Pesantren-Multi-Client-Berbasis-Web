@@ -5,13 +5,13 @@
     @endphp
 
     <div class="space-y-6">
-        <div class="bg-gradient-to-r from-[#065F46] via-[#047857] to-[#0F766E] rounded-2xl p-6 text-white shadow-sm flex flex-wrap items-center justify-between gap-4">
-            <div class="flex items-center gap-4">
-                <div class="w-14 h-14 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-xl font-extrabold">
+        <div class="bg-gradient-to-r from-[#065F46] via-[#047857] to-[#0F766E] rounded-2xl p-6 text-white shadow-sm flex flex-wrap items-center justify-between gap-4" data-class-header="1">
+            <div class="flex items-center gap-4" data-class-header="1">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-950 text-white border border-emerald-200/40 border border-white/25 flex items-center justify-center text-xl font-extrabold" data-class-header="1">
                     {{ strtoupper(substr($class->name ?? 'K', 0, 2)) }}
                 </div>
                 <div>
-                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <div class="flex flex-wrap items-center gap-2 mb-1" data-class-header="1">
                         <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#D1FAE5] text-[#065F46]">
                             {{ $class->academic_year ?? 'Tahun Ajaran' }}
                         </span>
@@ -26,9 +26,9 @@
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2" data-class-header="1">
                 <a href="{{ url('/client/' . $clientSlug . '/admin/classes') }}"
-                   class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white/15 hover:bg-white/25 text-white transition">
+                   class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-950 text-white border border-emerald-200/40 hover:bg-white/25 text-white transition">
                     &larr; Kembali
                 </a>
                 <a href="{{ url('/client/' . $clientSlug . '/admin/classes/' . $class->id . '/edit') }}"
@@ -61,7 +61,7 @@
         </div>
 
         <div class="bg-white rounded-2xl border border-emerald-100 shadow-xs overflow-hidden">
-            <div class="px-5 py-4 bg-gradient-to-r from-[#065F46] via-[#047857] to-[#0F766E] border-b border-emerald-100 flex items-center justify-between">
+            <div class="px-5 py-4 bg-gradient-to-r from-[#065F46] via-[#047857] to-[#0F766E] border-b border-emerald-100 flex items-center justify-between" data-class-header="1">
                 <h3 class="text-sm font-bold text-[#065F46]">Daftar Santri di Kelas Ini</h3>
                 <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#D1FAE5] text-[#065F46]">
                     {{ $class->students->count() }} Santri
@@ -103,4 +103,59 @@
             </div>
         </div>
     </div>
+
+
+
+
+
+<style id="class-show-contrast-fix">
+    /* Kotak inisial UL di kiri atas: latar hijau tua, teks putih */
+    [data-class-header="1"] > div:first-child > div:first-child,
+    [data-class-header="1"] > div:first-child > div:first-child * {
+        background-color: #064E3B !important;
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        opacity: 1 !important;
+    }
+
+    /* Teks identitas kelas (2025/2026, Ula 1A, Wali Kelas) di sebelah kotak UL -> gelap & terbaca jelas */
+    [data-class-header="1"] > div:first-child > div:nth-child(2) h1,
+    [data-class-header="1"] > div:first-child > div:nth-child(2) h2,
+    [data-class-header="1"] > div:first-child > div:nth-child(2) p,
+    [data-class-header="1"] > div:first-child > div:nth-child(2) span {
+        color: #064E3B !important;
+        -webkit-text-fill-color: #064E3B !important;
+        opacity: 1 !important;
+    }
+
+    /* Tombol kanan atas: Kembali (putih), Edit Kelas (kuning/putih), Hapus (hijau/merah) */
+    [data-class-header="1"] a[href*="classes"] {
+        background-color: #FFFFFF !important;
+        color: #1F2937 !important;
+        -webkit-text-fill-color: #1F2937 !important;
+        border: 1px solid #D1D5DB !important;
+        opacity: 1 !important;
+    }
+    [data-class-header="1"] a[href*="edit"] {
+        background-color: #F59E0B !important;
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        border: none !important;
+        opacity: 1 !important;
+    }
+
+    /* Header hijau "Daftar Santri di Kelas Ini" & pill "4 Santri" */
+    [class*="from-[#065F46]"],
+    [class*="bg-[#065F46]"],
+    [class*="bg-[#047857]"] {
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+    }
+    [class*="from-[#065F46]"] > span,
+    [class*="bg-[#065F46]"] > span,
+    [class*="bg-[#047857]"] > span {
+        color: #064E3B !important;
+        -webkit-text-fill-color: #064E3B !important;
+    }
+</style>
 </x-layouts.admin>
