@@ -8,6 +8,21 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style> body { font-family: 'Inter', sans-serif; } </style>
     @livewireStyles
+<style id="sisantri-subtle-bg-waves">
+  [data-sisantri-theme] main,
+  [data-sisantri-theme] .main-content,
+  [data-sisantri-theme] .content-wrapper {
+    position: relative;
+    background-color: var(--theme-soft-bg, #FDF2F8);
+    background-image:
+      radial-gradient(circle at 12% 18%, color-mix(in srgb, var(--theme-primary, #9F1239) 8%, transparent) 0%, transparent 45%),
+      radial-gradient(circle at 88% 82%, color-mix(in srgb, var(--theme-primary, #9F1239) 10%, transparent) 0%, transparent 48%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath fill='%239f1239' fill-opacity='0.045' d='M0,192L60,181.3C120,171,240,149,360,165.3C480,181,600,235,720,245.3C840,256,960,224,1080,197.3C1200,171,1320,149,1380,138.7L1440,128L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat, no-repeat, no-repeat;
+    background-size: 100% 100%, 100% 100%, 100% 210px;
+    background-position: center center, center center, bottom center;
+  }
+</style>
 </head>
 <body class="bg-[#F5F5F5] [background-image:radial-gradient(#065F4614_1px,transparent_1px)] [background-size:18px_18px] text-gray-800 flex h-screen overflow-hidden antialiased">
     @php

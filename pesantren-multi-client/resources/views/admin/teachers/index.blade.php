@@ -6,7 +6,7 @@
     @endphp
 
     <div class="space-y-6">
-        <div class="bg-gradient-to-r from-[#065F46] via-[#047857] to-[#0F766E] rounded-2xl p-6 text-white shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div class="bg-gradient-to-r t-theme-banner rounded-2xl p-6 text-white shadow-sm flex flex-wrap items-center justify-between gap-4">
             <div>
                 <span class="inline-block px-3 py-1 rounded-full text-[11px] font-semibold bg-white/15 text-emerald-50 mb-2">
                     Pengajar Pesantren
@@ -15,26 +15,26 @@
                 <p class="text-xs sm:text-sm text-emerald-50/95 mt-1">Kelola data ustadz, pengajar, dan tenaga kependidikan.</p>
             </div>
             <a href="{{ url('/client/' . $clientSlug . '/admin/teachers/create') }}"
-               class="inline-flex items-center gap-2 bg-white text-[#065F46] hover:bg-emerald-50 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-xs transition">
+               class="inline-flex items-center gap-2 bg-white t-theme-text hover:t-theme-soft px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-xs transition">
                 <span>+ Tambah Data Guru</span>
             </a>
         </div>
 
         @if(session('success'))
-            <div class="bg-[#D1FAE5] border border-emerald-300 text-[#065F46] px-4 py-3 rounded-xl text-sm font-semibold">
+            <div class="t-theme-soft border t-theme-border t-theme-text px-4 py-3 rounded-xl text-sm font-semibold">
                 &#10003; {{ session('success') }}
             </div>
         @endif
 
-        <div class="bg-white rounded-2xl border border-emerald-100 shadow-xs overflow-hidden">
+        <div class="bg-white rounded-2xl border t-theme-border shadow-xs overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left">
-                    <thead class="bg-gradient-to-r from-[#065F46] via-[#047857] to-[#0F766E] border-b border-emerald-100 text-emerald-950 font-semibold tracking-wider">
+                    <thead class="bg-gradient-to-r t-theme-banner border-b t-theme-border t-theme-text font-semibold tracking-wider">
                         <tr>
-                            <th class="px-5 py-3.5 text-[11px] font-bold text-[#065F46] uppercase tracking-wider text-emerald-950 font-semibold tracking-wider">No</th>
-                            <th class="px-5 py-3.5 text-[11px] font-bold text-[#065F46] uppercase tracking-wider text-emerald-950 font-semibold tracking-wider">Informasi Utama</th>
-                            <th class="px-5 py-3.5 text-[11px] font-bold text-[#065F46] uppercase tracking-wider text-emerald-950 font-semibold tracking-wider">Keterangan</th>
-                            <th class="px-5 py-3.5 text-[11px] font-bold text-[#065F46] uppercase tracking-wider text-right text-emerald-950 font-semibold tracking-wider">Aksi</th>
+                            <th class="px-5 py-3.5 text-[11px] font-bold t-theme-text uppercase tracking-wider t-theme-text font-semibold tracking-wider">No</th>
+                            <th class="px-5 py-3.5 text-[11px] font-bold t-theme-text uppercase tracking-wider t-theme-text font-semibold tracking-wider">Informasi Utama</th>
+                            <th class="px-5 py-3.5 text-[11px] font-bold t-theme-text uppercase tracking-wider t-theme-text font-semibold tracking-wider">Keterangan</th>
+                            <th class="px-5 py-3.5 text-[11px] font-bold t-theme-text uppercase tracking-wider text-right t-theme-text font-semibold tracking-wider">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-100 text-sm">
@@ -43,11 +43,11 @@
                                 $mainLabel = $row->name ?? $row->full_name ?? $row->title ?? $row->subject->name ?? ('Item #' . ($idx + 1));
                                 $subLabel = $row->code ?? $row->nip ?? $row->day ?? $row->schoolClass->name ?? '-';
                             @endphp
-                            <tr class="hover:bg-[#ECFDF5]/60 transition">
-                                <td class="px-5 py-3.5 font-semibold text-emerald-100">{{ $idx + 1 }}</td>
+                            <tr class="hover:t-theme-soft/60 transition">
+                                <td class="px-5 py-3.5 font-semibold t-theme-text">{{ $idx + 1 }}</td>
                                 <td class="px-5 py-3.5 font-bold text-gray-900">
                                     <div class="flex items-center gap-2.5">
-                                        <span class="w-8 h-8 rounded-lg bg-[#D1FAE5] text-[#065F46] font-bold text-xs flex items-center justify-center">
+                                        <span class="w-8 h-8 rounded-lg t-theme-soft t-theme-text font-bold text-xs flex items-center justify-center">
                                             {{ strtoupper(substr($mainLabel, 0, 2)) }}
                                         </span>
                                         <span>{{ $mainLabel }}</span>
@@ -79,7 +79,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="px-5 py-10 text-center text-emerald-100">Belum ada data Data Guru.</td>
+                                <td colspan="4" class="px-5 py-10 text-center t-theme-text">Belum ada data Data Guru.</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -91,4 +91,41 @@
             <div>{{ $items->links() }}</div>
         @endif
     </div>
+<style id="teachers-dynamic-theme-sync">
+[data-sisantri-theme] .t-theme-banner,
+[data-sisantri-theme] .t-theme-btn {
+background-image: linear-gradient(135deg, var(--theme-primary, #065F46) 0%, var(--theme-hover, #047857) 100%) !important;
+background-color: var(--theme-primary, #065F46) !important;
+color: #FFFFFF !important;
+-webkit-text-fill-color: #FFFFFF !important;
+}
+[data-sisantri-theme] .t-theme-btn:hover {
+background-color: var(--theme-hover, #047857) !important;
+}
+[data-sisantri-theme] .t-theme-soft {
+background-color: var(--theme-soft-bg, #ECFDF5) !important;
+color: var(--theme-text-accent, #065F46) !important;
+-webkit-text-fill-color: var(--theme-text-accent, #065F46) !important;
+border-color: var(--theme-border-soft, #A7F3D0) !important;
+}
+[data-sisantri-theme] .t-theme-text {
+color: var(--theme-text-accent, #065F46) !important;
+-webkit-text-fill-color: var(--theme-text-accent, #065F46) !important;
+}
+[data-sisantri-theme] .t-theme-border {
+border-color: var(--theme-border-soft, #A7F3D0) !important;
+}
+[data-sisantri-theme] .t-theme-top {
+border-top-color: var(--theme-primary, #065F46) !important;
+}
+[data-sisantri-theme] .t-theme-left {
+border-left-color: var(--theme-primary, #065F46) !important;
+}
+[data-sisantri-theme] .t-theme-dot {
+background-color: var(--theme-primary, #065F46) !important;
+}
+[data-sisantri-theme] .t-theme-input:focus {
+border-color: var(--theme-primary, #059669) !important;
+}
+</style>
 </x-layouts.admin>
