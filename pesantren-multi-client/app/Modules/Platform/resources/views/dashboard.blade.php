@@ -50,13 +50,13 @@
         </div>
 
         <!-- Menunggu Aktivasi -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <p class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Menunggu Aktivasi</p>
-            <div class="flex items-end justify-between mt-2">
-                <h3 class="text-4xl font-extrabold text-gray-900">{{ $pendingClients }}</h3>
-                <span class="text-sm font-bold text-gray-600 bg-gray-100 px-2 py-1 rounded-md">Data Asli</span>
-            </div>
-        </div>
+<a href="{{ route('admin.registrations.index') }}" class="block bg-white rounded-2xl border border-slate-200 p-6 hover:border-emerald-400 transition">
+    <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Menunggu Aktivasi</div>
+    <div class="mt-3 flex items-center justify-between">
+        <span class="text-3xl font-bold text-slate-900">{{ \App\Models\Client::where('status', 'pending')->count() }}</span>
+        <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-50 text-amber-700">Lihat Antrean →</span>
+    </div>
+</a>
 
         <!-- Nonaktif -->
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">

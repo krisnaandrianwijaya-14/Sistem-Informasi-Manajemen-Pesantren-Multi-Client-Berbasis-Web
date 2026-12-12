@@ -60,6 +60,15 @@
             <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-md text-sm font-bold text-white bg-[#065f46] hover:bg-[#047857] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#065f46] transition">
                 Masuk Sekarang
             </button>
+
+            <div class="mt-6 pt-5 border-t border-slate-100 text-center">
+    <p class="text-sm text-slate-600">
+        Pesantren belum terdaftar?
+        <a href="{{ route('tenant.register') }}" class="font-semibold text-emerald-600 hover:text-emerald-700 hover:underline">
+            Daftarkan Pesantren
+        </a>
+    </p>
+</div>
         </form>
 
     </div>

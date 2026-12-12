@@ -34,6 +34,32 @@
                 Data Pesantren
             </a>
               @endif
+
+              @php
+    $pendingCount = \App\Models\Client::where('status', 'pending')->count();
+@endphp
+
+<a href="{{ route('admin.registrations.index') }}"
+   class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition {{ request()->routeIs('admin.registrations.*') ? 'bg-white/15 text-white' : 'text-emerald-100 hover:bg-white/10 hover:text-white' }}">
+    <span class="flex items-center gap-3">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        Verifikasi Pendaftaran
+    </span>
+    @if ($pendingCount > 0)
+        <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-amber-400 text-slate-900">
+            {{ $pendingCount }}
+        </span>
+    @endif
+</a>
+<a href="{{ route('admin.transactions.index') }}"
+   class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition {{ request()->routeIs('admin.transactions.*') ? 'bg-white/15 text-white' : 'text-emerald-100 hover:bg-white/10 hover:text-white' }}">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+    </svg>
+    Riwayat Transaksi
+</a>
         </nav>
 @if(auth()->user()->role === 'platform_admin')
                     <a href="{{ route('admin.users.index') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg transition-colors {{ request()->routeIs('admin.users.*') ? 'bg-[#047857] text-white' : 'text-emerald-100 hover:bg-[#047857]/50 hover:text-white' }}">

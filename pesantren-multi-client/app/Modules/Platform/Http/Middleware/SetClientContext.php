@@ -3,6 +3,7 @@
 namespace App\Modules\Platform\Http\Middleware;
 
 use App\Models\Client;
+use App\Models\Role;
 use App\Modules\Platform\Support\ClientContext;
 use Closure;
 use Illuminate\Http\Request;
@@ -10,6 +11,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Support\Carbon;
 
 class SetClientContext
 {
@@ -18,20 +20,12 @@ class SetClientContext
         $clientParam = $request->route('client');
 
         if ($clientParam) {
-            if ($clientParam instanceof Client) {
-                $client = $clientParam;
+            $client = $clientParam instanceof Client
+                ? $clientParam
+                : Client::where('slug', $clientParam)->firstOrFail();
 
-                if (isset($client->status) && $client->status !== 'active') {
-                    abort(404);
-                }
-            } else {
-                $query = Client::where('slug', $clientParam);
-
-                if (Schema::hasColumn('clients', 'status')) {
-                    $query->where('status', 'active');
-                }
-
-                $client = $query->firstOrFail();
+            if (in_array($client->status, ['pending', 'rejected'], true)) {
+                abort(404);
             }
 
             /** @var \App\Models\User|null $user */
@@ -43,6 +37,27 @@ class SetClientContext
             }
 
             app(ClientContext::class)->set($client);
+
+            $trialEndsAt = $client->trial_ends_at ? Carbon::parse($client->trial_ends_at) : null;
+            $subscriptionEndsAt = $client->subscription_ends_at ? Carbon::parse($client->subscription_ends_at) : null;
+
+            if ($client->status === 'trial' && $client->trial_ends_at?->isPast()) {
+                $client->update(['status' => 'expired']);
+            } elseif ($client->status === 'active' && $client->subscription_ends_at?->isPast()) {
+                $client->update(['status' => 'expired']);
+            }
+
+            if ($client->status === 'expired') {
+                $role = $user->roleForClient($client);
+
+                if ($role === Role::ADMIN_PESANTREN) {
+                    if (! $request->routeIs('client.billing*')) {
+                        return redirect()->route('client.billing', ['client' => $client->slug]);
+                    }
+                } elseif (! $request->routeIs('client.suspended')) {
+                    return redirect()->route('client.suspended', ['client' => $client->slug]);
+                }
+            }
         }
 
         return $next($request);

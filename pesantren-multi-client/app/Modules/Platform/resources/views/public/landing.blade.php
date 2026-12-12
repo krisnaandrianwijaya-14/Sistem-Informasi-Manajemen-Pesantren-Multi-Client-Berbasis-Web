@@ -27,7 +27,7 @@
                     <a href="#fitur" class="text-gray-600 hover:text-green-600 font-medium transition">Fitur</a>
                     <a href="#tentang" class="text-gray-600 hover:text-green-600 font-medium transition">Tentang Kami</a>
                     <a href="{{ route('login') }}" class="px-6 py-2.5 rounded-lg bg-green-600 text-white font-semibold hover:bg-green-700 transition shadow-md hover:shadow-lg">
-                        Masuk Sistem
+                        Login/Registrasi
                     </a>
                 </div>
             </div>
@@ -49,7 +49,7 @@
                         </p>
                         <div class="mt-5 sm:mt-8 sm:flex sm:justify-center lg:justify-start">
                             <div class="rounded-md shadow">
-                                <a href="https://wa.me/6281234567890" class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-green-600 hover:bg-green-700 md:py-4 md:text-lg md:px-10 transition">
+                                <a href="https://wa.me/6287818731472" class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-green-600 hover:bg-green-700 md:py-4 md:text-lg md:px-10 transition">
                                     Konsultasi Gratis
                                 </a>
                             </div>
