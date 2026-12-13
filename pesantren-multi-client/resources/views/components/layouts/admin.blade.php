@@ -184,7 +184,7 @@
                 </div>
             </div>
 
-            <button type="submit" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white border border-red-700 hover:bg-red-700 hover:border-red-800 transition cursor-pointer">Hapus</button>
+            <button type="submit" style="background-color:#ffffff !important;color:#0f172a !important;border:1px solid #94a3b8 !important;" class="rounded-lg px-3.5 py-1.5 text-xs font-bold hover:bg-slate-100 transition cursor-pointer">Terapkan</button>
             </div>
         </div>
     </div>
@@ -2266,39 +2266,25 @@
 <script>
 (function () {
     function fixEntriAbsensiHarianButton() {
-        const rootStyle = getComputedStyle(document.documentElement);
-        const softBg = rootStyle.getPropertyValue('--theme-soft-bg').trim() || '#ECFDF5';
-        const borderSoft = rootStyle.getPropertyValue('--theme-border-soft').trim() || '#A7F3D0';
-        const textAccent = rootStyle.getPropertyValue('--theme-text-accent').trim() || '#064E3B';
+    const parts = window.location.pathname.split('/').filter(Boolean);
+    const clientIdx = parts.indexOf('client');
+    const clientSlug = (clientIdx !== -1 && parts[clientIdx + 1]) ? parts[clientIdx + 1] : 'al-hikmah';
+    const targetUrl = '/client/' + clientSlug + '/admin/attendance/1';
 
-        document.querySelectorAll('a, button').forEach(btn => {
-            if (btn.closest('#themePaletteOptions') || btn.closest('aside')) return;
-            const txt = (btn.textContent || '').trim();
-            if (!/Entri\s+Absensi\s+Harian/i.test(txt)) return;
-
-            btn.style.setProperty('display', 'inline-flex', 'important');
-            btn.style.setProperty('align-items', 'center', 'important');
-            btn.style.setProperty('gap', '8px', 'important');
-            btn.style.setProperty('background-color', softBg, 'important');
-            btn.style.setProperty('background-image', 'none', 'important');
-            btn.style.setProperty('color', textAccent, 'important');
-            btn.style.setProperty('border', `1.5px solid ${borderSoft}`, 'important');
-            btn.style.setProperty('border-radius', '12px', 'important');
-            btn.style.setProperty('padding', '8px 14px', 'important');
-            btn.style.setProperty('font-weight', '700', 'important');
-            btn.style.setProperty('opacity', '1', 'important');
-            btn.style.setProperty('box-shadow', '0 4px 12px rgba(15, 23, 42, 0.14)', 'important');
-
-            btn.querySelectorAll('*').forEach(ch => {
-                ch.style.setProperty('background', 'transparent', 'important');
-                ch.style.setProperty('background-image', 'none', 'important');
-                ch.style.setProperty('color', textAccent, 'important');
-                ch.style.setProperty('stroke', textAccent, 'important');
-                ch.style.setProperty('fill', textAccent, 'important');
-                ch.style.setProperty('opacity', '1', 'important');
-                if (ch.tagName !== 'SVG' && ch.tagName !== 'PATH' && ch.tagName !== 'CIRCLE') {
-                    ch.style.setProperty('font-weight', '700', 'important');
-                }
+    document.querySelectorAll('a, button').forEach(function (el) {
+        const txt = (el.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+        if (txt.includes('entri absensi harian')) {
+            if (el.tagName === 'A') {
+                el.setAttribute('href', targetUrl);
+            }
+            el.onclick = function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                window.location.assign(targetUrl);
+            };
+        }
+    });
+}
             });
         });
     }
@@ -2786,7 +2772,71 @@
 
         const { softBg, borderSoft, textAccent } = getSoftColors();
 
-        // 1. Jika header memakai <table><thead>
+        // 1. Jika header memakai @php
+$selectedClassId = trim((string) request()->query('class_id', ''));
+$allClassesForFilter = \Illuminate\Support\Facades\DB::table('classes')->orderBy('name')->pluck('name', 'id');
+
+$targetCollection = $items ?? $schedules ?? $jadwals ?? collect();
+$rawList = method_exists($targetCollection, 'getCollection') ? $targetCollection->getCollection() : collect($targetCollection);
+
+if ($selectedClassId !== '') {
+    $rawList = $rawList->filter(function ($item) use ($selectedClassId) {
+        $candidates = [
+            data_get($item, 'class_id'),
+            data_get($item, 'school_class_id'),
+            data_get($item, 'kelas_id'),
+            data_get($item, 'schoolClass.id'),
+            data_get($item, 'class.id'),
+            data_get($item, 'kelas.id'),
+        ];
+        foreach ($candidates as $cand) {
+            if ($cand !== null && (string) $cand === $selectedClassId) {
+                return true;
+            }
+        }
+        return false;
+    })->values();
+
+    if (method_exists($targetCollection, 'setCollection')) {
+        $targetCollection->setCollection($rawList);
+        $items = $targetCollection;
+    } else {
+        $items = $rawList;
+    }
+}
+@endphp
+
+<form method="GET" action="{{ request()->url() }}" class="sisantri-class-filter-bar mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+<div class="flex flex-wrap items-center gap-2.5">
+    <label for="filter_class_id" class="text-xs font-bold uppercase tracking-wider text-slate-700">
+        Filter Kelas:
+    </label>
+    <select id="filter_class_id" name="class_id" onchange="this.form.submit()"
+            class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-900 focus:border-blue-600 focus:outline-none">
+        <option value="">Semua Kelas</option>
+        @foreach($allClassesForFilter as $clsId => $clsName)
+            <option value="{{ $clsId }}" {{ $selectedClassId === (string) $clsId ? 'selected' : '' }}>
+                {{ $clsName }}
+            </option>
+        @endforeach
+    </select>
+    <button type="submit" style="background-color:#ffffff !important;color:#0f172a !important;border:1px solid #94a3b8 !important;" class="rounded-lg px-3.5 py-1.5 text-xs font-bold hover:bg-slate-100 transition cursor-pointer">Terapkan</button>
+    @if($selectedClassId !== '')
+        <a href="{{ request()->url() }}"
+           style="background-color:#ffffff;color:#1e293b;"
+           class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold hover:bg-slate-100 transition">
+            Reset
+        </a>
+    @endif
+</div>
+
+@if($selectedClassId !== '' && isset($allClassesForFilter[$selectedClassId]))
+    <div class="text-xs text-slate-700">
+        Menampilkan kelas: <strong class="text-slate-900">{{ $allClassesForFilter[$selectedClassId] }}</strong>
+    </div>
+@endif
+</form>
+<table><thead>
         main.querySelectorAll('table').forEach(table => {
             const thead = table.querySelector('thead');
             if (thead) {
@@ -2826,7 +2876,71 @@
             });
         });
 
-        // 2. Jika header tabel memakai struktur non-<table> (misalnya div/grid/flex yang memuat "INFORMASI UTAMA" dan "KETERANGAN")
+        // 2. Jika header tabel memakai struktur non-@php
+$selectedClassId = trim((string) request()->query('class_id', ''));
+$allClassesForFilter = \Illuminate\Support\Facades\DB::table('classes')->orderBy('name')->pluck('name', 'id');
+
+$targetCollection = $items ?? $schedules ?? $jadwals ?? collect();
+$rawList = method_exists($targetCollection, 'getCollection') ? $targetCollection->getCollection() : collect($targetCollection);
+
+if ($selectedClassId !== '') {
+    $rawList = $rawList->filter(function ($item) use ($selectedClassId) {
+        $candidates = [
+            data_get($item, 'class_id'),
+            data_get($item, 'school_class_id'),
+            data_get($item, 'kelas_id'),
+            data_get($item, 'schoolClass.id'),
+            data_get($item, 'class.id'),
+            data_get($item, 'kelas.id'),
+        ];
+        foreach ($candidates as $cand) {
+            if ($cand !== null && (string) $cand === $selectedClassId) {
+                return true;
+            }
+        }
+        return false;
+    })->values();
+
+    if (method_exists($targetCollection, 'setCollection')) {
+        $targetCollection->setCollection($rawList);
+        $items = $targetCollection;
+    } else {
+        $items = $rawList;
+    }
+}
+@endphp
+
+<form method="GET" action="{{ request()->url() }}" class="sisantri-class-filter-bar mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+<div class="flex flex-wrap items-center gap-2.5">
+    <label for="filter_class_id" class="text-xs font-bold uppercase tracking-wider text-slate-700">
+        Filter Kelas:
+    </label>
+    <select id="filter_class_id" name="class_id" onchange="this.form.submit()"
+            class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-900 focus:border-blue-600 focus:outline-none">
+        <option value="">Semua Kelas</option>
+        @foreach($allClassesForFilter as $clsId => $clsName)
+            <option value="{{ $clsId }}" {{ $selectedClassId === (string) $clsId ? 'selected' : '' }}>
+                {{ $clsName }}
+            </option>
+        @endforeach
+    </select>
+    <button type="submit" style="background-color:#ffffff !important;color:#0f172a !important;border:1px solid #94a3b8 !important;" class="rounded-lg px-3.5 py-1.5 text-xs font-bold hover:bg-slate-100 transition cursor-pointer">Terapkan</button>
+    @if($selectedClassId !== '')
+        <a href="{{ request()->url() }}"
+           style="background-color:#ffffff;color:#1e293b;"
+           class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold hover:bg-slate-100 transition">
+            Reset
+        </a>
+    @endif
+</div>
+
+@if($selectedClassId !== '' && isset($allClassesForFilter[$selectedClassId]))
+    <div class="text-xs text-slate-700">
+        Menampilkan kelas: <strong class="text-slate-900">{{ $allClassesForFilter[$selectedClassId] }}</strong>
+    </div>
+@endif
+</form>
+<table> (misalnya div/grid/flex yang memuat "INFORMASI UTAMA" dan "KETERANGAN")
         main.querySelectorAll('div, section').forEach(el => {
             if (el.closest('table') || el.closest('aside')) return;
             const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
@@ -2855,7 +2969,71 @@
             });
         });
 
-        // 3. Perbaiki angka nomor urut di luar <table> jika ada
+        // 3. Perbaiki angka nomor urut di luar @php
+$selectedClassId = trim((string) request()->query('class_id', ''));
+$allClassesForFilter = \Illuminate\Support\Facades\DB::table('classes')->orderBy('name')->pluck('name', 'id');
+
+$targetCollection = $items ?? $schedules ?? $jadwals ?? collect();
+$rawList = method_exists($targetCollection, 'getCollection') ? $targetCollection->getCollection() : collect($targetCollection);
+
+if ($selectedClassId !== '') {
+    $rawList = $rawList->filter(function ($item) use ($selectedClassId) {
+        $candidates = [
+            data_get($item, 'class_id'),
+            data_get($item, 'school_class_id'),
+            data_get($item, 'kelas_id'),
+            data_get($item, 'schoolClass.id'),
+            data_get($item, 'class.id'),
+            data_get($item, 'kelas.id'),
+        ];
+        foreach ($candidates as $cand) {
+            if ($cand !== null && (string) $cand === $selectedClassId) {
+                return true;
+            }
+        }
+        return false;
+    })->values();
+
+    if (method_exists($targetCollection, 'setCollection')) {
+        $targetCollection->setCollection($rawList);
+        $items = $targetCollection;
+    } else {
+        $items = $rawList;
+    }
+}
+@endphp
+
+<form method="GET" action="{{ request()->url() }}" class="sisantri-class-filter-bar mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+<div class="flex flex-wrap items-center gap-2.5">
+    <label for="filter_class_id" class="text-xs font-bold uppercase tracking-wider text-slate-700">
+        Filter Kelas:
+    </label>
+    <select id="filter_class_id" name="class_id" onchange="this.form.submit()"
+            class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-900 focus:border-blue-600 focus:outline-none">
+        <option value="">Semua Kelas</option>
+        @foreach($allClassesForFilter as $clsId => $clsName)
+            <option value="{{ $clsId }}" {{ $selectedClassId === (string) $clsId ? 'selected' : '' }}>
+                {{ $clsName }}
+            </option>
+        @endforeach
+    </select>
+    <button type="submit" style="background-color:#ffffff !important;color:#0f172a !important;border:1px solid #94a3b8 !important;" class="rounded-lg px-3.5 py-1.5 text-xs font-bold hover:bg-slate-100 transition cursor-pointer">Terapkan</button>
+    @if($selectedClassId !== '')
+        <a href="{{ request()->url() }}"
+           style="background-color:#ffffff;color:#1e293b;"
+           class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold hover:bg-slate-100 transition">
+            Reset
+        </a>
+    @endif
+</div>
+
+@if($selectedClassId !== '' && isset($allClassesForFilter[$selectedClassId]))
+    <div class="text-xs text-slate-700">
+        Menampilkan kelas: <strong class="text-slate-900">{{ $allClassesForFilter[$selectedClassId] }}</strong>
+    </div>
+@endif
+</form>
+<table> jika ada
         main.querySelectorAll('div, span').forEach(el => {
             if (el.closest('table') || el.closest('thead') || el.closest('a, button')) return;
             const txt = (el.textContent || '').trim();
@@ -2948,7 +3126,71 @@
 
         const { softBg, borderSoft, textAccent } = getThemeSoftVars();
 
-        // 1. Struktur <table>
+        // 1. Struktur @php
+$selectedClassId = trim((string) request()->query('class_id', ''));
+$allClassesForFilter = \Illuminate\Support\Facades\DB::table('classes')->orderBy('name')->pluck('name', 'id');
+
+$targetCollection = $items ?? $schedules ?? $jadwals ?? collect();
+$rawList = method_exists($targetCollection, 'getCollection') ? $targetCollection->getCollection() : collect($targetCollection);
+
+if ($selectedClassId !== '') {
+    $rawList = $rawList->filter(function ($item) use ($selectedClassId) {
+        $candidates = [
+            data_get($item, 'class_id'),
+            data_get($item, 'school_class_id'),
+            data_get($item, 'kelas_id'),
+            data_get($item, 'schoolClass.id'),
+            data_get($item, 'class.id'),
+            data_get($item, 'kelas.id'),
+        ];
+        foreach ($candidates as $cand) {
+            if ($cand !== null && (string) $cand === $selectedClassId) {
+                return true;
+            }
+        }
+        return false;
+    })->values();
+
+    if (method_exists($targetCollection, 'setCollection')) {
+        $targetCollection->setCollection($rawList);
+        $items = $targetCollection;
+    } else {
+        $items = $rawList;
+    }
+}
+@endphp
+
+<form method="GET" action="{{ request()->url() }}" class="sisantri-class-filter-bar mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+<div class="flex flex-wrap items-center gap-2.5">
+    <label for="filter_class_id" class="text-xs font-bold uppercase tracking-wider text-slate-700">
+        Filter Kelas:
+    </label>
+    <select id="filter_class_id" name="class_id" onchange="this.form.submit()"
+            class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-900 focus:border-blue-600 focus:outline-none">
+        <option value="">Semua Kelas</option>
+        @foreach($allClassesForFilter as $clsId => $clsName)
+            <option value="{{ $clsId }}" {{ $selectedClassId === (string) $clsId ? 'selected' : '' }}>
+                {{ $clsName }}
+            </option>
+        @endforeach
+    </select>
+    <button type="submit" style="background-color:#ffffff !important;color:#0f172a !important;border:1px solid #94a3b8 !important;" class="rounded-lg px-3.5 py-1.5 text-xs font-bold hover:bg-slate-100 transition cursor-pointer">Terapkan</button>
+    @if($selectedClassId !== '')
+        <a href="{{ request()->url() }}"
+           style="background-color:#ffffff;color:#1e293b;"
+           class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold hover:bg-slate-100 transition">
+            Reset
+        </a>
+    @endif
+</div>
+
+@if($selectedClassId !== '' && isset($allClassesForFilter[$selectedClassId]))
+    <div class="text-xs text-slate-700">
+        Menampilkan kelas: <strong class="text-slate-900">{{ $allClassesForFilter[$selectedClassId] }}</strong>
+    </div>
+@endif
+</form>
+<table>
         main.querySelectorAll('table').forEach(table => {
             const thead = table.querySelector('thead');
             if (thead) {
@@ -2970,7 +3212,71 @@
             });
         });
 
-        // 2. Struktur non-<table> (misal div/flex/grid header yang memuat "INFORMASI UTAMA" dan "KETERANGAN")
+        // 2. Struktur non-@php
+$selectedClassId = trim((string) request()->query('class_id', ''));
+$allClassesForFilter = \Illuminate\Support\Facades\DB::table('classes')->orderBy('name')->pluck('name', 'id');
+
+$targetCollection = $items ?? $schedules ?? $jadwals ?? collect();
+$rawList = method_exists($targetCollection, 'getCollection') ? $targetCollection->getCollection() : collect($targetCollection);
+
+if ($selectedClassId !== '') {
+    $rawList = $rawList->filter(function ($item) use ($selectedClassId) {
+        $candidates = [
+            data_get($item, 'class_id'),
+            data_get($item, 'school_class_id'),
+            data_get($item, 'kelas_id'),
+            data_get($item, 'schoolClass.id'),
+            data_get($item, 'class.id'),
+            data_get($item, 'kelas.id'),
+        ];
+        foreach ($candidates as $cand) {
+            if ($cand !== null && (string) $cand === $selectedClassId) {
+                return true;
+            }
+        }
+        return false;
+    })->values();
+
+    if (method_exists($targetCollection, 'setCollection')) {
+        $targetCollection->setCollection($rawList);
+        $items = $targetCollection;
+    } else {
+        $items = $rawList;
+    }
+}
+@endphp
+
+<form method="GET" action="{{ request()->url() }}" class="sisantri-class-filter-bar mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+<div class="flex flex-wrap items-center gap-2.5">
+    <label for="filter_class_id" class="text-xs font-bold uppercase tracking-wider text-slate-700">
+        Filter Kelas:
+    </label>
+    <select id="filter_class_id" name="class_id" onchange="this.form.submit()"
+            class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-900 focus:border-blue-600 focus:outline-none">
+        <option value="">Semua Kelas</option>
+        @foreach($allClassesForFilter as $clsId => $clsName)
+            <option value="{{ $clsId }}" {{ $selectedClassId === (string) $clsId ? 'selected' : '' }}>
+                {{ $clsName }}
+            </option>
+        @endforeach
+    </select>
+    <button type="submit" style="background-color:#ffffff !important;color:#0f172a !important;border:1px solid #94a3b8 !important;" class="rounded-lg px-3.5 py-1.5 text-xs font-bold hover:bg-slate-100 transition cursor-pointer">Terapkan</button>
+    @if($selectedClassId !== '')
+        <a href="{{ request()->url() }}"
+           style="background-color:#ffffff;color:#1e293b;"
+           class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold hover:bg-slate-100 transition">
+            Reset
+        </a>
+    @endif
+</div>
+
+@if($selectedClassId !== '' && isset($allClassesForFilter[$selectedClassId]))
+    <div class="text-xs text-slate-700">
+        Menampilkan kelas: <strong class="text-slate-900">{{ $allClassesForFilter[$selectedClassId] }}</strong>
+    </div>
+@endif
+</form>
+<table> (misal div/flex/grid header yang memuat "INFORMASI UTAMA" dan "KETERANGAN")
         main.querySelectorAll('div, section, header').forEach(box => {
             if (box.closest('table') || box.closest('aside')) return;
             const normText = (box.textContent || '').replace(/\s+/g, ' ').trim();
@@ -3000,7 +3306,71 @@
             });
         });
 
-        // 3. Angka nomor urut di luar <table> (1, 2, 3, ...)
+        // 3. Angka nomor urut di luar @php
+$selectedClassId = trim((string) request()->query('class_id', ''));
+$allClassesForFilter = \Illuminate\Support\Facades\DB::table('classes')->orderBy('name')->pluck('name', 'id');
+
+$targetCollection = $items ?? $schedules ?? $jadwals ?? collect();
+$rawList = method_exists($targetCollection, 'getCollection') ? $targetCollection->getCollection() : collect($targetCollection);
+
+if ($selectedClassId !== '') {
+    $rawList = $rawList->filter(function ($item) use ($selectedClassId) {
+        $candidates = [
+            data_get($item, 'class_id'),
+            data_get($item, 'school_class_id'),
+            data_get($item, 'kelas_id'),
+            data_get($item, 'schoolClass.id'),
+            data_get($item, 'class.id'),
+            data_get($item, 'kelas.id'),
+        ];
+        foreach ($candidates as $cand) {
+            if ($cand !== null && (string) $cand === $selectedClassId) {
+                return true;
+            }
+        }
+        return false;
+    })->values();
+
+    if (method_exists($targetCollection, 'setCollection')) {
+        $targetCollection->setCollection($rawList);
+        $items = $targetCollection;
+    } else {
+        $items = $rawList;
+    }
+}
+@endphp
+
+<form method="GET" action="{{ request()->url() }}" class="sisantri-class-filter-bar mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+<div class="flex flex-wrap items-center gap-2.5">
+    <label for="filter_class_id" class="text-xs font-bold uppercase tracking-wider text-slate-700">
+        Filter Kelas:
+    </label>
+    <select id="filter_class_id" name="class_id" onchange="this.form.submit()"
+            class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-900 focus:border-blue-600 focus:outline-none">
+        <option value="">Semua Kelas</option>
+        @foreach($allClassesForFilter as $clsId => $clsName)
+            <option value="{{ $clsId }}" {{ $selectedClassId === (string) $clsId ? 'selected' : '' }}>
+                {{ $clsName }}
+            </option>
+        @endforeach
+    </select>
+    <button type="submit" style="background-color:#ffffff !important;color:#0f172a !important;border:1px solid #64748b !important;opacity:1 !important;" class="rounded-lg px-3.5 py-1.5 text-xs font-bold hover:bg-slate-100 transition cursor-pointer">Terapkan</button>
+    @if($selectedClassId !== '')
+        <a href="{{ request()->url() }}"
+           style="background-color:#ffffff;color:#1e293b;"
+           class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold hover:bg-slate-100 transition">
+            Reset
+        </a>
+    @endif
+</div>
+
+@if($selectedClassId !== '' && isset($allClassesForFilter[$selectedClassId]))
+    <div class="text-xs text-slate-700">
+        Menampilkan kelas: <strong class="text-slate-900">{{ $allClassesForFilter[$selectedClassId] }}</strong>
+    </div>
+@endif
+</form>
+<table> (1, 2, 3, ...)
         main.querySelectorAll('div, span, p').forEach(el => {
             if (el.closest('table') || el.closest('thead') || el.closest('a, button')) return;
             const txt = (el.textContent || '').trim();
@@ -3103,5 +3473,322 @@ main table tbody tr td:first-child * {
         -webkit-text-fill-color: #FFFFFF !important;
     }
 </style>
+<script id="admin-attendance-guard">
+(function () {
+    function getAdminAttendanceUrl() {
+        const parts = window.location.pathname.split('/').filter(Boolean);
+        const idx = parts.indexOf('client');
+        const slug = (idx !== -1 && parts[idx + 1]) ? parts[idx + 1] : 'al-hikmah';
+        return '/client/' + slug + '/admin/attendance/1';
+    }
+
+    function rewriteEntriButton() {
+        const target = getAdminAttendanceUrl();
+        document.querySelectorAll('a, button').forEach(function (el) {
+            const label = (el.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+            const href = (el.getAttribute('href') || '').toLowerCase();
+            if (label.includes('entri absensi harian') || href.includes('guru/schedules')) {
+                if (el.tagName === 'A') {
+                    el.setAttribute('href', target);
+                }
+                el.setAttribute('data-href', target);
+            }
+        });
+    }
+
+    document.addEventListener('click', function (e) {
+        if (!window.location.pathname.includes('/admin/')) return;
+        const el = e.target && e.target.closest ? e.target.closest('a, button, [role="button"]') : null;
+        if (!el) return;
+
+        const label = (el.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+        const href = (el.getAttribute('href') || el.getAttribute('data-href') || '').toLowerCase();
+
+        if (label.includes('entri absensi harian') || href.includes('guru/schedules')) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (typeof e.stopImmediatePropagation === 'function') {
+                e.stopImmediatePropagation();
+            }
+            window.location.assign(getAdminAttendanceUrl());
+        }
+    }, true);
+
+    rewriteEntriButton();
+    document.addEventListener('DOMContentLoaded', rewriteEntriButton);
+    window.addEventListener('load', rewriteEntriButton);
+    setTimeout(rewriteEntriButton, 200);
+})();
+</script>
+<script id="hard-redirect-guard">
+(function () {
+function getTarget() {
+    const parts = window.location.pathname.split('/').filter(Boolean);
+    const idx = parts.indexOf('client');
+    const slug = (idx !== -1 && parts[idx + 1]) ? parts[idx + 1] : 'al-hikmah';
+    return '/client/' + slug + '/admin/attendance/1';
+}
+
+const origAssign = window.location.assign.bind(window.location);
+const origReplace = window.location.replace.bind(window.location);
+
+window.location.assign = function (url) {
+    if (window.location.pathname.includes('/admin/') && String(url).includes('/guru/schedules')) {
+        return origAssign(getTarget());
+    }
+    return origAssign(url);
+};
+
+window.location.replace = function (url) {
+    if (window.location.pathname.includes('/admin/') && String(url).includes('/guru/schedules')) {
+        return origReplace(getTarget());
+    }
+    return origReplace(url);
+};
+
+document.addEventListener('click', function (e) {
+    if (!window.location.pathname.includes('/admin/')) return;
+    const a = e.target && e.target.closest ? e.target.closest('a') : null;
+    if (!a) return;
+    const txt = (a.textContent || '').toLowerCase();
+    const href = (a.getAttribute('href') || '').toLowerCase();
+    if (txt.includes('entri absensi harian') || href.includes('guru/schedules')) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+        origAssign(getTarget());
+    }
+}, true);
+})();
+</script>
+<style id="sisantri-modal-delete-fix">
+[role="dialog"], [role="dialog"] *,
+.modal, .modal *,
+[id*="modal" i], [id*="modal" i] *,
+[class*="modal" i], [class*="modal" i] * {
+    opacity: 1 !important;
+}
+[role="dialog"] button, .modal button, [id*="modal" i] button, [class*="modal" i] button {
+    color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
+}
+[role="dialog"] button[type="submit"],
+[role="dialog"] .btn-danger,
+[role="dialog"] [data-confirm],
+.modal button[type="submit"],
+.modal .btn-danger,
+[id*="modal" i] button[type="submit"],
+[class*="modal" i] button[type="submit"] {
+    background-color: #DC2626 !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+</style>
+<script id="sisantri-modal-delete-guard">
+(function () {
+let pendingDeleteForm = null;
+
+document.addEventListener('click', function (e) {
+    const btn = e.target && e.target.closest ? e.target.closest('button, a, [role="button"]') : null;
+    if (!btn) return;
+
+    const form = btn.closest('form');
+    const txt = (btn.textContent || '').trim().toLowerCase();
+
+    if (form && (form.querySelector('input[name="_method"][value="DELETE"]') || /\/subjects\/\d+/.test(form.action || ''))) {
+        pendingDeleteForm = form;
+    }
+
+    if (pendingDeleteForm && /^(hapus|delete|ya,\s*hapus|konfirmasi)$/i.test(txt) && !form) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof pendingDeleteForm.requestSubmit === 'function') {
+            pendingDeleteForm.requestSubmit();
+        } else {
+            pendingDeleteForm.submit();
+        }
+        pendingDeleteForm = null;
+    }
+}, true);
+})();
+</script>
+
+
+
+
+<script id="sisantri-direct-delete-fix">
+(function () {
+let targetForm = null;
+let watchTimer = null;
+
+function killAllOtherCenterOverlays() {
+    const centerModal = document.getElementById('sisantri-center-delete-modal');
+    const vw = window.innerWidth || document.documentElement.clientWidth || 1280;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 720;
+
+    document.querySelectorAll('div, section, aside, dialog, [role="dialog"]').forEach(function (el) {
+        if (!el) return;
+        if (el === centerModal || (centerModal && centerModal.contains(el))) return;
+        if (el.id === 'app' || el.tagName === 'MAIN' || el.tagName === 'BODY' || el.tagName === 'HTML') return;
+
+        const st = getComputedStyle(el);
+        const rect = el.getBoundingClientRect();
+        const isFloating = st.position === 'fixed' || st.position === 'absolute';
+        const isCenterish = rect.width > 120 && rect.width < vw * 0.85 && rect.height > 60 && rect.height < vh * 0.75;
+        const text = (el.textContent || '').trim();
+        const looksLikeDeleteDialog = /KONFIRMASI\s+HAPUS|Yakin\s+ingin\s+menghapus/i.test(text) && rect.height < 360;
+
+        if ((isFloating && isCenterish && el.children.length > 0 && !el.closest('table')) || looksLikeDeleteDialog) {
+            el.style.setProperty('display', 'none', 'important');
+            el.style.setProperty('visibility', 'hidden', 'important');
+            el.style.setProperty('opacity', '0', 'important');
+            el.style.setProperty('pointer-events', 'none', 'important');
+        }
+    });
+}
+
+function startWatch() {
+    if (watchTimer) clearInterval(watchTimer);
+    killAllOtherCenterOverlays();
+    let count = 0;
+    watchTimer = setInterval(function () {
+        killAllOtherCenterOverlays();
+        count++;
+        if (count >= 30) {
+            clearInterval(watchTimer);
+            watchTimer = null;
+        }
+    }, 50);
+}
+
+function ensureModal() {
+    let modal = document.getElementById('sisantri-center-delete-modal');
+    if (modal) return modal;
+
+    modal = document.createElement('div');
+    modal.id = 'sisantri-center-delete-modal';
+    modal.setAttribute('style', 'position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,0.55);');
+    modal.innerHTML = ''
+        + '<div style="width:100%;max-width:400px;background:#FFFFFF;color:#111827;border-radius:16px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,0.3);border:1px solid #E5E7EB;opacity:1;">'
+        + '  <h3 style="margin:0 0 8px 0;font-size:18px;font-weight:700;color:#111827;-webkit-text-fill-color:#111827;">Konfirmasi Hapus</h3>'
+        + '  <p style="margin:0 0 20px 0;font-size:14px;color:#374151;-webkit-text-fill-color:#374151;">Yakin ingin menghapus data ini?</p>'
+        + '  <div style="display:flex;justify-content:flex-end;gap:10px;">'
+        + '    <button type="button" id="sisantri-btn-batal" style="padding:9px 16px;border-radius:10px;border:1px solid #9CA3AF;background:#F3F4F6;color:#111827;-webkit-text-fill-color:#111827;font-size:13px;font-weight:700;cursor:pointer;">Batal</button>'
+        + '    <button type="button" id="sisantri-btn-hapus" style="padding:9px 18px;border-radius:10px;border:1px solid #B91C1C;background:#DC2626;color:#FFFFFF;-webkit-text-fill-color:#FFFFFF;font-size:13px;font-weight:700;cursor:pointer;">Hapus</button>'
+        + '  </div>'
+        + '</div>';
+
+    document.body.appendChild(modal);
+
+    document.getElementById('sisantri-btn-batal').addEventListener('click', function () {
+        targetForm = null;
+        modal.style.display = 'none';
+        if (watchTimer) {
+            clearInterval(watchTimer);
+            watchTimer = null;
+        }
+    });
+
+    document.getElementById('sisantri-btn-hapus').addEventListener('click', function () {
+        const form = targetForm;
+        targetForm = null;
+        modal.style.display = 'none';
+        if (!form) return;
+
+        let methodInput = form.querySelector('input[name="_method"]');
+        if (!methodInput) {
+            methodInput = document.createElement('input');
+            methodInput.type = 'hidden';
+            methodInput.name = '_method';
+            methodInput.value = 'DELETE';
+            form.appendChild(methodInput);
+        } else {
+            methodInput.value = 'DELETE';
+        }
+
+        HTMLFormElement.prototype.submit.call(form);
+    });
+
+    return modal;
+}
+
+document.addEventListener('click', function (e) {
+    const btn = e.target && e.target.closest ? e.target.closest('form button[type="submit"], form input[type="submit"]') : null;
+    if (!btn) return;
+
+    const form = btn.closest('form');
+    if (!form) return;
+
+    const methodInput = form.querySelector('input[name="_method"]');
+    const isDelete = (methodInput && methodInput.value.toUpperCase() === 'DELETE') || /\/subjects\/\d+/.test(form.action || '');
+    if (!isDelete) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+    if (typeof e.stopImmediatePropagation === 'function') {
+        e.stopImmediatePropagation();
+    }
+
+    targetForm = form;
+    const modal = ensureModal();
+    modal.style.display = 'flex';
+    startWatch();
+}, true);
+
+document.addEventListener('DOMContentLoaded', function () {
+    setTimeout(killAllOtherCenterOverlays, 100);
+});
+})();
+</script>
 </body>
 </html>
+<div id="sisantriScheduleDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4" onclick="if(event.target===this){sisantriCloseScheduleDetail();}">
+    <div class="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+        <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+                <span class="inline-block rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold text-blue-700">Rincian Jadwal</span>
+                <h3 id="sdmMapel" class="mt-1 text-lg font-bold text-slate-900">-</h3>
+            </div>
+            <button type="button" onclick="sisantriCloseScheduleDetail()" class="rounded-lg px-2 py-1 text-sm font-bold text-slate-500 hover:bg-slate-100 hover:text-slate-800 cursor-pointer">&#10005;</button>
+        </div>
+        <dl class="mt-4 space-y-2.5 text-sm">
+            <div class="flex justify-between gap-4 border-b border-slate-50 pb-2">
+                <dt class="font-semibold text-slate-500">Kelas</dt>
+                <dd id="sdmKelas" class="font-bold text-slate-900 text-right">-</dd>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-slate-50 pb-2">
+                <dt class="font-semibold text-slate-500">Hari &amp; Jam</dt>
+                <dd id="sdmWaktu" class="font-bold text-slate-900 text-right">-</dd>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-slate-50 pb-2">
+                <dt class="font-semibold text-slate-500">Guru / Pengajar</dt>
+                <dd id="sdmGuru" class="font-bold text-slate-900 text-right">-</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+                <dt class="font-semibold text-slate-500">Ruang</dt>
+                <dd id="sdmRuang" class="font-bold text-slate-900 text-right">-</dd>
+            </div>
+        </dl>
+        <div class="mt-6 flex justify-end gap-2">
+            <button type="button" onclick="sisantriCloseScheduleDetail()" class="rounded-lg border border-slate-300 bg-white px-4 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">Tutup</button>
+        </div>
+    </div>
+</div>
+<script>
+function sisantriOpenScheduleDetail(el) {
+    const d = el.dataset;
+    document.getElementById('sdmMapel').textContent = d.mapel || '-';
+    document.getElementById('sdmKelas').textContent = d.kelas || '-';
+    document.getElementById('sdmWaktu').textContent = d.waktu || '-';
+    document.getElementById('sdmGuru').textContent = d.guru || '-';
+    document.getElementById('sdmRuang').textContent = d.ruang || '-';
+    const modal = document.getElementById('sisantriScheduleDetailModal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+}
+function sisantriCloseScheduleDetail() {
+    const modal = document.getElementById('sisantriScheduleDetailModal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+}
+</script>

@@ -50,15 +50,6 @@
             </div>
 
             <div class="relative mt-4 lg:mt-0 flex flex-wrap items-center gap-2.5">
-                <a href="{{ client_route('client.admin.students.index', ['client' => $clientSlug]) }}"
-                   class="px-4 py-2.5 rounded-lg text-xs font-semibold bg-white text-emerald-100 border border-emerald-200/80 hover:bg-[#ECFDF5] hover:text-[#065F46] transition shadow-2xs">
-                    Lihat Data Santri
-                </a>
-                <a href="{{ client_route('client.admin.students.create', ['client' => $clientSlug]) }}"
-                   class="bg-gradient-to-r from-[#065F46] via-[#047857] to-[#0F766E] hover:from-[#047857] hover:to-[#10B981] text-white px-5 py-2.5 rounded-lg text-xs font-semibold transition flex items-center gap-2 shadow-xs">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
-                    Entri Absensi Harian
-                </a>
             </div>
         </div>
 

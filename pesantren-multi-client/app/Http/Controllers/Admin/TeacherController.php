@@ -92,6 +92,7 @@ class TeacherController extends Controller
             'phone' => 'nullable|string|max:20',
             'specialization' => 'nullable|string|max:255',
             'status' => 'nullable|in:active,inactive',
+            'status_note' => 'nullable|string|max:500',
         ]);
 
         $code = $validated['nip'] ?? $validated['employee_number'] ?? ($teacher->nip ?? $teacher->employee_number);

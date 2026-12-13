@@ -17,7 +17,7 @@
                 <a href="{{ client_route('client.admin.schedules.index') }}" class="text-gray-500 hover:text-gray-800 text-sm font-medium">&larr; Kembali ke Jadwal</a>
             </div>
 
-            <form action="{{ client_route('client.admin.attendance.store', $schedule->id) }}" method="POST">
+            <form action="{{ client_route('client.admin.attendance.store', ['scheduleId' => $schedule->id]) }}" method="POST">
                 @csrf
                 <input type="hidden" name="date" value="{{ $date }}">
                 <div class="overflow-x-auto">

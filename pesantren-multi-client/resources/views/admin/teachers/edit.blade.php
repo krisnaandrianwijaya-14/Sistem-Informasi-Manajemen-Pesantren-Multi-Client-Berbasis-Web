@@ -116,7 +116,77 @@
                                 <option value="active" {{ $currentStatus === 'active' ? 'selected' : '' }}>Aktif</option>
                                 <option value="inactive" {{ $currentStatus === 'inactive' ? 'selected' : '' }}>Tidak Aktif</option>
                             </select>
-                        </div>
+<div id="teacher-status-note-box" class="mt-2 space-y-1.5">
+    <div class="flex items-center justify-between gap-2">
+        <label for="teacher_status_note" class="text-[11px] font-bold uppercase tracking-wider text-gray-500">
+            Keterangan Status (Bisa Diedit)
+        </label>
+        <button type="button" id="reset-teacher-status-note"
+                class="text-[11px] font-semibold underline text-gray-600 hover:text-gray-900 cursor-pointer">
+            Pakai teks bawaan
+        </button>
+    </div>
+    <textarea id="teacher_status_note"
+              name="status_note"
+              rows="2"
+              placeholder="Tulis keterangan status aktif atau tidak aktif guru..."
+              class="w-full rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white t-theme-input px-3.5 py-2 text-xs text-gray-800 transition">{{ old('status_note', $teacher->status_note ?? '') }}</textarea>
+</div>
+<script id="teacher-status-note-script">
+(function () {
+    const selectEl = document.querySelector('select[name="status"], select[name*="status" i], select[id*="status" i]');
+    const noteInput = document.getElementById('teacher_status_note');
+    const resetBtn = document.getElementById('reset-teacher-status-note');
+    if (!noteInput) return;
+
+    const defaultActiveNote = 'Guru aktif bertugas mengajar, dapat dijadwalkan pada KBM/mata pelajaran, dan tercatat pada rekap kehadiran.';
+    const defaultInactiveNote = 'Guru sedang tidak aktif/cuti/nonaktif mengajar; riwayat data tetap tersimpan.';
+
+    const isInactiveVal = () => {
+        const val = (selectEl ? selectEl.value : '').toLowerCase().trim();
+        return ['inactive', 'nonaktif', 'non-aktif', 'tidak aktif', 'tidak_aktif', 'off', '0'].includes(val);
+    };
+
+    const syncBadges = () => {
+        const inactive = isInactiveVal();
+        const labelText = inactive ? 'Tidak Aktif' : 'Aktif';
+        document.querySelectorAll('span').forEach((sp) => {
+            if (sp.closest('#teacher-status-note-box')) return;
+            const rawTxt = (sp.textContent || '').trim();
+            const lowerTxt = rawTxt.toLowerCase();
+            if (['aktif', 'tidak aktif', 'active', 'inactive'].includes(lowerTxt)) {
+                const isAllUpper = rawTxt === rawTxt.toUpperCase();
+                sp.textContent = isAllUpper ? labelText.toUpperCase() : labelText;
+            }
+        });
+    };
+
+    // Jika masih kosong saat pertama buka form, isi saran awal yang tetap bebas diedit
+    if (!noteInput.value.trim()) {
+        noteInput.value = isInactiveVal() ? defaultInactiveNote : defaultActiveNote;
+    }
+
+    syncBadges();
+
+    if (selectEl) {
+        selectEl.addEventListener('change', () => {
+            syncBadges();
+            const current = noteInput.value.trim();
+            if (!current || current === defaultActiveNote || current === defaultInactiveNote) {
+                noteInput.value = isInactiveVal() ? defaultInactiveNote : defaultActiveNote;
+            }
+        });
+    }
+
+    if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            noteInput.value = isInactiveVal() ? defaultInactiveNote : defaultActiveNote;
+            noteInput.focus();
+        });
+    }
+})();
+</script>
+</div>
                     </div>
 
                     <div class="pt-4 border-t border-gray-100 flex items-center justify-between gap-3">

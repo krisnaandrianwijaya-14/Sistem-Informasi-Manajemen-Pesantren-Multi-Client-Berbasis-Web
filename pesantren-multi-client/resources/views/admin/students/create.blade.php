@@ -155,47 +155,144 @@
                     </form>
                 </div>
             </div>
+        <!-- Panel Samping -->
+    <div class="lg:col-span-4 space-y-5">
+        <section id="stc-hero-card" class="relative overflow-hidden rounded-2xl p-6 shadow-sm space-y-5"
+                 style="background: linear-gradient(135deg, var(--theme-primary, #881337) 0%, var(--theme-hover, #9F1239) 100%) !important; color: #FFFFFF !important;">
+            <i class="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full"
+               style="background-color: rgba(255, 255, 255, 0.14) !important;"></i>
 
-            <!-- Panel Samping Berwarna Lembut -->
-            <div class="lg:col-span-4 space-y-4">
-                <div class="bg-gradient-to-br from-[#065F46] via-[#047857] to-teal-700 rounded-2xl p-5 text-white shadow-xs space-y-3">
-                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/15 text-emerald-50">
-                        Panduan Pengisian
-                    </span>
-                    <h3 class="text-base font-bold">Registrasi Santri</h3>
-                    <p class="text-xs text-emerald-50/95 leading-relaxed">
-                        Pastikan NIS bersifat unik dan nama lengkap ditulis sesuai dokumen resmi pesantren agar memudahkan pencatatan akademik serta absensi.
+            <p class="relative z-10 m-0 flex items-center gap-2" style="background: transparent !important; background-color: transparent !important;">
+                <span id="stc-top-pill" class="inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-1 text-xs font-semibold" style="display:inline-flex !important; width:auto !important; min-width:fit-content !important; background-color:rgba(0,0,0,0.35) !important; background-image:none !important; color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; border:1px solid rgba(255,255,255,0.25) !important;"><i class="inline-block h-2 w-2 shrink-0 rounded-full" style="background-color:#FFFFFF !important;"></i>Panduan Pengisian</span>
+            </p>
+
+            <header class="relative z-10 flex items-center gap-3.5" style="background: transparent !important; background-color: transparent !important;">
+                <strong id="stc-avatar" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-base font-extrabold"
+                        style="background-color: rgba(0, 0, 0, 0.35) !important; background-image: none !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; border: 1px solid rgba(255, 255, 255, 0.25) !important;">
+                    S
+                </strong>
+                <hgroup class="min-w-0" style="background: transparent !important; background-color: transparent !important;">
+                    <p id="stc-name" class="m-0 truncate text-lg font-bold leading-snug"
+                       style="background: transparent !important; background-color: transparent !important; background-image: none !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important;">
+                        Calon Santri Baru
                     </p>
-                </div>
+                    <p id="stc-meta" class="m-0 mt-0.5 truncate text-xs font-semibold tracking-wide"
+                       style="background: transparent !important; background-color: transparent !important; background-image: none !important; color: rgba(255, 255, 255, 0.92) !important; -webkit-text-fill-color: rgba(255, 255, 255, 0.92) !important;">
+                        NIS: - • Kelas belum dipilih
+                    </p>
+                </hgroup>
+            </header>
 
-                <div class="bg-white rounded-2xl border border-sky-100 border-t-4 border-t-sky-500 p-5 shadow-xs space-y-3 hover:shadow-sm transition-shadow">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase tracking-wider text-sky-800">Catatan Data</span>
-                        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800">Info</span>
-                    </div>
-                    <ul class="space-y-2 text-xs text-gray-600">
-                        <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#059669] mt-1.5 shrink-0"></span>
-                            <span>Kolom bertanda <strong class="text-gray-800">*</strong> wajib diisi sebelum menyimpan.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-sky-500 mt-1.5 shrink-0"></span>
-                            <span>Kelas dapat dipilih sekarang atau diperbarui setelah data tersimpan.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0"></span>
-                            <span>Data orang tua &amp; alamat membantu keperluan administrasi dan wali santri.</span>
-                        </li>
-                    </ul>
+            <p class="relative z-10 m-0 pt-4 flex items-center justify-between gap-2"
+               style="background: transparent !important; background-color: transparent !important; border-top: 1px solid rgba(255, 255, 255, 0.22) !important;">
+                <strong class="text-sm font-semibold"
+                        style="background: transparent !important; background-color: transparent !important; background-image: none !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important;">
+                    Status
+                </strong>
+                <small id="stc-status-badge" class="rounded-full px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider"
+                       style="background-color: rgba(0, 0, 0, 0.35) !important; background-image: none !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; border: 1px solid rgba(255, 255, 255, 0.25) !important;">
+                    AKTIF
+                </small>
+            </p>
 
-                    <div class="pt-2 border-t border-gray-100">
-                        <a href="{{ client_route('client.admin.students.index', ['client' => $clientSlug]) }}"
-                           class="w-full inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-bold bg-[#ECFDF5] text-[#065F46] border border-emerald-200/80 hover:bg-[#D1FAE5] transition">
-                            Lihat Daftar Santri
-                        </a>
-                    </div>
-                </div>
+            <p class="relative z-10 m-0 pt-4 text-xs leading-relaxed"
+               style="background: transparent !important; background-color: transparent !important; background-image: none !important; border-top: 1px solid rgba(255, 255, 255, 0.22) !important; color: rgba(255, 255, 255, 0.95) !important; -webkit-text-fill-color: rgba(255, 255, 255, 0.95) !important;">
+                Pastikan NIS bersifat unik dan nama lengkap ditulis sesuai dokumen resmi pesantren agar memudahkan pencatatan akademik serta absensi.
+            </p>
+        </section>
+
+        <div class="rounded-2xl bg-white p-6 shadow-xs space-y-4"
+             style="border: 1px solid #F3F4F6; border-left: 4px solid var(--theme-primary, #881337);">
+            <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-bold"
+                    style="color: var(--theme-text-accent, var(--theme-primary, #881337)); -webkit-text-fill-color: var(--theme-text-accent, var(--theme-primary, #881337));">
+                    Catatan Data
+                </h3>
+                <span class="rounded-full px-3 py-0.5 text-xs font-semibold"
+                      style="background-color: var(--theme-soft-bg, #FFE4E6); color: var(--theme-text-accent, var(--theme-primary, #881337)); -webkit-text-fill-color: var(--theme-text-accent, var(--theme-primary, #881337));">
+                    Info
+                </span>
+            </div>
+
+            <ul class="space-y-3 text-sm leading-relaxed" style="color: #374151; -webkit-text-fill-color: #374151;">
+                <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
+                          style="background-color: var(--theme-primary, #881337);"></span>
+                    <span>Kolom bertanda * wajib diisi sebelum menyimpan.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500"></span>
+                    <span>Kelas dapat dipilih sekarang atau diperbarui setelah data tersimpan.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
+                    <span>Data orang tua &amp; alamat membantu keperluan administrasi dan wali santri.</span>
+                </li>
+            </ul>
+
+            <div class="pt-3 border-t border-gray-100">
+                <a href="{{ url('/client/' . $clientSlug . '/admin/students') }}"
+                   class="w-full inline-flex items-center justify-center rounded-xl border px-4 py-2 text-xs font-bold transition"
+                   style="background-color: var(--theme-soft-bg, #FFE4E6); color: var(--theme-text-accent, var(--theme-primary, #881337)); -webkit-text-fill-color: var(--theme-text-accent, var(--theme-primary, #881337)); border-color: var(--theme-border-soft, #FECDD3);">
+                    &larr; Lihat Daftar Santri
+                </a>
             </div>
         </div>
     </div>
+</div>
+
+<script id="student-right-card-script">
+    (function () {
+        const heroCard = document.getElementById('stc-hero-card');
+        if (heroCard) {
+            heroCard.querySelectorAll('p, header, hgroup, strong, small, span').forEach((el) => {
+                const isPill = el.id === 'stc-avatar' || el.id === 'stc-status-badge' || el.tagName === 'SMALL';
+                if (!isPill) {
+                    el.style.setProperty('background', 'transparent', 'important');
+                    el.style.setProperty('background-color', 'transparent', 'important');
+                    el.style.setProperty('background-image', 'none', 'important');
+                } else {
+                    el.style.setProperty('background-color', 'rgba(0, 0, 0, 0.35)', 'important');
+                    el.style.setProperty('background-image', 'none', 'important');
+                }
+                el.style.setProperty('color', '#FFFFFF', 'important');
+                el.style.setProperty('-webkit-text-fill-color', '#FFFFFF', 'important');
+            });
+        }
+
+        const nameInput = document.querySelector('input[name="full_name"], input[name="name"]');
+        const nisInput = document.querySelector('input[name="nis"]');
+        const classSelect = document.querySelector('select[name="class_id"]');
+
+        const avatarEl = document.getElementById('stc-avatar');
+        const nameEl = document.getElementById('stc-name');
+        const metaEl = document.getElementById('stc-meta');
+
+        const syncPreview = () => {
+            const rawName = (nameInput && nameInput.value ? nameInput.value : '').trim();
+            const displayName = rawName !== '' ? rawName : 'Calon Santri Baru';
+            if (nameEl) nameEl.textContent = displayName;
+            if (avatarEl) avatarEl.textContent = (rawName !== '' ? rawName : 'S').charAt(0).toUpperCase();
+
+            const rawNis = (nisInput && nisInput.value ? nisInput.value : '').trim();
+            let classTxt = 'Kelas belum dipilih';
+            if (classSelect && classSelect.value) {
+                const opt = classSelect.options[classSelect.selectedIndex];
+                const label = (opt ? opt.textContent : '').trim();
+                if (label && !label.startsWith('-')) classTxt = label;
+            }
+
+            if (metaEl) {
+                metaEl.textContent = 'NIS: ' + (rawNis !== '' ? rawNis : '-') + ' • ' + classTxt;
+            }
+        };
+
+        syncPreview();
+        [nameInput, nisInput, classSelect].forEach((el) => {
+            if (!el) return;
+            el.addEventListener('input', syncPreview);
+            el.addEventListener('change', syncPreview);
+        });
+    })();
+</script>
 </x-layouts.admin>

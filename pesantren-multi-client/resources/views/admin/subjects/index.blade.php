@@ -103,6 +103,12 @@
         @endif
     </div>
 
+    @if(session('error'))
+        <div class="bg-red-100 border border-red-300 text-red-800 px-4 py-3 rounded-xl text-sm font-semibold">
+            &#9888; {{ session('error') }}
+        </div>
+    @endif
+
 
 
 

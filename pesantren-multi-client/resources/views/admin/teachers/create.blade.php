@@ -23,6 +23,7 @@
             </div>
 
             <div class="p-6 space-y-6">
+
                 @if ($errors->any())
                     <div class="bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 rounded-xl text-xs">
                         <ul class="list-disc list-inside space-y-1">
@@ -38,6 +39,7 @@
                     
 
                     <div class="space-y-4">
+
                         <div class="flex items-center gap-2">
                             <span class="w-2 h-2 rounded-full t-theme-dot"></span>
                             <span class="text-[11px] font-bold uppercase tracking-wider t-theme-text">Informasi Guru</span>
@@ -74,7 +76,7 @@
                     </div>
 
                     <div class="pt-4 border-t border-gray-100 flex items-center justify-between gap-3">
-                        <span class="text-[11px] text-gray-400">Periksa kembali sebelum menyimpan</span>
+                        <span class="text-[11px] text-gray-600 tc-form-note">Periksa kembali sebelum menyimpan</span>
                         <div class="flex items-center gap-2.5">
                             <a href="{{ url('/client/' . $clientSlug . '/admin/teachers') }}"
                                class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200/80 hover:bg-amber-100 transition">
@@ -90,81 +92,121 @@
             </div>
         </div>
 
-        <!-- Panel Samping -->
-        <div class="lg:col-span-4 space-y-4">
-            <div class="bg-gradient-to-br t-theme-banner rounded-2xl p-5 text-white shadow-xs space-y-2.5">
-                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/15 text-emerald-50">
+            <!-- Panel Samping -->
+    <div class="lg:col-span-4 space-y-5">
+        <section id="trc-hero-card" class="relative overflow-hidden rounded-2xl p-6 shadow-sm space-y-5"
+                 style="background: linear-gradient(135deg, var(--theme-primary, #881337) 0%, var(--theme-hover, #9F1239) 100%) !important; color: #FFFFFF !important;">
+            <i class="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full"
+               style="background-color: rgba(255, 255, 255, 0.14) !important;"></i>
+
+            <p class="relative z-10 m-0 flex items-center gap-2" style="background: transparent !important; background-color: transparent !important;">
+                <span id="trc-top-pill" class="inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-1 text-xs font-semibold"
+                      style="display:inline-flex !important; width:auto !important; min-width:fit-content !important; background-color:rgba(0,0,0,0.35) !important; background-image:none !important; color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; border:1px solid rgba(255,255,255,0.25) !important;">
+                    <i class="inline-block h-2 w-2 shrink-0 rounded-full" style="background-color:#FFFFFF !important;"></i>
                     Modul Akademik
                 </span>
-                <h3 class="text-base font-bold">Data Guru</h3>
-                <p class="text-xs text-emerald-50/95 leading-relaxed">
-                    Data ini terhubung langsung dengan jadwal pelajaran, kelas, dan rekap kehadiran santri.
-                </p>
+            </p>
+
+            <header class="relative z-10 flex items-center gap-3.5" style="background: transparent !important; background-color: transparent !important;">
+                <strong id="trc-avatar" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-base font-extrabold"
+                        style="background-color: rgba(0, 0, 0, 0.35) !important; background-image:none !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; border: 1px solid rgba(255, 255, 255, 0.25) !important;">
+                    G
+                </strong>
+                <hgroup class="min-w-0" style="background: transparent !important; background-color: transparent !important;">
+                    <p id="trc-name" class="m-0 truncate text-lg font-bold leading-snug"
+                       style="background: transparent !important; background-color: transparent !important; background-image: none !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important;">
+                        Calon Guru / Ustadz
+                    </p>
+                    <p id="trc-code" class="m-0 mt-0.5 truncate text-xs font-semibold tracking-wide"
+                       style="background: transparent !important; background-color: transparent !important; background-image: none !important; color: rgba(255, 255, 255, 0.92) !important; -webkit-text-fill-color: rgba(255, 255, 255, 0.92) !important;">
+                        NIP: -
+                    </p>
+                </hgroup>
+            </header>
+
+            <p class="relative z-10 m-0 pt-4 flex items-center justify-between gap-2"
+               style="background: transparent !important; background-color: transparent !important; border-top: 1px solid rgba(255, 255, 255, 0.22) !important;">
+                <strong class="text-sm font-semibold"
+                        style="background: transparent !important; background-color: transparent !important; background-image: none !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important;">
+                    Status
+                </strong>
+                <small id="trc-status-badge" class="rounded-full px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider"
+                       style="background-color: rgba(0, 0, 0, 0.35) !important; background-image: none !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; border: 1px solid rgba(255, 255, 255, 0.25) !important;">
+                    AKTIF
+                </small>
+            </p>
+
+            <p class="relative z-10 m-0 pt-4 text-xs leading-relaxed"
+               style="background: transparent !important; background-color: transparent !important; background-image: none !important; border-top: 1px solid rgba(255, 255, 255, 0.22) !important; color: rgba(255, 255, 255, 0.95) !important; -webkit-text-fill-color: rgba(255, 255, 255, 0.95) !important;">
+                Data ini terhubung langsung dengan jadwal pelajaran, kelas, dan rekap kehadiran santri.
+            </p>
+        </section>
+
+        <div class="rounded-2xl bg-white p-6 shadow-xs space-y-4"
+             style="border: 1px solid #F3F4F6; border-left: 4px solid var(--theme-primary, #881337);">
+            <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-bold"
+                    style="color: var(--theme-text-accent, var(--theme-primary, #881337)); -webkit-text-fill-color: var(--theme-text-accent, var(--theme-primary, #881337));">
+                    Panduan Pengisian
+                </h3>
+                <span class="rounded-full px-3 py-0.5 text-xs font-semibold"
+                      style="background-color: var(--theme-soft-bg, #FFE4E6); color: var(--theme-text-accent, var(--theme-primary, #881337)); -webkit-text-fill-color: var(--theme-text-accent, var(--theme-primary, #881337));">
+                    Tips
+                </span>
             </div>
 
-            <div class="bg-white rounded-2xl border border-sky-100 border-t-4 border-t-sky-500 p-5 shadow-xs space-y-3 hover:shadow-sm transition-shadow">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold uppercase tracking-wider text-sky-800">Panduan Pengisian</span>
-                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800">Tips</span>
-                </div>
-                <ul class="space-y-2 text-xs text-gray-600">
-                        <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full t-theme-dot mt-1.5 shrink-0"></span>
-                            <span>Gunakan nama lengkap beserta gelar akademik atau kepesantrenan.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-sky-500 mt-1.5 shrink-0"></span>
-                            <span>Isi nomor WhatsApp aktif untuk koordinasi jadwal KBM.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0"></span>
-                            <span>Bidang keahlian membantu pemetaan pengampu mata pelajaran.</span>
-                        </li>
-                </ul>
-                <div class="pt-2 border-t border-gray-100">
-                    <a href="{{ url('/client/' . $clientSlug . '/admin/teachers') }}"
-                       class="w-full inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-bold t-theme-soft t-theme-text border t-theme-border hover:t-theme-soft transition">
-                        &larr; Kembali ke Data Guru
-                    </a>
-                </div>
+            <ul class="space-y-3 text-sm leading-relaxed" style="color: #374151; -webkit-text-fill-color: #374151;">
+                <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
+                          style="background-color: var(--theme-primary, #881337);"></span>
+                    <span>Gunakan nama lengkap beserta gelar akademik atau kepesantrenan.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500"></span>
+                    <span>Isi nomor WhatsApp aktif untuk koordinasi jadwal KBM.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
+                    <span>Bidang keahlian membantu pemetaan pengampu mata pelajaran.</span>
+                </li>
+            </ul>
+
+            <div class="pt-3 border-t border-gray-100">
+                <a href="{{ url('/client/' . $clientSlug . '/admin/teachers') }}"
+                   class="w-full inline-flex items-center justify-center rounded-xl border px-4 py-2 text-xs font-bold transition"
+                   style="background-color: var(--theme-soft-bg, #FFE4E6); color: var(--theme-text-accent, var(--theme-primary, #881337)); -webkit-text-fill-color: var(--theme-text-accent, var(--theme-primary, #881337)); border-color: var(--theme-border-soft, #FECDD3);">
+                    &larr; Kembali ke Data Guru
+                </a>
             </div>
         </div>
     </div>
-<style id="teachers-dynamic-theme-sync">
-[data-sisantri-theme] .t-theme-banner,
-[data-sisantri-theme] .t-theme-btn {
-background-image: linear-gradient(135deg, var(--theme-primary, #065F46) 0%, var(--theme-hover, #047857) 100%) !important;
-background-color: var(--theme-primary, #065F46) !important;
-color: #FFFFFF !important;
--webkit-text-fill-color: #FFFFFF !important;
-}
-[data-sisantri-theme] .t-theme-btn:hover {
-background-color: var(--theme-hover, #047857) !important;
-}
-[data-sisantri-theme] .t-theme-soft {
-background-color: var(--theme-soft-bg, #ECFDF5) !important;
-color: var(--theme-text-accent, #065F46) !important;
--webkit-text-fill-color: var(--theme-text-accent, #065F46) !important;
-border-color: var(--theme-border-soft, #A7F3D0) !important;
-}
-[data-sisantri-theme] .t-theme-text {
-color: var(--theme-text-accent, #065F46) !important;
--webkit-text-fill-color: var(--theme-text-accent, #065F46) !important;
-}
-[data-sisantri-theme] .t-theme-border {
-border-color: var(--theme-border-soft, #A7F3D0) !important;
-}
-[data-sisantri-theme] .t-theme-top {
-border-top-color: var(--theme-primary, #065F46) !important;
-}
-[data-sisantri-theme] .t-theme-left {
-border-left-color: var(--theme-primary, #065F46) !important;
-}
-[data-sisantri-theme] .t-theme-dot {
-background-color: var(--theme-primary, #065F46) !important;
-}
-[data-sisantri-theme] .t-theme-input:focus {
-border-color: var(--theme-primary, #059669) !important;
-}
-</style>
+</div>
+
+<script id="teacher-right-card-script">
+    (function () {
+        const nameInput = document.querySelector('input[name="name"]');
+        const codeInput = document.querySelector('input[name="nip"], input[name="employee_number"]');
+
+        const avatarEl = document.getElementById('trc-avatar');
+        const nameEl = document.getElementById('trc-name');
+        const codeEl = document.getElementById('trc-code');
+
+        const syncPreview = () => {
+            const rawName = (nameInput && nameInput.value ? nameInput.value : '').trim();
+            const displayName = rawName !== '' ? rawName : 'Calon Guru / Ustadz';
+            if (nameEl) nameEl.textContent = displayName;
+            if (avatarEl) avatarEl.textContent = (rawName !== '' ? rawName : 'G').charAt(0).toUpperCase();
+
+            const rawCode = (codeInput && codeInput.value ? codeInput.value : '').trim();
+            if (codeEl) codeEl.textContent = 'NIP: ' + (rawCode !== '' ? rawCode : '-');
+        };
+
+        syncPreview();
+        [nameInput, codeInput].forEach((el) => {
+            if (!el) return;
+            el.addEventListener('input', syncPreview);
+            el.addEventListener('change', syncPreview);
+        });
+    })();
+</script>
 </x-layouts.admin>
