@@ -1,34 +1,35 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         @include('partials.head')
     </head>
     <body class="min-h-screen bg-white dark:bg-zinc-800">
-        <flux:sidebar sticky collapsible="mobile" class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
+        <flux:sidebar sticky collapsible="mobile" class="border-e border-zinc-200 bg-emerald-50 dark:border-zinc-700 dark:bg-zinc-900">
             <flux:sidebar.header>
                 <x-app-logo :sidebar="true" href="{{ route('dashboard') }}" wire:navigate />
                 <flux:sidebar.collapse class="lg:hidden" />
             </flux:sidebar.header>
 
             <flux:sidebar.nav>
-                <flux:sidebar.group :heading="__('Platform')" class="grid">
-                    <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
-                        {{ __('Dashboard') }}
-                    </flux:sidebar.item>
-                </flux:sidebar.group>
+                <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>Dashboard</flux:sidebar.item>
+                @foreach ([
+                    ['dormitory.admin.rooms', 'building-office', 'Asrama & Kamar', ['wali_asrama']],
+                    ['dormitory.wali-asrama.assignments', 'users', 'Penempatan Santri', ['wali_asrama']],
+                    ['dormitory.wali-asrama.attendance', 'clipboard-document-check', 'Absensi Asrama', ['wali_asrama']],
+                    ['dormitory.admin.cards', 'identification', 'Kartu Santri', ['wali_asrama']],
+                    ['dormitory.kamtib.leaves', 'document-text', match (auth()->user()->role) { 'pengasuh' => 'Persetujuan Izin', 'kamtib' => 'Perizinan', default => 'Pengajuan Izin' }, ['wali_asrama', 'pengasuh', 'kamtib']],
+                    [auth()->user()->role === 'kasir' ? 'dormitory.kasir-kantin.pos' : 'dormitory.kamtib.scanner', 'qr-code', match (auth()->user()->role) { 'kamtib' => 'Scan Izin Keluar/Masuk', 'kasir' => 'Scan Kasir Kantin', default => 'Scan QR' }, ['kamtib', 'kasir']],
+                    ['dormitory.wali-santri.wallets', 'wallet', 'Verifikasi Top-up', []],
+                    ['dormitory.wali-santri.wallet', 'wallet', 'Dompet Santri', ['wali_santri']],
+                    ['dormitory.wali-santri.parent-leaves', 'document-text', 'Izin Santri', ['wali_santri']],
+                ] as [$routeName, $icon, $label, $roles])
+                    @if (in_array(auth()->user()->role, ['admin', ...$roles]))
+                        <flux:sidebar.item :icon="$icon" :href="route($routeName)" :current="request()->routeIs($routeName)" wire:navigate>{{ $label }}</flux:sidebar.item>
+                    @endif
+                @endforeach
             </flux:sidebar.nav>
 
             <flux:spacer />
-
-            <flux:sidebar.nav>
-                <flux:sidebar.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit" target="_blank">
-                    {{ __('Repository') }}
-                </flux:sidebar.item>
-
-                <flux:sidebar.item icon="book-open-text" href="https://laravel.com/docs/starter-kits#livewire" target="_blank">
-                    {{ __('Documentation') }}
-                </flux:sidebar.item>
-            </flux:sidebar.nav>
 
             <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->name" />
         </flux:sidebar>

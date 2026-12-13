@@ -34,6 +34,9 @@
     "autoload": {
         "psr-4": {
             "App\\": "app/",
+            "App\\Modules\\Dormitory\\AsramaKamar\\": "app/Modules/Dormitory/asrama-kamar/",
+            "App\\Modules\\Dormitory\\WaliSantri\\": "app/Modules/Dormitory/wali-santri/",
+            "App\\Modules\\Dormitory\\KamtibScanner\\": "app/Modules/Dormitory/kamtib-scanner/",
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/"
         }

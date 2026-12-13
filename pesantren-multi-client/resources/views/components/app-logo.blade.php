@@ -1,17 +1,9 @@
-@props([
-    'sidebar' => false,
-])
+@props(['sidebar' => false])
 
-@if($sidebar)
-    <flux:sidebar.brand :name="config('app.name', 'Laravel')" {{ $attributes }}>
-        <x-slot name="logo" class="flex aspect-square size-8 items-center justify-center rounded-md bg-accent-content text-accent-foreground">
-            <x-app-logo-icon class="size-5 fill-current text-white dark:text-black" />
-        </x-slot>
-    </flux:sidebar.brand>
-@else
-    <flux:brand :name="config('app.name', 'Laravel')" {{ $attributes }}>
-        <x-slot name="logo" class="flex aspect-square size-8 items-center justify-center rounded-md bg-accent-content text-accent-foreground">
-            <x-app-logo-icon class="size-5 fill-current text-white dark:text-black" />
-        </x-slot>
-    </flux:brand>
-@endif
+<a {{ $attributes->class('flex items-center gap-2') }}>
+    <span class="flex size-8 items-center justify-center rounded-lg bg-emerald-800 font-bold text-white">S</span>
+    <span class="leading-tight">
+        <span class="block text-sm font-bold text-emerald-900 dark:text-emerald-300">SiSantri</span>
+        <span class="block text-[10px] text-zinc-500">Portal Pesantren</span>
+    </span>
+</a>
