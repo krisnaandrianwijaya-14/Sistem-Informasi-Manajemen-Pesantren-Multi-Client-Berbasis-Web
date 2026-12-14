@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Contracts\TenantContext;
+use App\Modules\Platform\Support\ClientContext;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -10,25 +12,42 @@ use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
-        $this->app->scoped(\App\Modules\Platform\Support\ClientContext::class);
+        $this->app->scoped(ClientContext::class);
+
+        $this->app->bind(TenantContext::class, function ($app) {
+            return new class($app->make(ClientContext::class)) implements TenantContext {
+                public function __construct(
+                    private ClientContext $context
+                ) {}
+
+                public function id(): int
+                {
+                    $contextId = method_exists($this->context, 'id')
+                        ? $this->context->id()
+                        : ($this->context->client?->id ?? null);
+
+                    if ($contextId) {
+                        return (int) $contextId;
+                    }
+
+                    $user = auth()->user();
+                    if ($user) {
+                        return (int) ($user->tenant_id ?? $user->clients()->value('clients.id') ?? 1);
+                    }
+
+                    return 1;
+                }
+            };
+        });
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
         $this->configureDefaults();
     }
 
-    /**
-     * Configure default behaviors for production-ready applications.
-     */
     protected function configureDefaults(): void
     {
         Date::use(CarbonImmutable::class);
