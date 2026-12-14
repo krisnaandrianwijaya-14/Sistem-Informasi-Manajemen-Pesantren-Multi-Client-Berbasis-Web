@@ -157,6 +157,15 @@ new class extends Component
 
             <form wire:submit="submit" class="space-y-3 rounded-xl border border-slate-200 bg-white p-5">
                 <h2 class="text-sm font-semibold text-slate-800">Ajukan Top-up</h2>
+                @if ($errors->any())
+                    <div class="rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-700">
+                        <ul class="list-disc pl-4 space-y-1">
+                            @foreach ($errors->all() as $err)
+                                <li>{{ $err }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
                 <div>
                     <label class="block text-xs font-medium text-slate-700">Rekening tujuan</label>
                     <select wire:model.live="bank" class="mt-1 min-h-[42px] w-full rounded-lg border border-slate-300 px-3 text-sm">
@@ -180,7 +189,7 @@ new class extends Component
                     <div wire:loading wire:target="proofFile" class="mt-1 text-xs text-emerald-700">Mengunggah gambar...</div>
                     @error('proofFile')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
                 </div>
-                <button type="submit" class="min-h-[42px] w-full rounded-lg bg-emerald-800 px-4 text-sm font-semibold text-white">Kirim Pengajuan</button>
+                <button type="submit" wire:loading.attr="disabled" wire:target="proofFile,submit" class="min-h-[42px] w-full rounded-lg bg-emerald-800 px-4 text-sm font-semibold text-white hover:bg-emerald-900 disabled:opacity-50"><span wire:loading.remove wire:target="proofFile,submit">Kirim Pengajuan</span><span wire:loading wire:target="proofFile,submit">Memproses...</span></button>
             </form>
         </div>
 
