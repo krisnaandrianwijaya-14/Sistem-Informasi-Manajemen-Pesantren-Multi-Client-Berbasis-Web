@@ -1,3 +1,7 @@
+@php
+use App\Models\Role;
+use Illuminate\Support\Facades\Auth;
+@endphp
 @if (in_array(auth()->user()?->role, ['admin', 'client_admin', 'platform_admin', 'super_admin'], true))
     <x-layouts.admin :title="$title ?? 'Tagihan & Langganan'">
         {{ $slot }}
@@ -6,8 +10,6 @@
 @props(['client', 'role' => null, 'title' => 'Dashboard Pesantren'])
 
 @php
-    use App\Models\Role;
-    use Illuminate\Support\Facades\Auth;
 
     /** @var \App\Models\User|null $currentUser */
     $currentUser = Auth::user();
