@@ -34,6 +34,10 @@ new class extends Component
 
     public function submit(): void
     {
+        if (property_exists($this, 'paymentChannel') && trim((string) $this->paymentChannel) === '') {
+            $this->paymentChannel = $this->bank ? 'transfer_' . $this->bank : 'transfer_bank';
+        }
+
         $this->validate([
             'walletId' => 'required|integer',
             'bank' => 'required|in:'.implode(',', array_keys(config('dormitory.bank_accounts'))),

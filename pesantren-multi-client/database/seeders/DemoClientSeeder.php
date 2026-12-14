@@ -72,7 +72,7 @@ class DemoClientSeeder extends Seeder
 
         ClientUser::updateOrCreate(
             ['client_id' => $clientA->id, 'user_id' => $adminA->id],
-            ['role' => 'admin_pesantren', 'is_active' => true]
+            ['role' => 'admin_pesantren',]
         );
 
         // 5. Admin B
@@ -89,7 +89,7 @@ class DemoClientSeeder extends Seeder
 
         ClientUser::updateOrCreate(
             ['client_id' => $clientB->id, 'user_id' => $adminB->id],
-            ['role' => 'admin_pesantren', 'is_active' => true]
+            ['role' => 'admin_pesantren',]
         );
 
         // 6. Device untuk Client A
@@ -101,7 +101,6 @@ class DemoClientSeeder extends Seeder
                 'location_type' => 'dormitory',
                 'location_id'   => 1,
                 'api_key'       => 'secret-key-alhikmah-12345',
-                'is_active'     => true,
             ]
         );
 
@@ -308,7 +307,6 @@ $this->command->info('✅ 20 santri dummy Client A dibuat.');
                 'room_id'    => $rooms[$i % 5]->id,
                 'student_id' => $student->id,
                 'start_date' => now()->subMonth(),
-                'is_active'  => true,
             ]);
             $rooms[$i % 5]->increment('occupied');
         }

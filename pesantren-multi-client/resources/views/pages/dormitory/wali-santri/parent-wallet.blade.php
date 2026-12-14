@@ -32,83 +32,56 @@ new class extends Component
         return Wallet::where('guardian_user_id', auth()->id())->orderBy('student_name_snapshot')->get();
     }
 
-    public function submit(): void
-    {
-        if ($this->paymentChannel !== '') {
-            $this->validate([
-                'walletId' => 'required|integer',
-                'paymentChannel' => 'required|string|max:40',
-                'amount' => 'required|integer|min:1000',
-            ]);
 
-            $wallet = Wallet::where('guardian_user_id', auth()->id())->findOrFail($this->walletId);
-            $this->authorize('requestTopUp', $wallet);
+public function submit(): void
+{
+    $this->validate([
+        'walletId' => 'required|integer',
+        'bank' => 'required|in:'.implode(',', array_keys(config('dormitory.bank_accounts'))),
+        'amount' => 'required|integer|min:1000',
+        'proofFile' => 'required|image|max:2048',
+    ], [
+        'bank.required' => 'Pilih rekening tujuan.',
+        'amount.min' => 'Nominal top-up minimal Rp 1.000.',
+        'proofFile.required' => 'Unggah bukti transfer.',
+        'proofFile.image' => 'Bukti transfer harus berupa gambar (JPG/PNG).',
+        'proofFile.max' => 'Ukuran bukti transfer maksimal 2 MB.',
+    ]);
 
-            try {
-                app(WalletService::class)->instantTopUp(
-                    clientId: ScopedToClient::currentClientId(),
-                    studentId: $wallet->student_id,
-                    amount: (int) $this->amount,
-                    guardianUserId: (int) auth()->id(),
-                    paymentChannel: $this->paymentChannel,
-                    description: 'Top-up saldo melalui payment gateway',
-                );
-                $this->ok = true;
-                $this->successAmount = (int) $this->amount;
-                $this->successChannel = match ($this->paymentChannel) {
-                    'VA_BCA' => 'Virtual Account BCA',
-                    'VA_MANDIRI' => 'Virtual Account Mandiri',
-                    'QRIS' => 'QRIS',
-                    default => $this->paymentChannel,
-                };
-                $this->message = 'Top-up berhasil dan saldo langsung bertambah.';
-                $this->reset('paymentChannel', 'amount');
-            } catch (\DomainException $e) {
-                $this->ok = false;
-                $this->message = $e->getMessage();
-            }
+    $wallet = Wallet::where('guardian_user_id', auth()->id())
+        ->findOrFail($this->walletId);
 
-            return;
-        }
+    $this->authorize('requestTopUp', $wallet);
 
-        $this->validate([
-            'walletId' => 'required|integer',
-            'paymentChannel' => 'required|string|max:40',
-            'bank' => 'required|in:'.implode(',', array_keys(config('dormitory.bank_accounts'))),
-            'amount' => 'required|integer|min:1000',
-            'proofFile' => 'required|image|max:2048',
-        ], [
-            'bank.required' => 'Pilih rekening tujuan.',
-            'amount.min' => 'Nominal top-up minimal Rp 1.000.',
-            'proofFile.required' => 'Unggah bukti transfer.',
-            'proofFile.image' => 'Bukti transfer harus berupa gambar (JPG/PNG).',
-            'proofFile.max' => 'Ukuran bukti transfer maksimal 2 MB.',
-        ]);
+    \Illuminate\Support\Facades\Gate::authorize(
+        'view-santri',
+        $wallet->student_id
+    );
 
-        $wallet = Wallet::where('guardian_user_id', auth()->id())->findOrFail($this->walletId);
-        $this->authorize('requestTopUp', $wallet);
-        \Illuminate\Support\Facades\Gate::authorize('view-santri', $wallet->student_id);
-        $label = config("dormitory.bank_accounts.{$this->bank}.label");
+    $label = config("dormitory.bank_accounts.{$this->bank}.label");
 
-        try {
-            app(WalletService::class)->requestTopUp(
-                clientId: ScopedToClient::currentClientId(),
-                studentId: $wallet->student_id,
-                amount: (int) $this->amount,
-                guardianUserId: (int) auth()->id(),
-                studentName: $wallet->student_name_snapshot,
-                proofPath: $this->proofFile->store('wallet-proofs', 'public'),
-                paymentMethod: 'transfer_'.$this->bank,
-                description: "Transfer ke rekening {$label}",
-            );
-            $this->ok = true;
-            $this->message = 'Top-up diajukan dan menunggu verifikasi admin.';
-            $this->reset('bank', 'amount', 'proofFile');
-        } catch (\DomainException $e) {
-            $this->ok = false;
-            $this->message = $e->getMessage();
-        }
+    try {
+        app(WalletService::class)->requestTopUp(
+            clientId: ScopedToClient::currentClientId(),
+            studentId: $wallet->student_id,
+            amount: (int) $this->amount,
+            guardianUserId: (int) auth()->id(),
+            studentName: $wallet->student_name_snapshot,
+            proofPath: $this->proofFile->store('wallet-proofs', 'public'),
+            paymentMethod: 'transfer_'.$this->bank,
+            description: "Transfer ke rekening {$label}",
+        );
+
+        $this->ok = true;
+        $this->message = 'Top-up berhasil diajukan.';
+        $this->reset('bank', 'amount', 'proofFile');
+
+    } catch (\DomainException $e) {
+        $this->ok = false;
+        $this->message = $e->getMessage();
     }
+}
+
 
     public function render()
     {

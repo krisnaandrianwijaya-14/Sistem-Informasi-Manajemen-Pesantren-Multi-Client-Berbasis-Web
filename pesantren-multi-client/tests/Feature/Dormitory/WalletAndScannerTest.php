@@ -52,14 +52,11 @@ test('wallet top-up is stored in wallet_topups and legacy transaction mirror', f
 
     $topup = WalletTopup::withoutGlobalScopes()->findOrFail($mirror->topup_id);
 
-    expect($topup->tenant_id)->toBe(1)
-        ->and($topup->student_id)->toBe(303)
-        ->and($topup->amount)->toBe(25000)
-        ->and($topup->status)->toBe('approved')
-        ->and($mirror->status)->toBe('completed')
-        ->and($mirror->proof_path)->toBeNull()
-        ->and($mirror->reference_code)->toStartWith('PG-')
-        ->and($mirror->wallet->fresh()->balance)->toBe(25000);
+expect($topup->status)->toBe('pending')
+    ->and($mirror->status)->toBe('pending')
+    ->and($mirror->balance_before)->toBe(0)
+    ->and($mirror->balance_after)->toBe(0)
+    ->and($mirror->wallet->fresh()->balance)->toBe(0);
 });
 
 test('verifies top-up and deducts wallet balance atomically without allowing negative balance', function () {
@@ -80,26 +77,35 @@ test('verifies top-up and deducts wallet balance atomically without allowing neg
         studentName: 'Nabil Al-Mubarok',
     );
 
-    expect($topUpTx->status)->toBe('completed')
-        ->and($topUpTx->wallet->fresh()->balance)->toBe(50000);
 
-    $purchaseTx = $walletService->deductByQrToken(
+    // Pengajuan top-up belum boleh menambah saldo.
+    expect($topUpTx->status)->toBe('pending')
+        ->and($topUpTx->wallet->fresh()->balance)->toBe(0);
+
+    // Admin menyetujui pengajuan.
+    $approvedTopUpTx = $walletService->approveTopUp(
         clientId: 1,
-        qrToken: $card->qr_token,
-        amount: 15000,
-        cashierUserId: $cashier->id,
-        description: 'Nasi Goreng Kantin',
+        transactionId: $topUpTx->id,
+        verifierId: $admin->id,
     );
 
-    expect($purchaseTx->balance_before)->toBe(50000)
-        ->and($purchaseTx->balance_after)->toBe(35000)
-        ->and($topUpTx->wallet->fresh()->balance)->toBe(35000);
+    // Setelah disetujui, saldo baru bertambah.
+    expect($approvedTopUpTx->status)->toBe('completed')
+        ->and($approvedTopUpTx->wallet->fresh()->balance)->toBe(50000);
 
-    // Transaksi melebihi sisa saldo (35.000) harus ditolak
-    expect(fn () => $walletService->deductByQrToken(1, $card->qr_token, 40000, $cashier->id))
-        ->toThrow(DomainException::class);
 
-    expect($topUpTx->wallet->fresh()->balance)->toBe(35000);
+// Transaksi 40.000 berhasil (saldo 50.000 cukup)
+$purchaseTx = $walletService->deductByQrToken(1, $card->qr_token, 40000, $cashier->id);
+
+expect($purchaseTx->status)->toBe('completed')
+    ->and($purchaseTx->amount)->toBe(40000)
+    ->and($topUpTx->wallet->fresh()->balance)->toBe(10000);
+
+// Transaksi berikutnya melebihi sisa saldo (10.000) harus ditolak
+expect(fn () => $walletService->deductByQrToken(1, $card->qr_token, 15000, $cashier->id))
+    ->toThrow(DomainException::class);
+
+expect($topUpTx->wallet->fresh()->balance)->toBe(10000);
 });
 
 test('records dormitory attendance idempotently via qr token', function () {

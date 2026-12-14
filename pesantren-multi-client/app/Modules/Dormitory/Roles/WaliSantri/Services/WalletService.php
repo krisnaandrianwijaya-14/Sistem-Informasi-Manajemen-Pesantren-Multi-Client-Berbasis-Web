@@ -44,123 +44,108 @@ class WalletService
         return $wallet;
     }
 
-    public function requestTopUp(
-        int $clientId,
-        int $studentId,
-        int $amount,
-        ?int $guardianUserId = null,
-        ?string $studentName = null,
-        ?string $proofPath = null,
-        string $paymentMethod = 'QRIS',
-        ?string $description = null,
-    ): WalletTransaction {
-        $paymentChannel = match (strtolower($paymentMethod)) {
-            'bca', 'transfer_bca', 'va_bca' => 'VA_BCA',
-            'bri', 'transfer_bri', 'va_bri' => 'VA_BRI',
-            'mandiri', 'transfer_mandiri', 'va_mandiri' => 'VA_MANDIRI',
-            default => $paymentMethod === 'transfer_bank' ? 'QRIS' : strtoupper($paymentMethod),
-        };
 
-        return $this->instantTopUp(
-            clientId: $clientId,
-            studentId: $studentId,
-            amount: $amount,
-            paymentChannel: $paymentChannel,
-            guardianUserId: $guardianUserId,
-            studentName: $studentName,
-            proofPath: $proofPath,
-            description: $description,
-        );
+public function requestTopUp(
+    int $clientId,
+    int $studentId,
+    int $amount,
+    ?int $guardianUserId = null,
+    ?string $studentName = null,
+    ?string $proofPath = null,
+    string $paymentMethod = 'QRIS',
+    ?string $description = null,
+): WalletTransaction {
+    if ($amount < 1000) {
+        throw new DomainException('Nominal top-up minimal Rp 1.000.');
     }
 
-    public function instantTopUp(
-        int $clientId,
-        int $studentId,
-        int $amount,
-        string $paymentChannel,
-        ?int $guardianUserId = null,
-        ?string $studentName = null,
-        ?string $proofPath = null,
-        ?string $description = null,
+    $paymentChannel = match (strtolower($paymentMethod)) {
+        'bca', 'transfer_bca', 'va_bca' => 'VA_BCA',
+        'bri', 'transfer_bri', 'va_bri' => 'VA_BRI',
+        'mandiri', 'transfer_mandiri', 'va_mandiri' => 'VA_MANDIRI',
+        'transfer_bank' => 'TRANSFER_BANK',
+        'tunai' => 'TUNAI',
+        default => strtoupper($paymentMethod),
+    };
+
+    return DB::transaction(function () use (
+        $clientId,
+        $studentId,
+        $amount,
+        $guardianUserId,
+        $studentName,
+        $proofPath,
+        $description,
+        $paymentChannel
     ): WalletTransaction {
-        if ($amount < 1000) {
-            throw new DomainException('Nominal top-up minimal Rp 1.000.');
-        }
 
-        $allowedChannels = ['QRIS', 'VA_BCA', 'VA_BRI', 'VA_MANDIRI'];
-        if (! in_array($paymentChannel, $allowedChannels, true)) {
-            throw new DomainException('Metode pembayaran tidak valid.');
-        }
+        $wallet = Wallet::withoutGlobalScopes()
+            ->where('tenant_id', $clientId)
+            ->where('student_id', $studentId)
+            ->lockForUpdate()
+            ->first();
 
-        return DB::transaction(function () use (
-            $clientId,
-            $studentId,
-            $amount,
-            $paymentChannel,
-            $guardianUserId,
-            $studentName,
-            $proofPath,
-            $description
-        ): WalletTransaction {
+        if (! $wallet) {
+            $wallet = $this->getOrCreateWallet(
+                $clientId,
+                $studentId,
+                $studentName,
+                null,
+                $guardianUserId
+            );
+
             $wallet = Wallet::withoutGlobalScopes()
                 ->where('tenant_id', $clientId)
                 ->where('student_id', $studentId)
                 ->lockForUpdate()
-                ->first();
+                ->firstOrFail();
+        }
 
-            if (! $wallet) {
-                $wallet = $this->getOrCreateWallet($clientId, $studentId, $studentName, null, $guardianUserId);
-                $wallet = Wallet::withoutGlobalScopes()
-                    ->where('tenant_id', $clientId)
-                    ->where('student_id', $studentId)
-                    ->lockForUpdate()
-                    ->firstOrFail();
-            }
+        if (! $wallet->is_active) {
+            throw new DomainException(
+                'Dompet digital santri sedang dibekukan.'
+            );
+        }
 
-            if (! $wallet->is_active) {
-                throw new DomainException('Dompet digital santri sedang dibekukan.');
-            }
+        // Simpan pengajuan, belum disetujui.
+        $topup = WalletTopup::withoutGlobalScopes()->create([
+            'tenant_id' => $clientId,
+            'wallet_id' => $wallet->id,
+            'student_id' => $studentId,
+            'submitted_by' => $guardianUserId ?: 0,
+            'amount' => $amount,
+            'proof_path' => $proofPath,
+            'sender_note' => $description,
+            'status' => 'pending',
+        ]);
 
-            $topup = WalletTopup::withoutGlobalScopes()->create([
-                'tenant_id' => $clientId,
-                'wallet_id' => $wallet->id,
-                'student_id' => $studentId,
-                'submitted_by' => $guardianUserId ?: 0,
-                'amount' => $amount,
-                'proof_path' => $proofPath,
-                'sender_note' => $description,
-                'status' => 'approved',
-                'verified_by' => $guardianUserId,
-                'verified_at' => now(),
-            ]);
+        // Saldo belum berubah.
+        $balance = (int) $wallet->balance;
 
-            $before = (int) $wallet->balance;
-            $after = $before + $amount;
-            $wallet->update(['balance' => $after]);
+        $reference = $this->generatePaymentReference();
 
-            $reference = $this->generatePaymentReference();
+        // Buat transaksi menunggu verifikasi.
+        return WalletTransaction::withoutGlobalScopes()->create([
+            'client_id' => $clientId,
+            'tenant_id' => $clientId,
+            'wallet_id' => $wallet->id,
+            'topup_id' => $topup->id,
+            'reference_code' => $reference,
+            'reference' => $reference,
+            'type' => 'topup',
+            'amount' => $amount,
+            'balance_before' => $balance,
+            'balance_after' => $balance,
+            'status' => 'pending',
+            'payment_method' => $paymentChannel,
+            'proof_path' => $proofPath,
+            'description' => $description
+                ?: 'Pengajuan top-up saldo santri',
+            'created_by' => $guardianUserId,
+        ]);
+    });
+}
 
-            return WalletTransaction::withoutGlobalScopes()->create([
-                'client_id' => $clientId,
-                'tenant_id' => $clientId,
-                'wallet_id' => $wallet->id,
-                'topup_id' => $topup->id,
-                'reference_code' => $reference,
-                'reference' => $reference,
-                'type' => 'topup',
-                'amount' => $amount,
-                'balance_before' => $before,
-                'balance_after' => $after,
-                'status' => 'completed',
-                'payment_method' => $paymentChannel,
-                'proof_path' => $proofPath,
-                'description' => $description ?: 'Top-up saldo melalui payment gateway',
-                'created_by' => $guardianUserId,
-                'verified_by' => $guardianUserId,
-                'verified_at' => now(),
-            ]);
-        });
-    }
 
     public function approveTopUp(int $clientId, int $transactionId, int $verifierId): WalletTransaction
     {
