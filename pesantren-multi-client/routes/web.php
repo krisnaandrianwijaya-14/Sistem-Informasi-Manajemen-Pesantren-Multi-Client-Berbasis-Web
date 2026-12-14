@@ -171,9 +171,9 @@ Route::middleware(['web', 'auth'])
     ->prefix('dormitory')
     ->name('dormitory.')
     ->group(function (): void {
-        Route::livewire('/rooms', 'pages::dormitory.admin.rooms')->name('admin.rooms')->middleware('role:admin,client_admin,wali_asrama');
+        Route::livewire('/rooms', 'pages::dormitory.admin.rooms')->name('admin.rooms')->middleware('role:admin,admin_pesantren,client_admin,wali_asrama');
 
-        Route::livewire('/cards', 'pages::dormitory.admin.cards')->name('admin.cards')->middleware('role:admin,client_admin,wali_asrama');
+        Route::livewire('/cards', 'pages::dormitory.admin.cards')->name('admin.cards')->middleware('role:admin,admin_pesantren,client_admin,wali_asrama');
         Route::get('/cards/print', function (Request $request) {
             $ids = array_filter(array_map('intval', explode(',', (string) $request->query('ids', ''))));
 
@@ -183,15 +183,15 @@ Route::middleware(['web', 'auth'])
                 ->get();
 
             return view('dormitory::Admin.Views.cards-print', ['cards' => $cards]);
-        })->name('admin.cards.print')->middleware('role:admin,client_admin,wali_asrama');
+        })->name('admin.cards.print')->middleware('role:admin,admin_pesantren,client_admin,wali_asrama');
 
         Route::livewire('/assignments', 'pages::dormitory.wali-asrama.assignments')->name('wali-asrama.assignments')->middleware('role:wali_asrama');
         Route::livewire('/attendance', 'pages::dormitory.wali-asrama.attendance')->name('wali-asrama.attendance')->middleware('role:wali_asrama');
         Route::livewire('/parent/wallet', 'pages::dormitory.wali-santri.parent-wallet')->name('wali-santri.wallet')->middleware('role:wali_santri');
         Route::livewire('/parent/leaves', 'pages::dormitory.wali-santri.parent-leaves')->name('wali-santri.parent-leaves')->middleware('role:wali_santri');
         Route::livewire('/leaves', 'pages::dormitory.kamtib.leaves')->name('kamtib.leaves')->middleware('role:wali_asrama,pengasuh,kamtib');
-        Route::livewire('/wallets', 'pages::dormitory.wali-santri.wallets')->name('wali-santri.wallets')->middleware('role:admin,client_admin');
-        Route::livewire('/scanner', 'pages::dormitory.kamtib.scanner')->name('kamtib.scanner')->middleware('role:kamtib,admin,client_admin,super_admin');
+        Route::livewire('/wallets', 'pages::dormitory.wali-santri.wallets')->name('wali-santri.wallets')->middleware('role:admin,admin_pesantren,client_admin');
+        Route::livewire('/scanner', 'pages::dormitory.kamtib.scanner')->name('kamtib.scanner')->middleware('role:kamtib,admin,admin_pesantren,client_admin,super_admin');
         Route::livewire('/cashier-pos', 'pages::dormitory.kamtib.scanner')->name('kasir-kantin.pos')->middleware('role:kasir');
 
         Route::get('/leaves/{leave}/print', function (
@@ -241,7 +241,7 @@ Route::middleware(['web', 'auth'])
                     'guardian' => $guardian?->name ?: '-',
                 ],
             ]);
-        })->name('kamtib.leaves.print')->middleware('role:wali_asrama,pengasuh,kamtib,admin,client_admin,super_admin');
+        })->name('kamtib.leaves.print')->middleware('role:wali_asrama,pengasuh,kamtib,admin,admin_pesantren,client_admin,super_admin');
 
         Route::get('/api/permits/verify', function (Request $request, LeaveWorkflowService $service): JsonResponse {
             $validated = $request->validate([
@@ -272,7 +272,7 @@ Route::middleware(['web', 'auth'])
 
 // Integrasi Rute Akademik ke dalam PortalRoutes::client (khusus Admin Pesantren & Guru)
 PortalRoutes::client(function () {
-    Route::middleware('role:admin,client_admin,admin_pesantren,guru,platform_admin,super_admin')->group(function () {
+    Route::middleware('role:admin,admin_pesantren,client_admin,admin_pesantren,guru,platform_admin,super_admin')->group(function () {
         require __DIR__.'/client.php';
     });
 });

@@ -36,20 +36,20 @@ class WalletPolicy
                 || (int) $wallet->guardian_user_id === (int) $user->id;
         }
 
-        return $this->hasRole($user, ['admin', 'client_admin', 'platform_admin', 'super_admin']);
+        return $this->hasRole($user, ['admin', 'admin_pesantren', 'client_admin', 'platform_admin', 'super_admin']);
     }
 
     public function verifyTopUp(User $user, Wallet $wallet): bool
     {
         return $this->sameClient($user, (int) ($wallet->tenant_id ?: $wallet->client_id))
-            && $this->hasRole($user, ['admin', 'client_admin', 'platform_admin', 'super_admin']);
+            && $this->hasRole($user, ['admin', 'admin_pesantren', 'client_admin', 'platform_admin', 'super_admin']);
     }
 
     public function deduct(User $user, Wallet $wallet): bool
     {
         return $this->sameClient($user, (int) ($wallet->tenant_id ?: $wallet->client_id))
             && $wallet->is_active
-            && $this->hasRole($user, ['admin', 'client_admin', 'platform_admin', 'super_admin', 'kasir']);
+            && $this->hasRole($user, ['admin', 'admin_pesantren', 'client_admin', 'platform_admin', 'super_admin', 'kasir']);
     }
 
     private function sameClient(User $user, int $modelClientId): bool

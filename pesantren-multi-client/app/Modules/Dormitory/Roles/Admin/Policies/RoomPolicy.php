@@ -20,6 +20,6 @@ class RoomPolicy
         $role = $user->getAttribute('role');
         $roleValue = $role instanceof \BackedEnum ? $role->value : (string) $role;
 
-        return in_array($roleValue, ['admin', 'client_admin', 'super_admin', 'wali_asrama'], true);
+        return in_array($roleValue, ['admin', 'admin_pesantren', 'client_admin', 'super_admin', 'wali_asrama'], true);
     }
 }

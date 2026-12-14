@@ -1,4 +1,4 @@
-@if (in_array(auth()->user()?->role, ['admin', 'client_admin', 'platform_admin', 'super_admin'], true))
+@if (in_array(auth()->user()?->role, ['admin', 'admin_pesantren', 'client_admin', 'platform_admin', 'super_admin'], true))
     <x-layouts.admin :title="$title ?? 'Asrama & Kamtib'">
         {{ $slot }}
     </x-layouts.admin>

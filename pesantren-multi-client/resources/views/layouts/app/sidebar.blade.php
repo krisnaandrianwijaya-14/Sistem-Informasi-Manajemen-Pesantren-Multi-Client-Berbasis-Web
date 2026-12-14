@@ -23,7 +23,7 @@
                     ['dormitory.wali-santri.wallet', 'wallet', 'Dompet Santri', ['wali_santri']],
                     ['dormitory.wali-santri.parent-leaves', 'document-text', 'Izin Santri', ['wali_santri']],
                 ] as [$routeName, $icon, $label, $roles])
-                    @if (in_array(auth()->user()->role, ['admin', 'client_admin', ...$roles]))
+                    @if (in_array(auth()->user()->role, ['admin', 'admin_pesantren', 'client_admin', ...$roles]))
                         <flux:sidebar.item :icon="$icon" :href="route($routeName)" :current="request()->routeIs($routeName)" wire:navigate>{{ $label }}</flux:sidebar.item>
                     @endif
                 @endforeach
