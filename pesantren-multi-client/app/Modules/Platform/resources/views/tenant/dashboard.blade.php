@@ -28,7 +28,7 @@
         </div>
     </div>
 
-    @if($role === Role::ADMIN_PESANTREN)
+    @if(in_array($role, [Role::ADMIN_PESANTREN, 'client_admin', 'admin'], true))
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div class="bg-white p-5 rounded-xl border border-zinc-200">
                 <p class="text-xs font-medium text-zinc-500">Total Staf & Pengurus</p>

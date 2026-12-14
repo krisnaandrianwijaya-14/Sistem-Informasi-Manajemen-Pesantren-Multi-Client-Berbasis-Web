@@ -23,7 +23,7 @@ class BillingController extends Controller
 
         /** @var \App\Models\User $user */
         $user = Auth::user();
-        abort_unless($user->roleForClient($client) === Role::ADMIN_PESANTREN, 403);
+        abort_unless(in_array($user->roleForClient($client), [Role::ADMIN_PESANTREN, 'client_admin', 'admin'], true), 403);
 
         $plans = SubscriptionPlan::where('is_active', true)
             ->orderBy('duration_days')
@@ -48,7 +48,7 @@ public function checkout(string $clientSlug, SubscriptionPlan $plan): RedirectRe
 
         /** @var \App\Models\User $user */
         $user = Auth::user();
-        abort_unless($user->roleForClient($client) === Role::ADMIN_PESANTREN, 403);
+        abort_unless(in_array($user->roleForClient($client), [Role::ADMIN_PESANTREN, 'client_admin', 'admin'], true), 403);
         abort_unless($plan->is_active, 404);
 
         $secretKey = config('services.xendit.secret_key');
@@ -110,7 +110,7 @@ public function syncStatus(string $clientSlug, SubscriptionPayment $payment): Re
 
         /** @var \App\Models\User $user */
         $user = Auth::user();
-        abort_unless($user->roleForClient($client) === Role::ADMIN_PESANTREN, 403);
+        abort_unless(in_array($user->roleForClient($client), [Role::ADMIN_PESANTREN, 'client_admin', 'admin'], true), 403);
         abort_unless($payment->client_id === $client->id, 404);
 
         if ($payment->status === 'paid') {
