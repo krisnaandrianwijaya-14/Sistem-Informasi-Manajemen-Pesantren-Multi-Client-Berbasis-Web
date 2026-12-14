@@ -25,6 +25,10 @@ class Client extends Model
     ];
 
     protected $casts = [
+        'trial_ends_at' => 'datetime',
+        'subscription_ends_at' => 'datetime',
+        'active_modules' => 'array',
+        'estimated_students' => 'integer',
         'active_modules' => 'array',
     ];
 
