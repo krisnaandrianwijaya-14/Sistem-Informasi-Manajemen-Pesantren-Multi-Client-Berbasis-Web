@@ -43,7 +43,7 @@ public function store(Request $request, $client = null, $scheduleId = null)
         'attendance.*.status' => 'required|in:hadir,sakit,izin,alpa',
     ]);
 
-    $schedule = Schedule::withoutGlobalScopes()->findOrFail($id);
+    $schedule = Schedule::findOrFail($id);
 
     foreach ($request->attendance as $studentId => $data) {
         AcademicAttendance::updateOrCreate(

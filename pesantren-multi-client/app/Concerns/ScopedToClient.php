@@ -12,8 +12,8 @@ trait ScopedToClient
     {
         if (app()->bound(ClientContext::class)) {
             $ctx = app(ClientContext::class);
-            if (method_exists($ctx, 'has') && $ctx->has()) {
-                return (int) $ctx->id();
+            if (method_exists($ctx, 'hasClient') && $ctx->hasClient()) {
+                return (int) $ctx->getId();
             }
         }
 

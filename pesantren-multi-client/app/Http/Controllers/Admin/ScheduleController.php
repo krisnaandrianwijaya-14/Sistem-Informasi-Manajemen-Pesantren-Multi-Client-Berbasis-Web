@@ -23,8 +23,8 @@ class ScheduleController extends Controller
 
     public function create()
     {
-        $classes = SchoolClass::withoutGlobalScopes()->orderBy('name')->get();
-        $subjects = Subject::withoutGlobalScopes()->orderBy('name')->get();
+        $classes = SchoolClass::orderBy('name')->get();
+        $subjects = Subject::orderBy('name')->get();
         $teachers = Teacher::orderBy('name')->get();
         return view('admin.schedules.create', compact('classes', 'subjects', 'teachers'));
     }
@@ -92,7 +92,7 @@ class ScheduleController extends Controller
 
     public function destroy(string $id)
     {
-        Schedule::withoutGlobalScopes()->findOrFail($id)->delete();
+        Schedule::findOrFail($id)->delete();
         return redirect(client_route('client.admin.schedules.index'))
             ->with('success', 'Jadwal dihapus.');
     }

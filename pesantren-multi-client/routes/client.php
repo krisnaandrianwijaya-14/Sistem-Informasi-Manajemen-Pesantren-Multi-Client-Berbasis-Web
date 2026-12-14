@@ -61,4 +61,45 @@ Route::get('test-detail/{id}', function ($id) {
     }
     return "KETEMU: ID={$student->id} | NIS={$student->nis} | Nama={$student->full_name}";
 })->name('test.detail');
-Route::get('academic-recap', function () { return view('admin.academic-recap.index'); })->name('academic-recap.index');
+Route::get('academic-recap', function () {
+    $statusLabels = [
+        'present' => 'Hadir', 'late' => 'Hadir', 'hadir' => 'Hadir',
+        'permission' => 'Izin', 'izin' => 'Izin',
+        'sick' => 'Sakit', 'sakit' => 'Sakit',
+        'absent' => 'Alfa', 'alpa' => 'Alfa', 'alfa' => 'Alfa',
+    ];
+
+    $classes  = \App\Models\SchoolClass::all()->keyBy('id');
+    $students = \App\Models\Student::all()->keyBy('id');
+    $subjects = \App\Models\Subject::all()->keyBy('id');
+    $teachers = \App\Models\Teacher::all()->keyBy('id');
+    $schedules = \App\Models\Schedule::all()->keyBy('id');
+
+    $recapRows = \App\Models\AcademicAttendance::latest('id')
+        ->get()
+        ->map(function ($att) use ($statusLabels, $classes, $students, $subjects, $teachers, $schedules) {
+            $schedule = $schedules->get($att->schedule_id);
+            $student  = $students->get($att->student_id);
+            $class    = $classes->get($schedule?->class_id ?? $student?->class_id);
+            $subject  = $subjects->get($schedule?->subject_id);
+            $teacher  = $teachers->get($schedule?->teacher_id);
+
+            $start = $schedule?->start_time ? substr((string) $schedule->start_time, 0, 5) : '--:--';
+            $end   = $schedule?->end_time ? substr((string) $schedule->end_time, 0, 5) : '--:--';
+
+            return [
+                'class_code' => $class?->code ?? ('KLS-' . ($class?->id ?? '0')),
+                'class_name' => $class?->name ?? 'Tanpa Kelas',
+                'schedule'   => ucfirst((string) ($schedule?->day_of_week ?? '-')),
+                'student'    => $student?->name ?? '-',
+                'teacher'    => $teacher?->name ?? '-',
+                'subject'    => $subject ? ($subject->name . ($subject->code ? " ({$subject->code})" : '')) : '-',
+                'attendance' => $statusLabels[strtolower((string) $att->status)] ?? ucfirst((string) $att->status),
+                'time'       => "{$start} - {$end}",
+            ];
+        })
+        ->values()
+        ->all();
+
+    return view('admin.academic-recap.index', compact('recapRows'));
+})->name('academic-recap.index');

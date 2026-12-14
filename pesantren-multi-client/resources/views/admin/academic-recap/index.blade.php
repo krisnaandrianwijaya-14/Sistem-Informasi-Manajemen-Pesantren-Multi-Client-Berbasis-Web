@@ -1,13 +1,6 @@
 <x-layouts.admin title="Rekap Akademik Terpadu">
 @php
-$rows = $recapRows ?? [
-    ['class_code' => 'KLS-7A', 'class_name' => '7A Diniyah', 'schedule' => 'Senin',  'student' => 'Ahmad Fauzi',    'teacher' => 'Ust. Abdullah', 'subject' => 'Fiqih (MP-01)',  'attendance' => 'Hadir', 'time' => '07:30 - 09:00'],
-    ['class_code' => 'KLS-7A', 'class_name' => '7A Diniyah', 'schedule' => 'Senin',  'student' => 'Siti Maryam',    'teacher' => 'Ust. Abdullah', 'subject' => 'Fiqih (MP-01)',  'attendance' => 'Hadir', 'time' => '07:30 - 09:00'],
-    ['class_code' => 'KLS-7A', 'class_name' => '7A Diniyah', 'schedule' => 'Selasa', 'student' => 'Ahmad Fauzi',    'teacher' => 'Ust. Salim',    'subject' => 'Nahwu (MP-02)',  'attendance' => 'Izin',  'time' => '09:15 - 10:45'],
-    ['class_code' => 'KLS-8B', 'class_name' => '8B Diniyah', 'schedule' => 'Rabu',   'student' => 'Muhammad Rizky', 'teacher' => 'Ust. Hasan',    'subject' => 'Tauhid (MP-03)', 'attendance' => 'Hadir', 'time' => '07:30 - 09:00'],
-    ['class_code' => 'KLS-8B', 'class_name' => '8B Diniyah', 'schedule' => 'Kamis',  'student' => 'Aisyah Nur',     'teacher' => 'Ust. Mahmud',   'subject' => 'Tafsir (MP-04)', 'attendance' => 'Sakit', 'time' => '10:45 - 12:15'],
-    ['class_code' => 'KLS-9A', 'class_name' => '9A Diniyah', 'schedule' => 'Jumat',  'student' => 'Zainal Abidin',  'teacher' => 'Ust. Ibrahim',  'subject' => 'Hadits (MP-05)', 'attendance' => 'Alfa',  'time' => '08:00 - 09:30'],
-];
+$rows = $recapRows ?? [];
 
 $groupedClasses = collect($rows)->groupBy('class_code');
 $totalHadir = collect($rows)->where('attendance', 'Hadir')->count();
@@ -199,7 +192,7 @@ $totalNonHadir = collect($rows)->where('attendance', '!=', 'Hadir')->count();
         <select id="recapClassFilter" onchange="filterClassGroups()"
                 class="recap-select rounded-xl border border-gray-300 bg-gray-50 focus:bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-gray-900">
             <option value="">Semua Kelas</option>
-            @foreach ($groupedClasses as $code => $items)
+            @forelse ($groupedClasses as $code => $items)
                 <option value="{{ $code }}">{{ $code }} — {{ $items->first()['class_name'] ?? '' }}</option>
             @endforeach
         </select>
@@ -226,7 +219,7 @@ $totalNonHadir = collect($rows)->where('attendance', '!=', 'Hadir')->count();
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100 text-xs sm:text-sm text-gray-800">
-                @foreach ($groupedClasses as $code => $items)
+                @forelse ($groupedClasses as $code => $items)
                     @php
                         $first = $items->first();
                         $className = $first['class_name'] ?? $code;
@@ -320,7 +313,13 @@ $totalNonHadir = collect($rows)->where('attendance', '!=', 'Hadir')->count();
                                                     </td>
                                                     <td class="px-3.5 py-2.5 font-mono font-semibold text-gray-700 whitespace-nowrap">{{ $item['time'] }}</td>
                                                 </tr>
-                                            @endforeach
+                                            @empty
+                    <tr>
+                        <td colspan="6" class="px-4 py-10 text-center text-xs sm:text-sm font-medium text-gray-500">
+                            Belum ada data rekap akademik terpadu pada pesantren ini.
+                        </td>
+                    </tr>
+                @endforelse
                                         </tbody>
                                     </table>
                                 </div>

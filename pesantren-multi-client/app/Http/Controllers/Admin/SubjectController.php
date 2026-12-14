@@ -12,7 +12,7 @@ class SubjectController extends Controller
 {
 public function index()
 {
-$subjects = Subject::withoutGlobalScopes()->orderBy('name')->paginate(20);
+$subjects = Subject::orderBy('name')->paginate(20);
 return view('admin.subjects.index', compact('subjects'));
 }
 
@@ -50,7 +50,7 @@ $candidate = $second ?? $first ?? $request->route('subject') ?? $request->route(
 if ($candidate instanceof Subject) {
     $subject = $candidate;
 } else {
-    $subject = Subject::withoutGlobalScopes()->findOrFail($candidate);
+    $subject = Subject::findOrFail($candidate);
 }
 
 return view('admin.subjects.edit', compact('subject'));
@@ -62,7 +62,7 @@ $candidate = $second ?? $first ?? $request->route('subject') ?? $request->route(
 if ($candidate instanceof Subject) {
     $subject = $candidate;
 } else {
-    $subject = Subject::withoutGlobalScopes()->findOrFail($candidate);
+    $subject = Subject::findOrFail($candidate);
 }
 
 $validated = $request->validate([
@@ -82,7 +82,7 @@ $candidate = $second ?? $first ?? $request->route('subject') ?? $request->route(
 if ($candidate instanceof Subject) {
     $subject = $candidate;
 } else {
-    $subject = Subject::withoutGlobalScopes()->findOrFail($candidate);
+    $subject = Subject::findOrFail($candidate);
 }
 
 try {

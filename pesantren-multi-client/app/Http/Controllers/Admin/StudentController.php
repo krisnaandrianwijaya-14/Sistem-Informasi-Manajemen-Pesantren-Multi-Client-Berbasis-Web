@@ -19,7 +19,7 @@ class StudentController extends Controller
 
     public function create()
     {
-        $classes = SchoolClass::withoutGlobalScopes()->orderBy('name')->get();
+        $classes = SchoolClass::orderBy('name')->get();
         return view('admin.students.create', compact('classes'));
     }
 
@@ -52,7 +52,7 @@ class StudentController extends Controller
         $id = end($args);
         Log::info('show() dipanggil', ['id' => $id, 'type' => gettype($id)]);
 
-        $student = Student::withoutGlobalScopes()->with('classRoom')->find($id);
+        $student = Student::with('classRoom')->find($id);
         Log::info('show() hasil find', ['found' => $student !== null, 'id' => $student?->id]);
 
         if (! $student) {
@@ -65,18 +65,18 @@ class StudentController extends Controller
     public function edit(...$args)
     {
         $id = end($args);
-        $student = Student::withoutGlobalScopes()->find($id);
+        $student = Student::find($id);
         if (! $student) {
             abort(404, "Santri dengan ID {$id} tidak ditemukan.");
         }
-        $classes = SchoolClass::withoutGlobalScopes()->orderBy('name')->get();
+        $classes = SchoolClass::orderBy('name')->get();
         return view('admin.students.edit', compact('student', 'classes'));
     }
 
     public function update(Request $request, ...$args)
     {
         $id = end($args);
-        $student = Student::withoutGlobalScopes()->find($id);
+        $student = Student::find($id);
         if (! $student) {
             abort(404, "Santri dengan ID {$id} tidak ditemukan.");
         }

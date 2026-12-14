@@ -13,7 +13,7 @@ class SchoolClassController extends Controller
 {
 public function index()
 {
-    $classes = SchoolClass::withoutGlobalScopes()->orderBy('name')->paginate(20);
+    $classes = SchoolClass::orderBy('name')->paginate(20);
     return view('admin.classes.index', compact('classes'));
 }
 
@@ -53,9 +53,9 @@ public function store(Request $request)
 public function show(...$args)
 {
     $id = end($args);
-    $class = SchoolClass::withoutGlobalScopes()->findOrFail($id);
+    $class = SchoolClass::findOrFail($id);
     $students = DB::table('students')
-        ->where('class_id', $class->id)
+        ->where('client_id', $class->client_id)->where('class_id', $class->id)
         ->orderBy('name')
         ->get();
 
@@ -65,7 +65,7 @@ public function show(...$args)
 public function edit(...$args)
 {
     $id = end($args);
-    $class = SchoolClass::withoutGlobalScopes()->findOrFail($id);
+    $class = SchoolClass::findOrFail($id);
 
     return view('admin.classes.edit', compact('class'));
 }
@@ -73,7 +73,7 @@ public function edit(...$args)
 public function update(Request $request, ...$args)
 {
     $id = end($args);
-    $class = SchoolClass::withoutGlobalScopes()->findOrFail($id);
+    $class = SchoolClass::findOrFail($id);
 
     $validated = $request->validate([
         'name' => 'required|string|max:255',
@@ -96,7 +96,7 @@ public function destroy(...$args)
     $id = end($args);
 
     try {
-        SchoolClass::withoutGlobalScopes()->findOrFail($id)->delete();
+        SchoolClass::findOrFail($id)->delete();
 
         return redirect(client_route('client.admin.classes.index'))
             ->with('success', 'Kelas dihapus.');
