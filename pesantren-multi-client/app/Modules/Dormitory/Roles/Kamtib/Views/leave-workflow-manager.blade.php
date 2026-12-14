@@ -85,6 +85,14 @@ new class extends Component
     {
         $this->authorize('create', \App\Models\LeaveRequest::class);
 
+        if ($this->studentId && trim($this->studentNameSnapshot) === '') {
+            $st = \App\Models\Student::withoutGlobalScopes()->find((int) $this->studentId);
+            if ($st) {
+                $this->studentNameSnapshot = (string) ($st->full_name ?? $st->name ?? '');
+                $this->studentNisSnapshot = (string) ($st->nis ?? '');
+            }
+        }
+
         $validated = $this->validate([
             'studentId' => ['required', 'integer', 'min:1'],
             'studentNameSnapshot' => ['required', 'string', 'max:120'],
@@ -474,7 +482,7 @@ new class extends Component
                         <label class="mb-1 block text-xs font-medium text-slate-700">Pilih Santri</label>
                         <select wire:model.live="studentId" class="min-h-[42px] w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
                             <option value="">-- Pilih Santri --</option>
-                            @foreach ($students as $st)
+                            @foreach (($students ?? \App\Models\Student::query()->orderBy('full_name')->get(['id', 'nis', 'full_name'])) as $st)
                                 <option value="{{ $st->id }}">{{ $st->full_name }} (NIS: {{ $st->nis ?? '-' }})</option>
                             @endforeach
                         </select>
