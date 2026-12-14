@@ -34,43 +34,6 @@ new class extends Component
 
     public function submit(): void
     {
-        if ($this->paymentChannel !== '') {
-            $this->validate([
-                'walletId' => 'required|integer',
-                'paymentChannel' => 'required|string|max:40',
-                'amount' => 'required|integer|min:1000',
-            ]);
-
-            $wallet = Wallet::where('guardian_user_id', auth()->id())->findOrFail($this->walletId);
-            $this->authorize('requestTopUp', $wallet);
-
-            try {
-                app(WalletService::class)->instantTopUp(
-                    clientId: ScopedToClient::currentClientId(),
-                    studentId: $wallet->student_id,
-                    amount: (int) $this->amount,
-                    guardianUserId: (int) auth()->id(),
-                    paymentChannel: $this->paymentChannel,
-                    description: 'Top-up saldo melalui payment gateway',
-                );
-                $this->ok = true;
-                $this->successAmount = (int) $this->amount;
-                $this->successChannel = match ($this->paymentChannel) {
-                    'VA_BCA' => 'Virtual Account BCA',
-                    'VA_MANDIRI' => 'Virtual Account Mandiri',
-                    'QRIS' => 'QRIS',
-                    default => $this->paymentChannel,
-                };
-                $this->message = 'Top-up berhasil dan saldo langsung bertambah.';
-                $this->reset('paymentChannel', 'amount');
-            } catch (\DomainException $e) {
-                $this->ok = false;
-                $this->message = $e->getMessage();
-            }
-
-            return;
-        }
-
         $this->validate([
             'walletId' => 'required|integer',
             'bank' => 'required|in:'.implode(',', array_keys(config('dormitory.bank_accounts'))),
@@ -101,14 +64,13 @@ new class extends Component
                 description: "Transfer ke rekening {$label}",
             );
             $this->ok = true;
-            $this->message = 'Top-up diajukan dan menunggu verifikasi admin.';
+            $this->message = 'Top-up berhasil diajukan.';
             $this->reset('bank', 'amount', 'proofFile');
         } catch (\DomainException $e) {
             $this->ok = false;
             $this->message = $e->getMessage();
         }
     }
-
     public function render()
     {
         $wallets = $this->myWallets();
