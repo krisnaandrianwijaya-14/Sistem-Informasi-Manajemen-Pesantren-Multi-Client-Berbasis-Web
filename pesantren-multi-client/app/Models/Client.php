@@ -67,4 +67,22 @@ class Client extends Model
             ->orWhere('slug', $value)
             ->firstOrFail();
     }
+
+    public function payments(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(SubscriptionPayment::class);
+    }
+
+    public function hasValidSubscription(): bool
+    {
+        if ($this->status === 'trial') {
+            return $this->trial_ends_at !== null && $this->trial_ends_at->isFuture();
+        }
+
+        if ($this->status === 'active') {
+            return $this->subscription_ends_at === null || $this->subscription_ends_at->isFuture();
+        }
+
+        return false;
+    }
 }

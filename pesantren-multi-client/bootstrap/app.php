@@ -20,7 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
         }
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->validateCsrfTokens(except: [
+        $middleware->validateCsrfTokens(except: ['webhooks/xendit', 
             'webhooks/*',
         ]);
 

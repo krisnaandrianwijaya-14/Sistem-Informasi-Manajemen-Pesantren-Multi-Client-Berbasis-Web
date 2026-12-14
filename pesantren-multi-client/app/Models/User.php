@@ -70,4 +70,28 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->clients()->value('slug');
     }
+
+    public function roleForClient(\App\Models\Client $client): ?string
+    {
+        $membership = $this->clients()
+            ->where('clients.id', $client->id)
+            ->first();
+
+        if (! $membership) {
+            return null;
+        }
+
+        return $membership->pivot->role ?: $this->role;
+    }
+
+    public function hasClientRole(\App\Models\Client $client, string|array $roles): bool
+    {
+        $currentRole = $this->roleForClient($client);
+
+        if (! $currentRole) {
+            return false;
+        }
+
+        return in_array($currentRole, (array) $roles, true);
+    }
 }

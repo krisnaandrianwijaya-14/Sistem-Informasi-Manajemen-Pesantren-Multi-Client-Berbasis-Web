@@ -50,13 +50,13 @@
         </div>
 
         <!-- Menunggu Aktivasi -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-            <p class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Menunggu Aktivasi</p>
-            <div class="flex items-end justify-between mt-2">
-                <h3 class="text-4xl font-extrabold text-gray-900">{{ $pendingClients }}</h3>
-                <span class="text-sm font-bold text-gray-600 bg-gray-100 px-2 py-1 rounded-md">Data Asli</span>
-            </div>
-        </div>
+<a href="{{ route('admin.registrations.index') }}" class="block bg-white rounded-2xl border border-slate-200 p-6 hover:border-emerald-400 transition">
+    <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Menunggu Aktivasi</div>
+    <div class="mt-3 flex items-center justify-between">
+        <span class="text-3xl font-bold text-slate-900">{{ \App\Models\Client::where('status', 'pending')->count() }}</span>
+        <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-50 text-amber-700">Lihat Antrean ΓåÆ</span>
+    </div>
+</a>
 
         <!-- Nonaktif -->
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
@@ -84,21 +84,21 @@
                     <div class="w-2 h-2 mt-2 rounded-full bg-green-500 shrink-0"></div>
                     <div>
                         <p class="text-sm font-medium text-gray-800">Aktivasi Pesantren Al-Hikmah</p>
-                        <p class="text-xs text-gray-500">Oleh Super Admin • 10 menit yang lalu</p>
+                        <p class="text-xs text-gray-500">Oleh Super Admin ΓÇó 10 menit yang lalu</p>
                     </div>
                 </li>
                 <li class="flex gap-3">
                     <div class="w-2 h-2 mt-2 rounded-full bg-blue-500 shrink-0"></div>
                     <div>
                         <p class="text-sm font-medium text-gray-800">Konfigurasi Modul Diperbarui</p>
-                        <p class="text-xs text-gray-500">Pondok Modern Darussalam • 1 jam yang lalu</p>
+                        <p class="text-xs text-gray-500">Pondok Modern Darussalam ΓÇó 1 jam yang lalu</p>
                     </div>
                 </li>
                 <li class="flex gap-3">
                     <div class="w-2 h-2 mt-2 rounded-full bg-red-500 shrink-0"></div>
                     <div>
                         <p class="text-sm font-medium text-gray-800">Gagal Login Terdeteksi</p>
-                        <p class="text-xs text-gray-500">IP 192.168.1.14 • 4 jam yang lalu</p>
+                        <p class="text-xs text-gray-500">IP 192.168.1.14 ΓÇó 4 jam yang lalu</p>
                     </div>
                 </li>
             </ul>
