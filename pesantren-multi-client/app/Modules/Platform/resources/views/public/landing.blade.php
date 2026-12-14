@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SiSantri ΓÇö Sistem Informasi & Layanan Digital Santri</title>
+    <title>SiSantri — Sistem Informasi & Layanan Digital Santri</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -82,15 +82,15 @@
 
                     <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs font-medium text-slate-500">
                         <span class="inline-flex items-center gap-1.5">
-                            <span class="w-4 h-4 rounded-full bg-emerald-100 text-[#0D4A30] flex items-center justify-center text-[10px] font-bold">Γ£ô</span>
+                            <span class="w-4 h-4 rounded-full bg-emerald-100 text-[#0D4A30] flex items-center justify-center text-[10px] font-bold">✓</span>
                             Gratis Trial 14 Hari
                         </span>
                         <span class="inline-flex items-center gap-1.5">
-                            <span class="w-4 h-4 rounded-full bg-emerald-100 text-[#0D4A30] flex items-center justify-center text-[10px] font-bold">Γ£ô</span>
+                            <span class="w-4 h-4 rounded-full bg-emerald-100 text-[#0D4A30] flex items-center justify-center text-[10px] font-bold">✓</span>
                             Portal Mandiri
                         </span>
                         <span class="inline-flex items-center gap-1.5">
-                            <span class="w-4 h-4 rounded-full bg-emerald-100 text-[#0D4A30] flex items-center justify-center text-[10px] font-bold">Γ£ô</span>
+                            <span class="w-4 h-4 rounded-full bg-emerald-100 text-[#0D4A30] flex items-center justify-center text-[10px] font-bold">✓</span>
                             QR Scanner Ready
                         </span>
                     </div>
@@ -127,11 +127,11 @@
 
                             <div class="space-y-2 pt-1">
                                 <div class="flex items-center justify-between text-xs p-2.5 rounded-lg bg-slate-50">
-                                    <span class="font-semibold text-slate-700">Ahmad Fauzan ΓÇó Kamar Al-Farabi 02</span>
+                                    <span class="font-semibold text-slate-700">Ahmad Fauzan • Kamar Al-Farabi 02</span>
                                     <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">Kembali Tepat Waktu</span>
                                 </div>
                                 <div class="flex items-center justify-between text-xs p-2.5 rounded-lg bg-slate-50">
-                                    <span class="font-semibold text-slate-700">Siti Aisyah ΓÇó Asrama Khadijah 05</span>
+                                    <span class="font-semibold text-slate-700">Siti Aisyah • Asrama Khadijah 05</span>
                                     <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-bold">Izin Wali Disetujui</span>
                                 </div>
                             </div>
@@ -441,7 +441,7 @@
                         </div>
                         <div>
                             <div class="text-xs font-bold text-slate-900">M. Zidan Al-Ghifari</div>
-                            <div class="text-[10px] text-slate-500 mt-0.5">Keperluan Keluarga ΓÇó 2 Hari</div>
+                            <div class="text-[10px] text-slate-500 mt-0.5">Keperluan Keluarga • 2 Hari</div>
                         </div>
                     </div>
                     <div class="mt-3.5 text-center">
@@ -678,10 +678,10 @@
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-3 text-xs text-emerald-100/85">
-                <span>Γ£ô Trial Gratis 14 Hari</span>
-                <span>Γ£ô Aktivasi Cepat</span>
-                <span>Γ£ô Pembayaran Otomatis</span>
-                <span>Γ£ô Dukungan Teknis</span>
+                <span>✓ Trial Gratis 14 Hari</span>
+                <span>✓ Aktivasi Cepat</span>
+                <span>✓ Pembayaran Otomatis</span>
+                <span>✓ Dukungan Teknis</span>
             </div>
         </div>
     </section>
@@ -722,8 +722,8 @@
                         Jam
                     </div>
                     <h3 class="text-sm font-bold text-slate-900">Jam Operasional</h3>
-                    <p class="text-xs text-slate-500 mt-1">Senin ΓÇô Sabtu</p>
-                    <p class="text-xs font-bold text-[#0D4A30] mt-2">08.00 ΓÇô 16.00 WIB</p>
+                    <p class="text-xs text-slate-500 mt-1">Senin – Sabtu</p>
+                    <p class="text-xs font-bold text-[#0D4A30] mt-2">08.00 – 16.00 WIB</p>
                 </div>
             </div>
         </div>
@@ -775,7 +775,7 @@
             </div>
 
             <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
-                <span>&copy; {{ date('Y') }} SiSantri ΓÇö Sistem Informasi Manajemen Pesantren Multi-Client.</span>
+                <span>&copy; {{ date('Y') }} SiSantri — Sistem Informasi Manajemen Pesantren Multi-Client.</span>
                 <span>Seluruh Hak Cipta Dilindungi.</span>
             </div>
         </div>

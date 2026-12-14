@@ -80,7 +80,7 @@
                                     <div class="text-[11px] text-slate-400 uppercase mt-0.5">
                                         {{ $payment->payment_gateway ?? 'xendit' }}
                                         @if ($payment->payment_method)
-                                            ΓÇó {{ $payment->payment_method }}
+                                            • {{ $payment->payment_method }}
                                         @endif
                                     </div>
                                 </td>

@@ -42,7 +42,7 @@
                                 </td>
                                 <td class="px-6 py-4 align-top">
                                     <div class="font-medium text-slate-800">{{ $item->pic_name }}</div>
-                                    <div class="text-xs text-slate-500">{{ $item->pic_position }} ΓÇó {{ $item->pic_phone }}</div>
+                                    <div class="text-xs text-slate-500">{{ $item->pic_position }} • {{ $item->pic_phone }}</div>
                                     <div class="text-xs text-blue-600 mt-0.5">{{ $item->pic_email }}</div>
                                 </td>
                                 <td class="px-6 py-4 align-top">
