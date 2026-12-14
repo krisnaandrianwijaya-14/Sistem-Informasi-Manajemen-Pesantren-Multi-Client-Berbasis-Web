@@ -9,13 +9,23 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table): void {
-            $table->string('role', 30)->default('wali_santri');
-            $table->unsignedBigInteger('client_id')->default(1)->index();
+            if (! Schema::hasColumn('users', 'role')) {
+                $table->string('role', 30)->default('wali_santri');
+            }
+
+            if (! Schema::hasColumn('users', 'client_id')) {
+                $table->unsignedBigInteger('client_id')->nullable()->index();
+            }
         });
     }
 
     public function down(): void
     {
-        Schema::table('users', fn (Blueprint $table) => $table->dropColumn(['role', 'client_id']));
+        Schema::table('users', function (Blueprint $table): void {
+            $columns = array_filter(['role', 'client_id'], fn (string $col) => Schema::hasColumn('users', $col));
+            if ($columns !== []) {
+                $table->dropColumn($columns);
+            }
+        });
     }
 };

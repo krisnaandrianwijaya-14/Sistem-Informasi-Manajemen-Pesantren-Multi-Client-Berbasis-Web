@@ -271,3 +271,10 @@ PortalRoutes::client(function () {
 });
 
 require __DIR__.'/settings.php';
+
+Route::get('/logout', function (\Illuminate\Http\Request $request) {
+    \Illuminate\Support\Facades\Auth::logout();
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+    return redirect('/');
+})->name('logout.get');

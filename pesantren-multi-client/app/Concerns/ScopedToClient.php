@@ -2,6 +2,7 @@
 
 namespace App\Concerns;
 
+use App\Modules\Platform\Support\ClientContext;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
@@ -9,13 +10,27 @@ trait ScopedToClient
 {
     public static function currentClientId(): int
     {
+        if (app()->bound(ClientContext::class)) {
+            $ctx = app(ClientContext::class);
+            if (method_exists($ctx, 'has') && $ctx->has()) {
+                return (int) $ctx->id();
+            }
+        }
+
         if (app()->bound('current_client_id')) {
             return (int) app('current_client_id');
         }
 
         $user = auth()->user();
-        if ($user && isset($user->client_id) && $user->client_id) {
-            return (int) $user->client_id;
+        if ($user) {
+            if (! empty($user->client_id)) {
+                return (int) $user->client_id;
+            }
+
+            $pivotClientId = $user->clients()->value('clients.id');
+            if ($pivotClientId) {
+                return (int) $pivotClientId;
+            }
         }
 
         if (session()->has('client_id')) {

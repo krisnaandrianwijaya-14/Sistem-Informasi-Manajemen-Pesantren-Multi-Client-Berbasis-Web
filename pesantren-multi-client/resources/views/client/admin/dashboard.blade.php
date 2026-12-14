@@ -8,16 +8,16 @@
         $clientName = $clientParam?->name ?? 'Al-Hikmah';
 
         $studentCount = \Illuminate\Support\Facades\Schema::hasTable('students')
-            ? \App\Models\Student::withoutGlobalScopes()->count()
+            ? \App\Models\Student::count()
             : 1250;
         $teacherCount = \Illuminate\Support\Facades\Schema::hasTable('teachers')
-            ? \App\Models\Teacher::withoutGlobalScopes()->count()
+            ? \App\Models\Teacher::count()
             : 42;
         $classCount = \Illuminate\Support\Facades\Schema::hasTable('classes')
-            ? \App\Models\SchoolClass::withoutGlobalScopes()->count()
+            ? \App\Models\SchoolClass::count()
             : 12;
         $scheduleCount = \Illuminate\Support\Facades\Schema::hasTable('schedules')
-            ? \App\Models\Schedule::withoutGlobalScopes()->count()
+            ? \App\Models\Schedule::count()
             : 28;
 
         $weeklyActivity = [
