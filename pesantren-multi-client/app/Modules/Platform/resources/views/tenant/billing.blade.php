@@ -1,4 +1,4 @@
-<x-platform::layouts.tenant :client="$client" title="Tagihan & Langganan">
+<x-layouts::app :title="'Tagihan & Langganan'">
     <div class="space-y-6">
         @if (session('success'))
             <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm">
@@ -137,4 +137,4 @@
             </div>
         </div>
     </div>
-</x-platform::layouts.tenant>
+</x-layouts::app>
