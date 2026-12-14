@@ -73,7 +73,6 @@ new class extends Component
 
         $this->validate([
             'walletId' => 'required|integer',
-            'paymentChannel' => 'required|string|max:40',
             'bank' => 'required|in:'.implode(',', array_keys(config('dormitory.bank_accounts'))),
             'amount' => 'required|integer|min:1000',
             'proofFile' => 'required|image|max:2048',
@@ -176,8 +175,10 @@ new class extends Component
                 </div>
                 <div>
                     <label class="block text-xs font-medium text-slate-700">Bukti transfer (JPG/PNG, maks. 2 MB)</label>
-                    <input type="file" wire:model="proofFile" accept="image/png,image/jpeg" class="mt-1 text-xs">
-                    @error('proofFile')<p class="text-xs text-red-600">{{ $message }}</p>@enderror
+                    <input type="file" wire:model="proofFile" accept="image/png,image/jpeg"
+                           class="mt-1 block w-full text-xs text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-50 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-emerald-800 hover:file:bg-emerald-100">
+                    <div wire:loading wire:target="proofFile" class="mt-1 text-xs text-emerald-700">Mengunggah gambar...</div>
+                    @error('proofFile')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
                 </div>
                 <button type="submit" class="min-h-[42px] w-full rounded-lg bg-emerald-800 px-4 text-sm font-semibold text-white">Kirim Pengajuan</button>
             </form>
