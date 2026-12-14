@@ -47,6 +47,21 @@ new class extends Component
         $this->resetPage();
     }
 
+    public function updatedStudentId($value): void
+    {
+        if (! $value) {
+            $this->studentNameSnapshot = '';
+            $this->studentNisSnapshot = '';
+            return;
+        }
+
+        $student = \App\Models\Student::withoutGlobalScopes()->find((int) $value);
+        if ($student) {
+            $this->studentNameSnapshot = (string) ($student->full_name ?? $student->name ?? '');
+            $this->studentNisSnapshot = (string) ($student->nis ?? '');
+        }
+    }
+
     public function openCreateModal(): void
     {
         $this->resetValidation();
@@ -56,7 +71,7 @@ new class extends Component
         $this->leaveType = 'keluar_sementara';
         $this->destination = '';
         $this->reason = '';
-        $this->startAt = now()->addHour()->format('Y-m-d\TH:i');
+        $this->startAt = now()->format('Y-m-d\TH:i');
         $this->endAt = now()->addHours(5)->format('Y-m-d\TH:i');
         $this->isCreateModalOpen = true;
     }
@@ -218,9 +233,14 @@ new class extends Component
             ? LeaveRequest::with(['actions.actor'])->find($this->auditLeaveId)
             : null;
 
+        $students = \App\Models\Student::query()
+            ->orderBy('full_name')
+            ->get(['id', 'nis', 'full_name']);
+
         return view('dormitory::Kamtib.Views.leave-workflow-manager', [
             'leaves' => $leaves,
             'auditLeave' => $auditLeave,
+            'students' => $students,
         ]);
     }
 };
@@ -450,17 +470,15 @@ new class extends Component
                 <h3 class="text-lg font-semibold text-slate-900">Form Pengajuan Izin Santri</h3>
 
                 <form wire:submit="submitLeave" class="mt-4 space-y-3">
-                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        <div>
-                            <label class="mb-1 block text-xs font-medium text-slate-700">ID Santri</label>
-                            <input type="number" min="1" wire:model="studentId" class="min-h-[42px] w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
-                            @error('studentId') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
-                        </div>
-                        <div>
-                            <label class="mb-1 block text-xs font-medium text-slate-700">Nama Santri</label>
-                            <input type="text" wire:model="studentNameSnapshot" class="min-h-[42px] w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
-                            @error('studentNameSnapshot') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
-                        </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-medium text-slate-700">Pilih Santri</label>
+                        <select wire:model.live="studentId" class="min-h-[42px] w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                            <option value="">-- Pilih Santri --</option>
+                            @foreach ($students as $st)
+                                <option value="{{ $st->id }}">{{ $st->full_name }} (NIS: {{ $st->nis ?? '-' }})</option>
+                            @endforeach
+                        </select>
+                        @error('studentId') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
                     </div>
 
                     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">

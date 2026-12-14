@@ -27,35 +27,35 @@ class LeaveRequestPolicy
 
     public function create(User $user): bool
     {
-        return $this->hasRole($user, ['admin', 'super_admin', 'wali_asrama', 'wali_santri']);
+        return $this->hasRole($user, ['admin', 'client_admin', 'platform_admin', 'super_admin', 'wali_asrama', 'wali_santri']);
     }
 
     public function review(User $user, LeaveRequest $leave): bool
     {
         return $this->sameClient($user, (int) ($leave->tenant_id ?: $leave->client_id))
             && $leave->status === LeaveRequest::STATUS_SUBMITTED
-            && $this->hasRole($user, ['admin', 'super_admin', 'wali_asrama']);
+            && $this->hasRole($user, ['admin', 'client_admin', 'platform_admin', 'super_admin', 'wali_asrama']);
     }
 
     public function approve(User $user, LeaveRequest $leave): bool
     {
         return $this->sameClient($user, (int) ($leave->tenant_id ?: $leave->client_id))
             && $leave->status === LeaveRequest::STATUS_REVIEWED
-            && $this->hasRole($user, ['admin', 'super_admin', 'pengasuh']);
+            && $this->hasRole($user, ['admin', 'client_admin', 'platform_admin', 'super_admin', 'pengasuh']);
     }
 
     public function validateKamtib(User $user, LeaveRequest $leave): bool
     {
         return $this->sameClient($user, (int) ($leave->tenant_id ?: $leave->client_id))
             && in_array($leave->status, [LeaveRequest::STATUS_APPROVED, LeaveRequest::STATUS_VALIDATED_KAMTIB], true)
-            && $this->hasRole($user, ['admin', 'super_admin', 'kamtib']);
+            && $this->hasRole($user, ['admin', 'client_admin', 'platform_admin', 'super_admin', 'kamtib']);
     }
 
     public function reject(User $user, LeaveRequest $leave): bool
     {
         return $this->sameClient($user, (int) ($leave->tenant_id ?: $leave->client_id))
             && in_array($leave->status, [LeaveRequest::STATUS_SUBMITTED, LeaveRequest::STATUS_REVIEWED], true)
-            && $this->hasRole($user, ['admin', 'super_admin', 'wali_asrama', 'pengasuh']);
+            && $this->hasRole($user, ['admin', 'client_admin', 'platform_admin', 'super_admin', 'wali_asrama', 'pengasuh']);
     }
 
     public function cancel(User $user, LeaveRequest $leave): bool
@@ -69,7 +69,7 @@ class LeaveRequestPolicy
         }
 
         return (int) $leave->guardian_user_id === (int) $user->id
-            || $this->hasRole($user, ['admin', 'super_admin']);
+            || $this->hasRole($user, ['admin', 'client_admin', 'platform_admin', 'super_admin']);
     }
 
     private function sameClient(User $user, int $modelClientId): bool
@@ -80,7 +80,11 @@ class LeaveRequestPolicy
             return true;
         }
 
-        return (int) $userClientId === $modelClientId;
+        if ((int) $userClientId === $modelClientId) {
+            return true;
+        }
+
+        return method_exists($user, 'hasAccessToClient') && $user->hasAccessToClient($modelClientId);
     }
 
     private function isRole(User $user, string $targetRole): bool

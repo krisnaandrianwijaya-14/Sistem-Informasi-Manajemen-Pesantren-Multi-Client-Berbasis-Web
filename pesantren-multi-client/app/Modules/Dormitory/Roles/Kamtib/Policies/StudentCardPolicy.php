@@ -19,13 +19,13 @@ class StudentCardPolicy
 
     public function create(User $user): bool
     {
-        return $this->hasRole($user, ['admin', 'super_admin', 'wali_asrama']);
+        return $this->hasRole($user, ['admin', 'client_admin', 'platform_admin', 'super_admin', 'wali_asrama']);
     }
 
     public function update(User $user, StudentCard $card): bool
     {
         return $this->sameClient($user, (int) ($card->tenant_id ?: $card->client_id))
-            && $this->hasRole($user, ['admin', 'super_admin', 'wali_asrama']);
+            && $this->hasRole($user, ['admin', 'client_admin', 'platform_admin', 'super_admin', 'wali_asrama']);
     }
 
     public function revoke(User $user, StudentCard $card): bool
@@ -41,7 +41,11 @@ class StudentCardPolicy
             return true;
         }
 
-        return (int) $userClientId === $modelClientId;
+        if ((int) $userClientId === $modelClientId) {
+            return true;
+        }
+
+        return method_exists($user, 'hasAccessToClient') && $user->hasAccessToClient($modelClientId);
     }
 
     private function hasRole(User $user, array $allowedRoles): bool
