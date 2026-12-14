@@ -260,7 +260,7 @@ new class extends Component
             <h1 class="text-xl font-semibold text-slate-900">Perizinan Santri Multi-Aktor</h1>
             <p class="text-sm text-slate-500">Alur berjenjang: Diajukan Wali &rarr; Direview Wali Asrama &rarr; Disetujui Pengasuh &rarr; Divalidasi Kamtib.</p>
         </div>
-        @can('create', \App\Models\LeaveRequest::class)
+        @if (auth()->user()?->role === 'wali_santri')
         <button
             type="button"
             wire:click="openCreateModal"
@@ -268,7 +268,7 @@ new class extends Component
         >
             + Ajukan Izin (Wali Santri)
         </button>
-        @endcan
+        @endif
     </div>
 
     @if (session()->has('leave_success'))

@@ -27,7 +27,24 @@ Route::middleware(['auth'])->group(function () {
             return redirect()->route('admin.dashboard');
         }
 
-        // 2. Jika Admin Pesantren
+        // 2. Pengalihan khusus portal Wali Santri & Operasional Asrama
+        if ($user->role === 'wali_santri') {
+            return redirect()->route('dormitory.wali-santri.parent-leaves');
+        }
+        if ($user->role === 'wali_asrama') {
+            return redirect()->route('dormitory.wali-asrama.assignments');
+        }
+        if ($user->role === 'kamtib') {
+            return redirect()->route('dormitory.kamtib.scanner');
+        }
+        if ($user->role === 'kasir') {
+            return redirect()->route('dormitory.kasir-kantin.pos');
+        }
+        if ($user->role === 'pengasuh') {
+            return redirect()->route('dormitory.kamtib.leaves');
+        }
+
+        // 3. Jika Admin Pesantren
         $client = $user->clients()->first();
         if ($client) {
             return redirect("/{$client->slug}/dashboard");
@@ -265,9 +282,11 @@ Route::middleware(['web', 'auth'])
         })->name('kamtib.permits.verify')->middleware('role:kamtib');
     });
 
-// Integrasi Rute Akademik ke dalam PortalRoutes::client
+// Integrasi Rute Akademik ke dalam PortalRoutes::client (khusus Admin Pesantren & Guru)
 PortalRoutes::client(function () {
-    require __DIR__.'/client.php';
+    Route::middleware('role:admin,client_admin,admin_pesantren,guru,platform_admin,super_admin')->group(function () {
+        require __DIR__.'/client.php';
+    });
 });
 
 require __DIR__.'/settings.php';
