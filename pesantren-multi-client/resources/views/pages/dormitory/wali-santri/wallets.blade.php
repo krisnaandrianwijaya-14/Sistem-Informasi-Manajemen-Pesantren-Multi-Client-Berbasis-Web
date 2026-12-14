@@ -53,7 +53,7 @@ new class extends Component
 
     public function submitTopUp(WalletService $walletService): void
     {
-        abort_unless(in_array(auth()->user()?->role, ['admin', 'super_admin'], true), 403);
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'client_admin', 'super_admin'], true), 403);
 
         $validated = $this->validate([
             'studentId' => ['required', 'integer', 'min:1'],

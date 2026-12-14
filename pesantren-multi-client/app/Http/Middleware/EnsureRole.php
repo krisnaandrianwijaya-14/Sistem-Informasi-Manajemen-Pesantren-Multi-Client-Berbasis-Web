@@ -9,7 +9,9 @@ class EnsureRole
 {
     public function handle(Request $request, Closure $next, string ...$roles)
     {
-        abort_unless(in_array($request->user()?->role, ['admin', ...$roles], true), 403);
+        $adminRoles = ['admin', 'client_admin', 'platform_admin', 'super_admin'];
+
+        abort_unless(in_array($request->user()?->role, [...$adminRoles, ...$roles], true), 403);
 
         return $next($request);
     }
