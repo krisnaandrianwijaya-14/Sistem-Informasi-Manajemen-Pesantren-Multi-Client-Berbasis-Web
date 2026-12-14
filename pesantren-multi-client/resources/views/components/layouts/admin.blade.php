@@ -4,10 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title ?? 'Dashboard Admin' }} - SiSantri</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="/favicon.ico" sizes="any">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>localStorage.setItem('flux.appearance', 'light')</script>
+    @fluxAppearance
     <style> body { font-family: 'Inter', sans-serif; } </style>
-    @livewireStyles
 </head>
 <body class="bg-[#F5F5F5] [background-image:radial-gradient(#065F4614_1px,transparent_1px)] [background-size:18px_18px] text-gray-800 flex h-screen overflow-hidden antialiased">
     @php
@@ -23,7 +26,7 @@
             : url('/client/' . $clientSlug . '/admin/profile/edit');
     @endphp
 
-    <!-- Sidebar Kiri -->
+    <!-- Sidebar Kiri Terpadu -->
     <aside class="w-64 shrink-0 bg-white border-r border-emerald-100 flex flex-col h-full z-20">
         <div class="h-16 flex items-center px-6 border-b border-gray-100 bg-gradient-to-r from-white via-[#F7FCF9] to-[#ECFDF5]">
             <div class="flex items-center gap-3">
@@ -90,31 +93,43 @@
 
             <a href="{{ url('/dormitory/rooms') }}"
                class="flex items-center gap-3 px-3 py-2.5 text-sm rounded-lg transition {{ request()->is('dormitory/rooms*') ? 'bg-[#065F46] text-white font-semibold shadow-xs' : 'text-gray-600 hover:bg-[#ECFDF5] hover:text-[#065F46] font-medium' }}">
-                <span class="w-2 h-2 rounded-full bg-emerald-500/60"></span>
+                <span class="w-2 h-2 rounded-full {{ request()->is('dormitory/rooms*') ? 'bg-emerald-300' : 'bg-emerald-500/60' }}"></span>
                 <span>Kamar & Asrama</span>
+            </a>
+
+            <a href="{{ url('/dormitory/assignments') }}"
+               class="flex items-center gap-3 px-3 py-2.5 text-sm rounded-lg transition {{ request()->is('dormitory/assignments*') ? 'bg-[#065F46] text-white font-semibold shadow-xs' : 'text-gray-600 hover:bg-[#ECFDF5] hover:text-[#065F46] font-medium' }}">
+                <span class="w-2 h-2 rounded-full {{ request()->is('dormitory/assignments*') ? 'bg-emerald-300' : 'bg-teal-500/60' }}"></span>
+                <span>Penempatan Santri</span>
+            </a>
+
+            <a href="{{ url('/dormitory/attendance') }}"
+               class="flex items-center gap-3 px-3 py-2.5 text-sm rounded-lg transition {{ request()->is('dormitory/attendance*') ? 'bg-[#065F46] text-white font-semibold shadow-xs' : 'text-gray-600 hover:bg-[#ECFDF5] hover:text-[#065F46] font-medium' }}">
+                <span class="w-2 h-2 rounded-full {{ request()->is('dormitory/attendance*') ? 'bg-emerald-300' : 'bg-sky-500/60' }}"></span>
+                <span>Absensi Asrama</span>
             </a>
 
             <a href="{{ url('/dormitory/cards') }}"
                class="flex items-center gap-3 px-3 py-2.5 text-sm rounded-lg transition {{ request()->is('dormitory/cards*') ? 'bg-[#065F46] text-white font-semibold shadow-xs' : 'text-gray-600 hover:bg-[#ECFDF5] hover:text-[#065F46] font-medium' }}">
-                <span class="w-2 h-2 rounded-full bg-cyan-500/60"></span>
+                <span class="w-2 h-2 rounded-full {{ request()->is('dormitory/cards*') ? 'bg-emerald-300' : 'bg-cyan-500/60' }}"></span>
                 <span>Kartu QR Santri</span>
             </a>
 
             <a href="{{ url('/dormitory/leaves') }}"
                class="flex items-center gap-3 px-3 py-2.5 text-sm rounded-lg transition {{ request()->is('dormitory/leaves*') ? 'bg-[#065F46] text-white font-semibold shadow-xs' : 'text-gray-600 hover:bg-[#ECFDF5] hover:text-[#065F46] font-medium' }}">
-                <span class="w-2 h-2 rounded-full bg-amber-500/60"></span>
+                <span class="w-2 h-2 rounded-full {{ request()->is('dormitory/leaves*') ? 'bg-emerald-300' : 'bg-amber-500/60' }}"></span>
                 <span>Perizinan Santri</span>
             </a>
 
             <a href="{{ url('/dormitory/wallets') }}"
                class="flex items-center gap-3 px-3 py-2.5 text-sm rounded-lg transition {{ request()->is('dormitory/wallets*') ? 'bg-[#065F46] text-white font-semibold shadow-xs' : 'text-gray-600 hover:bg-[#ECFDF5] hover:text-[#065F46] font-medium' }}">
-                <span class="w-2 h-2 rounded-full bg-purple-500/60"></span>
-                <span>Dompet Santri</span>
+                <span class="w-2 h-2 rounded-full {{ request()->is('dormitory/wallets*') ? 'bg-emerald-300' : 'bg-purple-500/60' }}"></span>
+                <span>Dompet & Top-up</span>
             </a>
 
             <a href="{{ url('/dormitory/scanner') }}"
                class="flex items-center gap-3 px-3 py-2.5 text-sm rounded-lg transition {{ request()->is('dormitory/scanner*') ? 'bg-[#065F46] text-white font-semibold shadow-xs' : 'text-gray-600 hover:bg-[#ECFDF5] hover:text-[#065F46] font-medium' }}">
-                <span class="w-2 h-2 rounded-full bg-rose-500/60"></span>
+                <span class="w-2 h-2 rounded-full {{ request()->is('dormitory/scanner*') ? 'bg-emerald-300' : 'bg-rose-500/60' }}"></span>
                 <span>Scanner Gerbang</span>
             </a>
 
@@ -166,7 +181,13 @@
         </div>
     </main>
 
-    @livewireScripts
+    @persist('toast')
+        <flux:toast.group>
+            <flux:toast />
+        </flux:toast.group>
+    @endpersist
+
+    @fluxScripts
 
     <!-- Modal Konfirmasi Hapus -->
     <div id="sisantri-center-delete-modal" style="position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,0.55);">
