@@ -116,15 +116,21 @@ class DemoClientSeeder extends Seeder
         );
 
         // 8. Santri Client B
-        $studentB = Student::updateOrCreate(
+        DB::table('students')->updateOrInsert(
             ['client_id' => $clientB->id, 'student_number' => '2026.0401'],
             [
-                'name'            => 'Muhammad Rizky',
-                'qr_token'        => 'SANTRI-2026-B001-ABC456',
-                'status'          => 'active',
+                'name' => 'Muhammad Rizky',
+                'qr_token' => 'SANTRI-2026-B001-ABC456',
+                'status' => 'active',
                 'presence_status' => 'inside',
+                'updated_at' => now(),
+                'created_at' => now(),
             ]
         );
+        $studentB = Student::withoutGlobalScopes()
+            ->where('client_id', $clientB->id)
+            ->where('student_number', '2026.0401')
+            ->first();
 
 // ===== 8b. Tambah 20 santri dummy Client A =====
 $namaSantri = [
@@ -167,9 +173,10 @@ $this->command->info('✅ 20 santri dummy Client A dibuat.');
             'wali_santri'     => 'Wali Santri',
             'santri'          => 'Santri',
         ] as $name => $label) {
-            Role::updateOrCreate(['name' => $name], ['label' => $label]);
+            // Role disimpan langsung di kolom users.role & client_user.role
         }
 
+        if (\Illuminate\Support\Facades\Schema::hasTable('client_modules')) {
         // 10. Client Modules
         foreach (['academic', 'dormitory', 'finance', 'leave', 'announcement'] as $mod) {
             ClientModule::updateOrCreate(
@@ -178,6 +185,8 @@ $this->command->info('✅ 20 santri dummy Client A dibuat.');
             );
         }
 
+        }
+        if (\Illuminate\Support\Facades\Schema::hasTable('Guardian')) {
         // 11. Guardians — explicit client_id
         $guardians = collect();
         for ($i = 0; $i < 5; $i++) {
@@ -192,6 +201,7 @@ $this->command->info('✅ 20 santri dummy Client A dibuat.');
             ]));
         }
 
+        }
         // 12. Teachers — explicit client_id
         $teachers = collect();
         for ($i = 0; $i < 5; $i++) {
@@ -230,7 +240,7 @@ $this->command->info('✅ 20 santri dummy Client A dibuat.');
         }
 
         // 15. Enroll Students & Assign Guardian
-        $studentsA = Student::where('client_id', $clientA->id)->get();
+        $studentsA = Student::withoutGlobalScopes()->where('client_id', $clientA->id)->get();
 
         foreach ($studentsA as $student) {
             DB::table('class_student')->insert([
@@ -266,6 +276,7 @@ $this->command->info('✅ 20 santri dummy Client A dibuat.');
             }
         }
 
+        if (\Illuminate\Support\Facades\Schema::hasTable('grades')) {
         // 17. Grades — explicit client_id
         foreach ($studentsA->take(5) as $student) {
             foreach (['tugas', 'uts', 'uas'] as $component) {
@@ -281,6 +292,7 @@ $this->command->info('✅ 20 santri dummy Client A dibuat.');
             }
         }
 
+        }
         // 18. Dormitory & Rooms — explicit client_id
         $dorm = Dormitory::create([
             'client_id'     => $clientA->id,
@@ -311,6 +323,7 @@ $this->command->info('✅ 20 santri dummy Client A dibuat.');
             $rooms[$i % 5]->increment('occupied');
         }
 
+        if (\Illuminate\Support\Facades\Schema::hasTable('bills')) {
         // 20. Bills & Payments — explicit client_id
         foreach ($studentsA->take(10) as $student) {
             $bill = Bill::create([
@@ -338,6 +351,8 @@ $this->command->info('✅ 20 santri dummy Client A dibuat.');
             }
         }
 
+        }
+        if (\Illuminate\Support\Facades\Schema::hasTable('Announcement')) {
         // 21. Announcement — explicit client_id
         Announcement::create([
             'client_id'       => $clientA->id,
@@ -348,6 +363,8 @@ $this->command->info('✅ 20 santri dummy Client A dibuat.');
             'published_at'    => now(),
             'author_id'       => $adminA->id,
         ]);
+
+        }
 
         // =====================================================
         // PART 3 — SUMMARY
@@ -368,17 +385,17 @@ $this->command->info('✅ 20 santri dummy Client A dibuat.');
         $this->command->info('   QR Santri B: ' . $studentB->qr_token);
         $this->command->info('─────────────────────────────────────────────');
         $this->command->info('Data Client A:');
-        $this->command->info('   Guardians: ' . Guardian::count());
-        $this->command->info('   Students: ' . Student::where('client_id', $clientA->id)->count());
+        // $this->command->info('   Guardians: ' . Guardian::count());
+        $this->command->info('   Students: ' . Student::withoutGlobalScopes()->where('client_id', $clientA->id)->count());
         $this->command->info('   Teachers: ' . Teacher::count());
         $this->command->info('   Classes: ' . SchoolClass::count());
         $this->command->info('   Subjects: ' . Subject::count());
         $this->command->info('   Schedules: ' . Schedule::count());
-        $this->command->info('   Grades: ' . Grade::count());
+        // $this->command->info('   Grades: ' . Grade::count());
         $this->command->info('   Rooms: ' . Room::count());
-        $this->command->info('   Bills: ' . Bill::count());
-        $this->command->info('   Payments: ' . Payment::count());
-        $this->command->info('   Announcements: ' . Announcement::count());
+        // $this->command->info('   Bills: ' . Bill::count());
+        // $this->command->info('   Payments: ' . Payment::count());
+        // $this->command->info('   Announcements: ' . Announcement::count());
         $this->command->info('═════════════════════════════════════════════');
     }
 }
