@@ -2,12 +2,12 @@
 
 namespace App\Models;
 
-use App\Models\Concerns\BelongsToClient;
+use App\Concerns\ScopedToClient;
 use Illuminate\Database\Eloquent\Model;
 
 class Subject extends Model
 {
-    use BelongsToClient;
+    use ScopedToClient;
 
     protected $table = 'subjects';
 

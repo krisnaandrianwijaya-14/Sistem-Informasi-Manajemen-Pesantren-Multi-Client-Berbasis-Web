@@ -2,12 +2,12 @@
 
 namespace App\Models;
 
-use App\Models\Concerns\BelongsToTenantTrait;
+use App\Concerns\ScopedToClient;
 use Illuminate\Database\Eloquent\Model;
 
 class Schedule extends Model
 {
-    use BelongsToTenantTrait;
+    use ScopedToClient;
 
     protected $table = 'schedules';
 

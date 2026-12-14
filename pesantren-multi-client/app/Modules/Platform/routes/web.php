@@ -3,17 +3,15 @@
 use Illuminate\Support\Facades\Route;
 use App\Modules\Platform\Support\PortalRoutes;
 
-// app/Modules/Platform/routes/web.php
-
 // 1. Rute Publik (Landing Page SiSantri & Profil Pesantren)
 PortalRoutes::public(function () {
-    // Landing Page Pusat
     Route::get('/', fn() => view('platform::public.landing'))->name('home');
 
-    // Website Profil Pesantren (Dinamis berdasarkan slug)
     Route::get('/{client:slug}', function (\App\Models\Client $client) {
         return view('platform::public.tenant-profile', ['client' => $client]);
-    })->name('tenant.profile');
+    })
+        ->where('client', '^(?!(dashboard|admin|login|register|logout|settings|dormitory|client|students|qr-image|webhooks|api|up|tes-modul-academic|forgot-password|reset-password|email|two-factor-challenge)$)[a-z0-9-]+$')
+        ->name('tenant.profile');
 });
 
 // 2. Rute Admin (Superadmin)

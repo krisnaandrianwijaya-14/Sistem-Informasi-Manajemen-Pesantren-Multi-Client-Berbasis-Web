@@ -2,15 +2,14 @@
 
 namespace App\Models;
 
-use App\Models\Concerns\BelongsToClient;
-use App\Models\Concerns\BelongsToTenantTrait;
+use App\Concerns\ScopedToClient;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Student extends Model
 {
-    use HasFactory, BelongsToTenantTrait, BelongsToClient, SoftDeletes;
+    use HasFactory, ScopedToClient, SoftDeletes;
 
     protected $fillable = [
         'client_id', 'tenant_id', 'nis', 'full_name', 'gender', 'status',
