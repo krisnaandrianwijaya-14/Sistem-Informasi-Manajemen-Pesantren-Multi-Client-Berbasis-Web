@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Illuminate\Support\Facades\Auth;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -16,30 +17,28 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->scoped(ClientContext::class);
 
-        $this->app->bind(TenantContext::class, function ($app) {
-            return new class($app->make(ClientContext::class)) implements TenantContext {
-                public function __construct(
-                    private ClientContext $context
-                ) {}
+        $this->app->bind(TenantContext::class, fn ($app) => new class($app->make(ClientContext::class)) implements TenantContext {
+            public function __construct(
+                private ClientContext $context
+            ) {}
 
-                public function id(): int
-                {
-                    $contextId = method_exists($this->context, 'id')
-                        ? $this->context->id()
-                        : ($this->context->client?->id ?? null);
+            public function id(): int
+            {
+                $contextId = is_callable([$this->context, 'id'])
+                    ? $this->context->{'id'}()
+                    : null;
 
-                    if ($contextId) {
-                        return (int) $contextId;
-                    }
-
-                    $user = auth()->user();
-                    if ($user) {
-                        return (int) ($user->tenant_id ?? $user->clients()->value('clients.id') ?? 1);
-                    }
-
-                    return 1;
+                if ($contextId) {
+                    return (int) $contextId;
                 }
-            };
+
+                $user = Auth::user();
+                if ($user) {
+                    return (int) ($user->tenant_id ?? 1);
+                }
+
+                return 1;
+            }
         });
     }
 
