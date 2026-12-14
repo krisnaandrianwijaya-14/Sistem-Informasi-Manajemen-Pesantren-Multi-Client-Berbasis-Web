@@ -27,21 +27,9 @@ Route::middleware(['auth'])->group(function () {
             return redirect()->route('admin.dashboard');
         }
 
-        // 2. Pengalihan khusus portal Wali Santri & Operasional Asrama
-        if ($user->role === 'wali_santri') {
-            return redirect()->route('dormitory.wali-santri.parent-leaves');
-        }
-        if ($user->role === 'wali_asrama') {
-            return redirect()->route('dormitory.wali-asrama.assignments');
-        }
-        if ($user->role === 'kamtib') {
-            return redirect()->route('dormitory.kamtib.scanner');
-        }
-        if ($user->role === 'kasir') {
-            return redirect()->route('dormitory.kasir-kantin.pos');
-        }
-        if ($user->role === 'pengasuh') {
-            return redirect()->route('dormitory.kamtib.leaves');
+        // 2. Portal Dashboard khusus Wali Santri & Operasional Asrama
+        if (in_array($user->role, ['wali_santri', 'wali_asrama', 'kamtib', 'kasir', 'pengasuh'], true)) {
+            return view('dashboard');
         }
 
         // 3. Jika Admin Pesantren

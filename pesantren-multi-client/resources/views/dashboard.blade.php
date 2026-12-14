@@ -1,4 +1,4 @@
-﻿@php
+@php
     use App\Concerns\ScopedToClient;
     use App\Models\DormAttendance;
     use App\Models\Dormitory;
@@ -594,7 +594,7 @@
                             <article class="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
                                 <div class="min-w-0">
                                     <p class="truncate text-sm font-bold text-slate-950 dark:text-white">{{ $leave->displayStudentName() }}</p>
-                                    <p class="mt-1 text-xs text-zinc-500">{{ $assignment?->room?->number ? 'Kamar '.$assignment->room->number.' Â· ' : '' }}{{ $leave->destination ?: 'Tujuan belum diisi' }}</p>
+                                    <p class="mt-1 text-xs text-zinc-500">{{ $assignment?->room?->number ? 'Kamar '.$assignment->room->number.' · ' : '' }}{{ $leave->destination ?: 'Tujuan belum diisi' }}</p>
                                     <span class="mt-2 inline-flex rounded-md border px-2 py-1 text-xs font-semibold {{ $statusTone }}">{{ $leave->statusLabel() }}</span>
                                 </div>
                                 @if (Route::has($isParent ? 'dormitory.wali-santri.parent-leaves' : 'dormitory.kamtib.leaves'))
